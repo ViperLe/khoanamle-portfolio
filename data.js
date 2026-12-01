@@ -163,7 +163,7 @@ window.PORTFOLIO_DATA = {
         educationTitle: "Education & Quantitative Toolkit",
         educationDesc:
           "Rigorous training in International Economics paired with statistical modeling and business productivity software.",
-        educationFigCaption: "SẢNH A2 NEU",
+        educationFigCaption: "A2 BUILDING LOBBY · NEU",
         contactTag: "05 / Initiate Collaboration",
         contactTitle: "Ready to Drive Strategic Growth",
         contactDesc:

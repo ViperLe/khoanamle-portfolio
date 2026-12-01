@@ -31,7 +31,9 @@ window.PORTFOLIO_DATA = {
     timezone: "Asia/Ho_Chi_Minh",
     // Anh trinh chieu o muc Professional Experience (them/bot duong dan anh vao day)
     experienceSlides: [
-      "assets/illustrations/bd-analytics.jpg"
+      "assets/illustrations/marketing-big-day-2025-1.jpg",
+      "assets/illustrations/marketing-big-day-2025-2.jpg",
+      "assets/illustrations/marketing-big-day-2025-3.jpg"
     ],
     illustrations: {
       experience: "assets/illustrations/bd-analytics.jpg",

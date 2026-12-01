@@ -2574,3 +2574,81 @@ a {
     align-items: flex-start;
   }
 }
+
+/* Experience image slider */
+.exp-slider {
+  position: relative;
+}
+.exp-slider-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.exp-slider-track img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.55s ease;
+}
+.exp-slider-track img.active {
+  opacity: 1;
+  z-index: 1;
+}
+.exp-slider-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--accent-contrast) 78%, transparent);
+  color: var(--text-primary);
+  font-size: 1.6rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.exp-slider-btn:hover {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+.exp-slider-btn.prev {
+  left: 12px;
+}
+.exp-slider-btn.next {
+  right: 12px;
+}
+.exp-slider-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.exp-slider-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+.exp-slider-dots button.active {
+  width: 24px;
+  background: var(--accent);
+}
+.exp-slider.single .exp-slider-btn,
+.exp-slider.single .exp-slider-dots {
+  display: none;
+}

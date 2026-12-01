@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -309,13 +309,17 @@
 
             <figure class="section-visual-plate spotlight-card corner-frame">
               <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-              <div class="visual-img-wrap">
-                <img
-                  id="exp-visual-img"
-                  src="assets/illustrations/bd-analytics.jpg"
-                  alt="Business Development Workflow Digitalization & Executive Analytics"
-                  loading="lazy"
-                />
+              <div class="visual-img-wrap exp-slider" id="exp-slider">
+                <div class="exp-slider-track" id="exp-slider-track">
+                  <img
+                    class="active"
+                    src="assets/illustrations/bd-analytics.jpg"
+                    alt="Business Development Workflow Digitalization & Executive Analytics"
+                  />
+                </div>
+                <button type="button" class="exp-slider-btn prev" id="exp-slider-prev" aria-label="Previous image">&#8249;</button>
+                <button type="button" class="exp-slider-btn next" id="exp-slider-next" aria-label="Next image">&#8250;</button>
+                <div class="exp-slider-dots" id="exp-slider-dots"></div>
               </div>
               <figcaption class="visual-caption" id="exp-fig-caption">
                 FIG. 01 — BD WORKFLOW DIGITALIZATION &amp; ECOSYSTEM ANALYTICS (-30% MANUAL OVERHEAD)

@@ -5,8 +5,64 @@
   let currentLang = localStorage.getItem("lkn_lang") || "en";
   if (!DATA.i18n[currentLang]) currentLang = "en";
 
-  let currentTheme = localStorage.getItem("lkn_theme") || "dark";
+  let currentTheme = localStorage.getItem("lkn_theme2") || "light";
   document.documentElement.setAttribute("data-theme", currentTheme);
+
+  let expSlideIdx = 0;
+  let expSlideTimer = null;
+  let expSliderBound = false;
+  function showExpSlide(n) {
+    const imgs = document.querySelectorAll("#exp-slider-track img");
+    if (!imgs.length) return;
+    expSlideIdx = (n + imgs.length) % imgs.length;
+    imgs.forEach((im, i) => im.classList.toggle("active", i === expSlideIdx));
+    document.querySelectorAll("#exp-slider-dots button").forEach((d, i) => d.classList.toggle("active", i === expSlideIdx));
+  }
+  function restartExpTimer() {
+    clearInterval(expSlideTimer);
+    if (document.querySelectorAll("#exp-slider-track img").length > 1) {
+      expSlideTimer = setInterval(() => showExpSlide(expSlideIdx + 1), 5000);
+    }
+  }
+  function setupExpSlider(p) {
+    const slider = document.getElementById("exp-slider");
+    const track = document.getElementById("exp-slider-track");
+    const dots = document.getElementById("exp-slider-dots");
+    if (!slider || !track) return;
+    let slides = p.experienceSlides && p.experienceSlides.length ? p.experienceSlides : [];
+    if (!slides.length && p.illustrations && p.illustrations.experience) slides = [p.illustrations.experience];
+    if (!slides.length) return;
+    track.innerHTML = slides
+      .map((src, i) => '<img src="' + src + '" alt="Professional experience ' + (i + 1) + '" loading="' + (i ? "lazy" : "eager") + '" />')
+      .join("");
+    if (dots) {
+      dots.innerHTML = slides.length > 1 ? slides.map((_, i) => '<button type="button" aria-label="Image ' + (i + 1) + '"></button>').join("") : "";
+    }
+    slider.classList.toggle("single", slides.length < 2);
+    if (!expSliderBound) {
+      expSliderBound = true;
+      const prev = document.getElementById("exp-slider-prev");
+      const next = document.getElementById("exp-slider-next");
+      if (prev) prev.addEventListener("click", () => { showExpSlide(expSlideIdx - 1); restartExpTimer(); });
+      if (next) next.addEventListener("click", () => { showExpSlide(expSlideIdx + 1); restartExpTimer(); });
+      if (dots) dots.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        showExpSlide(Array.prototype.indexOf.call(dots.children, b));
+        restartExpTimer();
+      });
+      let x0 = null;
+      slider.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+      slider.addEventListener("touchend", (e) => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) { showExpSlide(expSlideIdx + (dx < 0 ? 1 : -1)); restartExpTimer(); }
+        x0 = null;
+      });
+    }
+    showExpSlide(expSlideIdx);
+    restartExpTimer();
+  }
 
   let roleIdx = 0;
   let roleFlipTimeout = null;
@@ -58,7 +114,7 @@
     if (mode !== "dark" && mode !== "light") return;
     currentTheme = mode;
     document.documentElement.setAttribute("data-theme", currentTheme);
-    localStorage.setItem("lkn_theme", currentTheme);
+    localStorage.setItem("lkn_theme2", currentTheme);
     renderModeDynamicLabels();
   }
 
@@ -679,9 +735,7 @@
     if ($("exp-fig-caption")) {
       $("exp-fig-caption").textContent = t.sections.experienceFigCaption;
     }
-    if ($("exp-visual-img") && p.illustrations && p.illustrations.experience) {
-      $("exp-visual-img").setAttribute("src", p.illustrations.experience);
-    }
+    setupExpSlider(p);
 
     $("experience-list").innerHTML = t.experience
       .map(

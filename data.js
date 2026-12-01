@@ -29,12 +29,16 @@ window.PORTFOLIO_DATA = {
     linkedinUrl: "https://www.linkedin.com/in/khoanamle08/",
     linkedinHandle: "linkedin.com/in/khoanamle08",
     timezone: "Asia/Ho_Chi_Minh",
+    // Anh trinh chieu o muc Professional Experience (them/bot duong dan anh vao day)
+    experienceSlides: [
+      "assets/illustrations/bd-analytics.jpg"
+    ],
     illustrations: {
       experience: "assets/illustrations/bd-analytics.jpg",
       schallenge: "assets/certificates/schallenge-2025-cert.jpg",
       logichain: "assets/certificates/logichain-2025-cert.jpg",
       bdAward: "assets/experience/marwuy-best-october.jpg",
-      education: "assets/illustrations/neu-economics.jpg"
+      education: "https://media-efl.neu.edu.vn/uploads/2025/10/04/0c94748c-5c13-4671-ae06-fb7646e7c1a9-1759545233.jpg"
     }
   },
 

@@ -2652,3 +2652,55 @@ a {
 .exp-slider.single .exp-slider-dots {
   display: none;
 }
+
+/* Portfolio view counter (header, top-right) */
+.view-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: var(--btn-radius);
+  border: 1.5px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.view-counter[hidden] {
+  display: none;
+}
+.view-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--emerald, #22c55e);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--emerald, #22c55e) 25%, transparent);
+  animation: viewPulse 2s ease-in-out infinite;
+}
+.view-count {
+  color: var(--text-primary);
+}
+.view-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+@keyframes viewPulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@media (max-width: 600px) {
+  .view-label {
+    display: none;
+  }
+  .view-counter {
+    padding: 0 8px;
+  }
+}

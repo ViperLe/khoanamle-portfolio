@@ -578,6 +578,30 @@
   /* ==========================================================================
      RENDER FULL PAGE FROM DATA.JS
      ========================================================================== */
+  // Portfolio view counter (Abacus - free public counter, no account needed)
+  function initViewCounter() {
+    const el = $("view-count");
+    if (!el) return;
+    const base = "https://abacus.jasoncameron.dev";
+    const ns = "khoanamle-id-vn";
+    const key = "portfolio-views";
+    let counted = false;
+    try { counted = sessionStorage.getItem("lkn_viewed") === "1"; } catch (e) {}
+    const isLive = /(^|\.)khoanamle\.id\.vn$/.test(location.hostname);
+    const action = isLive && !counted ? "hit" : "get";
+    fetch(base + "/" + action + "/" + ns + "/" + key)
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => {
+        if (!d || typeof d.value !== "number") return;
+        el.textContent = d.value.toLocaleString("en-US");
+        if (action === "hit") { try { sessionStorage.setItem("lkn_viewed", "1"); } catch (e) {} }
+      })
+      .catch(() => {
+        if (action === "get") el.textContent = "0";
+        else { const c = $("view-counter"); if (c) c.hidden = true; }
+      });
+  }
+
   function render() {
     const t = DATA.i18n[currentLang];
     const p = DATA.profile;
@@ -591,6 +615,8 @@
 
     $("mode-dark-label").textContent = t.modes.darkLabel;
     $("mode-light-label").textContent = t.modes.lightLabel;
+    if ($("view-label")) $("view-label").textContent = currentLang === "vi" ? "lượt xem" : "views";
+    if ($("view-counter")) $("view-counter").title = currentLang === "vi" ? "Số lượt xem portfolio" : "Portfolio views";
     if ($("avatar-upload-btn")) {
       $("avatar-upload-btn").textContent = t.modes.uploadAvatar;
     }
@@ -1061,6 +1087,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     initAvatar();
     render();
+    initViewCounter();
     setupGlobalInteractions();
     initRoleRotator();
     initLanyardPhysics();

@@ -22,6 +22,8 @@ window.PORTFOLIO_DATA = {
     initials: "LKN",
     passId: "NEU-AEP-2028",
     avatarUrl: "assets/avatar.jpg",
+    qrUrl: "assets/qr-khoanamle.svg",
+    strapText: "✦ LE KHOA NAM ✦ NEU · BD ✦ KHOANAMLE.ID.VN ✦ LE KHOA NAM ✦ NEU · BD",
     cvPdfUrl: "assets/Le_Khoa_Nam_CV.pdf",
     email: "nampsp2304@gmail.com",
     phone: "+84 368 190 769",
@@ -56,18 +58,18 @@ window.PORTFOLIO_DATA = {
         uploadAvatar: "📷 Try Your Avatar Photo"
       },
       nav: {
-        bento: "Impact",
+        bento: "Overall",
         experience: "Experience",
-        honors: "Case Studies",
-        education: "Toolkit",
-        contact: "Contact",
+        honors: "Achievements",
+        education: "Education",
+        contact: "Contact Me",
         downloadCv: "Download CV",
         cmdHint: "Quick Menu"
       },
       hero: {
         availability: "Available for BD, Strategy & Growth Roles · Hanoi, VN",
         greetingDark: "HELLO! I'M",
-        greetingLight: "PORTFOLIO MONOGRAPH · ISSUE N° 01",
+        greetingLight: "WELCOME TO MY PORTFOLIO",
         name: "Le Khoa Nam",
         nameUpper: "LE KHOA NAM",
         rolePrefix: "A Data-Driven",
@@ -79,15 +81,26 @@ window.PORTFOLIO_DATA = {
         ],
         summary:
           "International Economics student (Advanced Education Program) at National Economics University — blending workflow digitalization (-30% reporting time), nationwide partner development, and top-tier national case competition strategy.",
-        primaryCta: "Explore Impact",
+        primaryCta: "Explore Overall",
         secondaryCta: "Download CV",
         cmdCta: "Press ⌘K",
-        lanyardHintDark: "✦ Drag & pull 3D hologram pass",
-        lanyardHintLight: "✦ Drag & swing editorial press card",
+        lanyardHintDark: "Drag to swing · Flick to spin 360°",
+        lanyardHintLight: "Drag to swing · Flick to spin 360°",
         badgeRole: "BUSINESS DEVELOPMENT ENTHUSIAST",
         badgeOrg: "NEU | INTERNATIONAL ECONOMICS",
         badgeStatusDark: "VERIFIED PROFILE",
         badgeStatusLight: "HANOI · EDITION '26",
+        cardPoster: {
+          pillTop: "BD",
+          headlineTop: "ENTHUSIAST",
+          schoolTop: "NEU · HANOI",
+          schoolSub: "AEP · 2028",
+          sideVertical: "INT'L ECONOMICS",
+          bottomLeft: "PORTFOLIO",
+          backCorner: "SCAN HERE",
+          backConnect: "SCAN TO VISIT PORTFOLIO",
+          flipBtn: "↻ Flip Card (QR)"
+        },
         copyEmail: "Copy Email",
         copied: "Copied email to clipboard!",
         avatarUpdated: "Avatar preview updated across both Dark & Light styles!"
@@ -103,9 +116,9 @@ window.PORTFOLIO_DATA = {
         "NEU ADVANCED EDUCATION PROGRAM"
       ],
       bento: {
-        tag: "01 / Interactive Impact Dashboard",
-        title: "Quantified Execution at a Glance",
-        desc: "Real-world operational metrics, national competition rankings, and live availability structured for rapid executive review.",
+        tag: "01 / Overview",
+        title: "Overall",
+        desc: "Key operational metrics, national competition rankings, and live availability structured for rapid executive review.",
         automation: {
           badge: "WORKFLOW DIGITALIZATION",
           metric: "-30%",
@@ -113,7 +126,7 @@ window.PORTFOLIO_DATA = {
           desc: "Built automated BD data pipelines & real-time executive dashboards at Marwuy Youth Foundation.",
           beforeLabel: "Legacy Manual Reporting",
           afterLabel: "Automated Live Dashboard",
-          linkLabel: "Detailed output clicked here",
+          linkLabel: "View detailed output",
           linkUrl: "https://zsga0egx44w8.sg.larksuite.com/share/base/dashboard/shrlgGGCdvtauB1P2FZtzxVq5jb"
         },
         partners: {
@@ -152,24 +165,29 @@ window.PORTFOLIO_DATA = {
         }
       },
       sections: {
-        experienceTag: "02 / Career Choreography",
+        experienceTag: "02 / Career Track",
         experienceTitle: "Professional Experience",
         experienceDesc:
           "Transforming fragmented operations into scalable data systems and high-trust partner ecosystems.",
         experienceFigCaption: "IN THE FIELD: CLIENT & PARTNER ENGAGEMENT",
-        honorsTag: "03 / Strategic Case Studies & Honors",
-        honorsTitle: "Distinctions & Case Breakdowns",
+        honorsTag: "03 / Validated Credentials",
+        honorsTitle: "Certificates & Achievements",
         honorsDesc:
-          "Structured around business challenge, analytical execution, and measurable competitive outcome.",
-        educationTag: "04 / Academic Foundation & Analytical Stack",
-        educationTitle: "Education & Quantitative Toolkit",
+          "Official competition certificates and organizational honors structured around challenge, execution, and outcome.",
+        honorsTabs: {
+          all: "All",
+          certificate: "Certificates",
+          award: "Achievements"
+        },
+        educationTag: "04 / Academic & Analytical Stack",
+        educationTitle: "Educational Background",
         educationDesc:
           "Rigorous training in International Economics paired with statistical modeling and business productivity software.",
         educationFigCaption: "A2 BUILDING LOBBY · NEU",
-        contactTag: "05 / Initiate Collaboration",
-        contactTitle: "Ready to Drive Strategic Growth",
+        contactTag: "05 / Get In Touch",
+        contactTitle: "Contact Me",
         contactDesc:
-          "Reach out directly via email, phone, or LinkedIn for Business Development, Strategy, and Supply Chain opportunities."
+          "Choose any channel below or send a direct message — available for Business Development, Strategy, and Supply Chain opportunities."
       },
       experience: [
         {
@@ -236,6 +254,7 @@ window.PORTFOLIO_DATA = {
       ],
       honors: [
         {
+          category: "certificate",
           imageKey: "schallenge",
           figCode: "OFFICIAL CERTIFICATE · TOP 12",
           rank: "SEMI-FINALIST · TOP 12",
@@ -251,6 +270,7 @@ window.PORTFOLIO_DATA = {
           metric: "Outperformed 100+ High-Achieving Teams"
         },
         {
+          category: "certificate",
           imageKey: "logichain",
           figCode: "OFFICIAL CERTIFICATE · TOP 40",
           rank: "TOP 40 NATIONWIDE",
@@ -266,6 +286,7 @@ window.PORTFOLIO_DATA = {
           metric: "Top 40 Nationwide Distinction"
         },
         {
+          category: "award",
           imageKey: "bdAward",
           figCode: "OCTOBER MVP · MARWUY RECOGNITION",
           rank: "EXCELLENCE AWARD",
@@ -329,26 +350,40 @@ window.PORTFOLIO_DATA = {
         }
       ],
       contact: {
+        formTitle: "Send a Quick Message",
+        formSubtitle: "Compose a direct message right to my personal inbox.",
+        nameLabel: "Your Name",
+        namePlaceholder: "e.g. Nguyen Minh Anh / HR Team",
+        emailInputLabel: "Your Email",
+        emailPlaceholder: "name@company.com",
+        msgLabel: "Message",
+        msgPlaceholder: "Hello Khoa Nam, I'd like to connect regarding...",
+        sendBtn: "Send Message ↗",
+        sentToast: "Opening your email app — address also copied!",
+        channelsTitle: "Direct Contact Channels",
+        channelsSubtitle: "Prefer instant outreach? Connect via any platform below:",
         emailLabel: "Direct Email (Click to Copy)",
         phoneLabel: "Phone / Zalo",
         linkedinLabel: "LinkedIn Profile",
         cvLabel: "Official Curriculum Vitae",
         cvAction: "Download PDF Resume",
+        backToTop: "Back to Top ↑",
         footerNote: "Dual-Design Edition (Cyber 3D & Editorial Print) · khoanamle.id.vn"
       },
       cmd: {
-        placeholder: "Type a command or switch design style...",
+        placeholder: "Type a command or jump to section...",
         actions: [
+          { id: "flip-card", label: "↻ Flip 3D ID Card (Front ↔ Back QR Code)", shortcut: "F" },
           { id: "switch-dark", label: "🌙 Switch to Dark Mode — Cyber 3D Studio Style", shortcut: "D" },
           { id: "switch-light", label: "☀️ Switch to Light Mode — Editorial Magazine Style", shortcut: "E" },
-          { id: "upload-avatar", label: "📷 Upload / Preview LinkedIn Avatar Photo", shortcut: "A" },
           { id: "copy-email", label: "Copy Email Address (nampsp2304@gmail.com)", shortcut: "C" },
           { id: "download-cv", label: "Download Official CV (PDF)", shortcut: "R" },
           { id: "toggle-lang", label: "Switch Language (English ↔ Tiếng Việt)", shortcut: "L" },
-          { id: "go-bento", label: "Jump to Impact Bento Dashboard", shortcut: "1" },
-          { id: "go-exp", label: "Jump to Professional Experience", shortcut: "2" },
-          { id: "go-honors", label: "Jump to Strategic Case Studies", shortcut: "3" },
-          { id: "open-linkedin", label: "Open LinkedIn Profile ↗", shortcut: "I" }
+          { id: "go-bento", label: "1. Jump to Overall", shortcut: "1" },
+          { id: "go-exp", label: "2. Jump to Professional Experience", shortcut: "2" },
+          { id: "go-honors", label: "3. Jump to Certificates & Achievements", shortcut: "3" },
+          { id: "go-edu", label: "4. Jump to Educational Background", shortcut: "4" },
+          { id: "go-contact", label: "5. Jump to Contact Me", shortcut: "5" }
         ]
       }
     },
@@ -364,10 +399,10 @@ window.PORTFOLIO_DATA = {
         uploadAvatar: "📷 Đổi ảnh Avatar"
       },
       nav: {
-        bento: "Tác động",
+        bento: "Tổng quan",
         experience: "Kinh nghiệm",
-        honors: "Case Study",
-        education: "Kỹ năng",
+        honors: "Thành tích",
+        education: "Học vấn",
         contact: "Liên hệ",
         downloadCv: "Tải CV",
         cmdHint: "Menu nhanh"
@@ -375,7 +410,7 @@ window.PORTFOLIO_DATA = {
       hero: {
         availability: "Sẵn sàng cho cơ hội BD, Chiến lược & Tăng trưởng · Hà Nội",
         greetingDark: "XIN CHÀO! TÔI LÀ",
-        greetingLight: "ẤN PHẨM HỒ SƠ NĂNG LỰC · SỐ 01",
+        greetingLight: "CHÀO MỪNG ĐẾN PORTFOLIO CỦA TÔI",
         name: "Lê Khoa Nam",
         nameUpper: "LÊ KHOA NAM",
         rolePrefix: "Định hướng dữ liệu trong",
@@ -387,15 +422,26 @@ window.PORTFOLIO_DATA = {
         ],
         summary:
           "Sinh viên Chương trình Tiên tiến ngành Kinh tế Quốc tế — Đại học Kinh tế Quốc dân (NEU), kết hợp tư duy số hóa vận hành BD (-30% thời gian báo cáo), mở rộng mạng lưới đối tác toàn quốc và giải quyết bài toán chiến lược kinh doanh xuyên biên giới.",
-        primaryCta: "Xem Bảng Tác Động",
+        primaryCta: "Xem Tổng Quan",
         secondaryCta: "Tải CV (PDF)",
         cmdCta: "Bấm ⌘K",
-        lanyardHintDark: "✦ Kéo & thả thẻ 3D Hologram",
-        lanyardHintLight: "✦ Nắm & kéo thả thẻ tạp chí",
+        lanyardHintDark: "Kéo thả đung đưa · Vuốt để xoay thẻ 360°",
+        lanyardHintLight: "Kéo thả đung đưa · Vuốt để xoay thẻ 360°",
         badgeRole: "BUSINESS DEVELOPMENT ENTHUSIAST",
         badgeOrg: "NEU | INTERNATIONAL ECONOMICS",
         badgeStatusDark: "HỒ SƠ XÁC THỰC",
         badgeStatusLight: "HÀ NỘI · ẤN BẢN '26",
+        cardPoster: {
+          pillTop: "BD",
+          headlineTop: "ENTHUSIAST",
+          schoolTop: "NEU · HÀ NỘI",
+          schoolSub: "AEP · 2028",
+          sideVertical: "KINH TẾ QUỐC TẾ",
+          bottomLeft: "PORTFOLIO",
+          backCorner: "QUÉT MÃ",
+          backConnect: "QUÉT ĐỂ TRUY CẬP PORTFOLIO",
+          flipBtn: "↻ Lật mặt sau (QR)"
+        },
         copyEmail: "Sao chép Email",
         copied: "Đã sao chép địa chỉ Email!",
         avatarUpdated: "Đã cập nhật ảnh Avatar cho cả 2 chế độ Tối & Sáng!"
@@ -411,8 +457,8 @@ window.PORTFOLIO_DATA = {
         "KINH TẾ QUỐC TẾ CHƯƠNG TRÌNH TIÊN TIẾN"
       ],
       bento: {
-        tag: "01 / Bảng Điều Khiển Năng Lực",
-        title: "Hiệu Suất Thực Thi Qua Con Số",
+        tag: "01 / Bức Tranh Tổng Thể",
+        title: "Tổng Quan",
         desc: "Tổng hợp trực quan các chỉ số tối ưu vận hành, thứ hạng thi giải Case toàn quốc và trạng thái kết nối trực tiếp.",
         automation: {
           badge: "SỐ HÓA QUY TRÌNH BD",
@@ -460,24 +506,29 @@ window.PORTFOLIO_DATA = {
         }
       },
       sections: {
-        experienceTag: "02 / Dấu Ấn Thực Chiến",
-        experienceTitle: "Kinh Nghiệm Làm Việc",
+        experienceTag: "02 / Hành Trình Sự Nghiệp",
+        experienceTitle: "Kinh Nghiệm Chuyên Môn",
         experienceDesc:
           "Chuyển đổi quy trình rời rạc thành hệ thống dữ liệu tập trung và phát triển mạng lưới đối tác bền vững.",
         experienceFigCaption: "LÀM VIỆC TRỰC TIẾP CÙNG KHÁCH HÀNG & ĐỐI TÁC",
-        honorsTag: "03 / Giải Thưởng & Phân Tích Case Study",
-        honorsTitle: "Thành Tích & Đề Án Tiêu Biểu",
+        honorsTag: "03 / Ghi Nhận Năng Lực",
+        honorsTitle: "Chứng Chỉ & Thành Tích",
         honorsDesc:
-          "Trình bày theo chuẩn tư duy UX/Business: Bài toán đặt ra → Giải pháp chiến lược → Kết quả định lượng.",
-        educationTag: "04 / Nền Tảng Học Thuật & Công Cụ",
-        educationTitle: "Học Vấn & Bộ Kỹ Năng Định Lượng",
+          "Tổng hợp các giấy chứng nhận cuộc thi cấp quốc gia và danh hiệu xuất sắc qua bài toán, giải pháp và kết quả thực tế.",
+        honorsTabs: {
+          all: "Tất cả",
+          certificate: "Chứng chỉ",
+          award: "Thành tích & Vinh danh"
+        },
+        educationTag: "04 / Học Thuật & Bộ Công Cụ",
+        educationTitle: "Nền Tảng Học Vấn",
         educationDesc:
           "Kết hợp nền tảng Kinh tế Quốc tế (AEP) cùng các phần mềm phân tích thống kê và quản trị hiện đại.",
         educationFigCaption: "SẢNH A2 NEU",
         contactTag: "05 / Kết Nối Trực Tiếp",
-        contactTitle: "Sẵn Sàng Đồng Hành Tạo Giá Trị Mới",
+        contactTitle: "Liên Hệ Với Tôi",
         contactDesc:
-          "Liên hệ trực tiếp qua Email, Điện thoại/Zalo hoặc LinkedIn cho các cơ hội Business Development, Chiến lược & Chuỗi cung ứng."
+          "Chọn hình thức liên hệ phù hợp bên dưới hoặc gửi lời nhắn trực tiếp — sẵn sàng cho các cơ hội Business Development, Chiến lược & Chuỗi cung ứng."
       },
       experience: [
         {
@@ -544,6 +595,7 @@ window.PORTFOLIO_DATA = {
       ],
       honors: [
         {
+          category: "certificate",
           imageKey: "schallenge",
           figCode: "GIẤY CHỨNG NHẬN · TOP 12",
           rank: "BÁN KẾT · TOP 12",
@@ -559,6 +611,7 @@ window.PORTFOLIO_DATA = {
           metric: "Vượt qua 100+ đội thi toàn quốc"
         },
         {
+          category: "certificate",
           imageKey: "logichain",
           figCode: "GIẤY CHỨNG NHẬN · TOP 40",
           rank: "TOP 40 TOÀN QUỐC",
@@ -574,6 +627,7 @@ window.PORTFOLIO_DATA = {
           metric: "Top 40 Đội xuất sắc Toàn quốc"
         },
         {
+          category: "award",
           imageKey: "bdAward",
           figCode: "CÁ NHÂN XUẤT SẮC NHẤT THÁNG 10",
           rank: "VINH DANH XUẤT SẮC",
@@ -637,26 +691,40 @@ window.PORTFOLIO_DATA = {
         }
       ],
       contact: {
+        formTitle: "Gửi Lời Nhắn Nhanh",
+        formSubtitle: "Soạn nhanh lời nhắn gửi trực tiếp tới hộp thư cá nhân của tôi.",
+        nameLabel: "Họ tên / Đơn vị",
+        namePlaceholder: "VD: Nguyễn Minh Anh / Phòng Nhân sự",
+        emailInputLabel: "Email của bạn",
+        emailPlaceholder: "tenban@congty.com",
+        msgLabel: "Nội dung trao đổi",
+        msgPlaceholder: "Chào Khoa Nam, mình muốn trao đổi về cơ hội...",
+        sendBtn: "Gửi Tin Nhắn ↗",
+        sentToast: "Đang mở trình gửi mail — đã sao chép sẵn địa chỉ email!",
+        channelsTitle: "Các Hình Thức Liên Hệ Trực Tiếp",
+        channelsSubtitle: "Kết nối nhanh với tôi qua bất kỳ kênh nào thuận tiện nhất:",
         emailLabel: "Email Trực Tiếp (Bấm để sao chép)",
         phoneLabel: "Điện thoại / Zalo",
         linkedinLabel: "Hồ sơ LinkedIn",
         cvLabel: "Hồ sơ Năng lực (CV)",
         cvAction: "Tải bản PDF chính thức",
+        backToTop: "Lên đầu trang ↑",
         footerNote: "Phiên bản 2 Phong Cách (Cyber 3D & Tạp Chí Editorial) · khoanamle.id.vn"
       },
       cmd: {
-        placeholder: "Nhập lệnh hoặc chuyển đổi phong cách thiết kế...",
+        placeholder: "Nhập lệnh hoặc chuyển nhanh tới mục...",
         actions: [
+          { id: "flip-card", label: "↻ Lật Thẻ ID 3D (Mặt trước ↔ Mặt sau Mã QR)", shortcut: "F" },
           { id: "switch-dark", label: "🌙 Chuyển sang Chế độ Tối — Phong cách Cyber 3D", shortcut: "D" },
           { id: "switch-light", label: "☀️ Chuyển sang Chế độ Sáng — Phong cách Tạp chí Editorial", shortcut: "E" },
-          { id: "upload-avatar", label: "📷 Chọn / Xem thử ảnh Avatar LinkedIn từ máy", shortcut: "A" },
           { id: "copy-email", label: "Sao chép Email (nampsp2304@gmail.com)", shortcut: "C" },
           { id: "download-cv", label: "Tải xuống CV chính thức (PDF)", shortcut: "R" },
           { id: "toggle-lang", label: "Đổi ngôn ngữ (Tiếng Việt ↔ English)", shortcut: "L" },
-          { id: "go-bento", label: "Đi tới Bảng Tác Động Bento", shortcut: "1" },
-          { id: "go-exp", label: "Đi tới Kinh Nghiệm Làm Việc", shortcut: "2" },
-          { id: "go-honors", label: "Đi tới Giải Thưởng & Case Study", shortcut: "3" },
-          { id: "open-linkedin", label: "Mở trang LinkedIn ↗", shortcut: "I" }
+          { id: "go-bento", label: "1. Đi tới Tổng Quan (Overall)", shortcut: "1" },
+          { id: "go-exp", label: "2. Đi tới Kinh Nghiệm Chuyên Môn", shortcut: "2" },
+          { id: "go-honors", label: "3. Đi tới Chứng Chỉ & Thành Tích", shortcut: "3" },
+          { id: "go-edu", label: "4. Đi tới Nền Tảng Học Vấn", shortcut: "4" },
+          { id: "go-contact", label: "5. Đi tới Liên Hệ Với Tôi", shortcut: "5" }
         ]
       }
     }

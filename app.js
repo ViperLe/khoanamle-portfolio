@@ -66,10 +66,42 @@
 
   let roleIdx = 0;
   let roleFlipTimeout = null;
+  let scrambleTimer = null;
+  let activeHonorTab = "all";
+  let flipCardAction = null;
   let globalPointerX = 0;
   let globalPointerY = 0;
 
   const $ = (id) => document.getElementById(id);
+
+  function scrambleText(el, finalText) {
+    if (!el) return;
+    const reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      el.textContent = finalText;
+      return;
+    }
+    clearInterval(scrambleTimer);
+    const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789✦◈";
+    let iter = 0;
+    const total = finalText.length;
+    scrambleTimer = setInterval(() => {
+      el.textContent = finalText
+        .split("")
+        .map((ch, idx) => {
+          if (ch === " ") return " ";
+          if (idx < iter) return finalText[idx];
+          return glyphs[(idx + Math.floor(iter * 3)) % glyphs.length];
+        })
+        .join("");
+      iter += Math.max(0.85, total / 14);
+      if (iter >= total) {
+        clearInterval(scrambleTimer);
+        el.textContent = finalText;
+      }
+    }, 26);
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -133,12 +165,13 @@
     $("mode-light-btn").classList.toggle("active", !isDark);
 
     $("style-persona-tag").textContent = isDark ? t.modes.darkTag : t.modes.lightTag;
-    $("hero-greeting").textContent = isDark ? t.hero.greetingDark : t.hero.greetingLight;
+    scrambleText($("hero-greeting"), isDark ? t.hero.greetingDark : t.hero.greetingLight);
     $("hero-name").textContent = isDark ? t.hero.nameUpper : t.hero.name;
-    $("badge-name").textContent = isDark ? t.hero.nameUpper : t.hero.name;
+    $("badge-name").textContent = t.hero.nameUpper;
+    if ($("poster-back-name")) $("poster-back-name").textContent = t.hero.nameUpper;
     $("badge-status").textContent = "● " + (isDark ? t.hero.badgeStatusDark : t.hero.badgeStatusLight);
     $("lanyard-hint").textContent = isDark ? t.hero.lanyardHintDark : t.hero.lanyardHintLight;
-    $("editorial-stamp").textContent = t.modes.stampText;
+    if ($("editorial-stamp")) $("editorial-stamp").textContent = t.modes.stampText;
   }
 
   function setLanguage(lang) {
@@ -249,7 +282,7 @@
   }
 
   /* ==========================================================================
-     GENTLE CONTINUOUS BREEZE + 3D PRESS CARD FLUTTER ("PHE PHẨY")
+     GRAVITY DROP-IN + GENTLE BREEZE + 360° 3D SPIN LANYARD PHYSICS
      ========================================================================== */
   window.__breezeState = { strength: 1 };
 
@@ -260,24 +293,61 @@
     const glare = $("card-glare");
     const strapOuter = $("lanyard-strap-outer");
     const strapInner = $("lanyard-strap-inner");
+    const strapPath = $("lanyard-strap-path");
+    const flipBtn = $("flip-card-btn");
 
     if (!stage || !wrapper || !card || !strapOuter || !strapInner) return;
 
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let dx = 0;
-    let dy = 0;
+    // Gravity drop-in entrance state
+    let dx = prefersReducedMotion ? 0 : 32;
+    let dy = prefersReducedMotion ? 0 : -175;
     let vx = 0;
-    let vy = 0;
+    let vy = prefersReducedMotion ? 0 : 2.4;
+
+    // True 3D Y-axis spin state (supports 180° flip & full 360° flick rotation)
+    let targetSpinBase = 0;
+    let spinY = prefersReducedMotion ? 0 : -28;
+    let spinVelY = prefersReducedMotion ? 0 : 1.4;
+
     let isDragging = false;
     let isHovering = false;
     let dragStartX = 0;
     let dragStartY = 0;
     let originDx = 0;
     let originDy = 0;
+    let lastPointerX = 0;
+    let lastPointerTime = 0;
     let hoverTiltX = 0;
     let hoverTiltY = 0;
+
+    function flipCard() {
+      targetSpinBase += 180;
+      if (!prefersReducedMotion) {
+        vy -= 2.2;
+        vx += 2.0;
+      }
+    }
+
+    flipCardAction = flipCard;
+
+    if (flipBtn) {
+      flipBtn.addEventListener("click", flipCard);
+    }
+
+    card.addEventListener("dblclick", (e) => {
+      e.preventDefault();
+      flipCard();
+    });
+
+    card.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        flipCard();
+      }
+    });
 
     card.addEventListener("pointerenter", () => {
       isHovering = true;
@@ -288,6 +358,8 @@
       card.setPointerCapture(e.pointerId);
       dragStartX = e.clientX;
       dragStartY = e.clientY;
+      lastPointerX = e.clientX;
+      lastPointerTime = performance.now();
       originDx = dx;
       originDy = dy;
       vx = 0;
@@ -296,19 +368,31 @@
 
     card.addEventListener("pointermove", (e) => {
       const rect = card.getBoundingClientRect();
-      const relX = ((e.clientX - rect.left) / rect.width) * 100;
-      const relY = ((e.clientY - rect.top) / rect.height) * 100;
-      glare.style.setProperty("--gx", relX.toFixed(1) + "%");
-      glare.style.setProperty("--gy", relY.toFixed(1) + "%");
+      const relX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const relY = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      if (glare) {
+        glare.style.setProperty("--gx", Math.max(0, Math.min(100, relX)).toFixed(1) + "%");
+        glare.style.setProperty("--gy", Math.max(0, Math.min(100, relY)).toFixed(1) + "%");
+      }
 
       if (isDragging) {
+        const now = performance.now();
+        const dt = Math.max(8, now - lastPointerTime);
+        const deltaX = e.clientX - lastPointerX;
+        lastPointerX = e.clientX;
+        lastPointerTime = now;
+
         const rawX = originDx + (e.clientX - dragStartX);
         const rawY = originDy + (e.clientY - dragStartY);
         dx = Math.max(-145, Math.min(145, rawX));
-        dy = Math.max(-42, Math.min(150, rawY));
+        dy = Math.max(-46, Math.min(150, rawY));
+
+        // Direct 3D Y-rotation while dragging horizontally + track angular flick velocity
+        spinY += deltaX * 0.55;
+        spinVelY = (deltaX / dt) * 15;
       } else {
         hoverTiltY = ((relX - 50) / 50) * 7;
-        hoverTiltX = -((relY - 50) / 50) * 6;
+        hoverTiltX = -((relY - 50) / 50) * 5.5;
       }
     });
 
@@ -318,6 +402,17 @@
       try {
         card.releasePointerCapture(e.pointerId);
       } catch (_) {}
+
+      // Snap to 180° flip or full 360° spin when flicked horizontally!
+      if (Math.abs(spinVelY) > 6.8) {
+        const dir = spinVelY > 0 ? 1 : -1;
+        targetSpinBase = Math.round(spinY / 180) * 180 + dir * 360;
+      } else if (Math.abs(spinVelY) > 2.4) {
+        const dir = spinVelY > 0 ? 1 : -1;
+        targetSpinBase = Math.round(spinY / 180) * 180 + dir * 180;
+      } else {
+        targetSpinBase = Math.round(spinY / 180) * 180;
+      }
     }
 
     card.addEventListener("pointerup", releaseDrag);
@@ -344,12 +439,12 @@
       window.__breezeState.strength = breeze;
 
       if (!isDragging) {
-        // Gentle rightward breeze lean (kept calm ~3px–11px so text is always easy to read)
-        const calmFactor = isHovering ? 0.35 : 1.0;
-        const windTargetX = 6.2 * breeze * calmFactor;
-        const windTargetY = (-1.1 * breeze + Math.cos(tick * 1.55) * 1.6) * calmFactor;
-        const k = 0.065;
-        const damping = 0.88;
+        // Gentle rightward breeze lean (kept calm ~3px–10px so text & QR are effortless to read)
+        const calmFactor = isHovering ? 0.32 : 1.0;
+        const windTargetX = 5.8 * breeze * calmFactor;
+        const windTargetY = (-1.0 * breeze + Math.cos(tick * 1.55) * 1.5) * calmFactor;
+        const k = 0.068;
+        const damping = 0.87;
         vx = (vx + (windTargetX - dx) * k) * damping;
         vy = (vy + (windTargetY - dy) * k) * damping;
         dx += vx;
@@ -357,11 +452,17 @@
       }
 
       // Soft "phe phẩy" paper flutter in 3D without making text hard to read
-      const flutterScale = prefersReducedMotion ? 0 : isHovering ? 0.25 : 1.0;
+      const flutterScale = prefersReducedMotion ? 0 : isHovering ? 0.22 : 1.0;
       const windFlutterY =
-        (Math.sin(tick * 2.1) * 3.8 + Math.sin(tick * 3.7 + 0.8) * 1.5) * flutterScale;
+        (Math.sin(tick * 2.1) * 3.5 + Math.sin(tick * 3.7 + 0.8) * 1.4) * flutterScale;
       const windFlutterX =
-        (1.1 + Math.cos(tick * 1.8 + 0.5) * 1.7) * flutterScale;
+        (1.0 + Math.cos(tick * 1.8 + 0.5) * 1.5) * flutterScale;
+
+      if (!isDragging) {
+        const desiredSpinY = targetSpinBase + hoverTiltY + windFlutterY;
+        spinVelY = (spinVelY + (desiredSpinY - spinY) * 0.078) * 0.83;
+        spinY += spinVelY;
+      }
 
       if (!isDragging && !isHovering && glare) {
         glare.style.setProperty("--gx", (52 + windFlutterY * 3.2).toFixed(1) + "%");
@@ -369,32 +470,31 @@
       }
 
       const rotZ = isDragging
-        ? Math.max(-24, Math.min(24, -dx * 0.085 + vx * 0.35))
-        : Math.max(-5, Math.min(5, -dx * 0.22 + Math.sin(tick * 1.4) * 0.7 * flutterScale));
+        ? Math.max(-22, Math.min(22, -dx * 0.085 + vx * 0.35))
+        : Math.max(-5, Math.min(5, -dx * 0.2 + Math.sin(tick * 1.4) * 0.65 * flutterScale));
       const rotX = isDragging
-        ? Math.max(-18, Math.min(18, -dy * 0.08))
+        ? Math.max(-16, Math.min(16, -dy * 0.075))
         : hoverTiltX + windFlutterX;
-      const rotY = isDragging
-        ? Math.max(-20, Math.min(20, dx * 0.09))
-        : hoverTiltY + windFlutterY;
 
+      // Apply stage-space swing & pitch on wrapper, and 360° Y-spin on card
       wrapper.style.transform =
         `translate3d(calc(-50% + ${dx.toFixed(2)}px), ${dy.toFixed(2)}px, 0) ` +
-        `rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+        `rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg)`;
+      card.style.transform = `rotateY(${spinY.toFixed(2)}deg)`;
 
       const stageW = stage.clientWidth || 400;
       const ax = stageW / 2;
-      const ay = 14;
+      const ay = 12;
       const bx = ax + dx * 0.96;
       const by = 74 + dy;
-      // Ribbon billows gently to the right with the breeze
-      const ribbonBillow = isDragging ? 0 : breeze * 4.8 * flutterScale;
+      const ribbonBillow = isDragging ? 0 : breeze * 4.4 * flutterScale;
       const cx = ax + dx * 0.45 + ribbonBillow;
-      const cy = (ay + by) * 0.52 + Math.max(0, 15 - dy * 0.14);
+      const cy = (ay + by) * 0.52 + Math.max(0, 14 - dy * 0.14);
 
       const dPath = `M ${ax.toFixed(1)} ${ay} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
       strapOuter.setAttribute("d", dPath);
       strapInner.setAttribute("d", dPath);
+      if (strapPath) strapPath.setAttribute("d", dPath);
 
       requestAnimationFrame(step);
     }
@@ -739,7 +839,8 @@
 
   function runCommandAction(id) {
     closeCmdModal();
-    if (id === "switch-dark") setMode("dark");
+    if (id === "flip-card" && flipCardAction) flipCardAction();
+    else if (id === "switch-dark") setMode("dark");
     else if (id === "switch-light") setMode("light");
     else if (id === "upload-avatar") triggerAvatarUpload();
     else if (id === "copy-email") copyEmail();
@@ -758,6 +859,10 @@
       location.hash = "#experience";
     } else if (id === "go-honors") {
       location.hash = "#honors";
+    } else if (id === "go-edu") {
+      location.hash = "#education";
+    } else if (id === "go-contact") {
+      location.hash = "#contact";
     } else if (id === "open-linkedin") {
       window.open(DATA.profile.linkedinUrl, "_blank", "noopener");
     }
@@ -842,6 +947,31 @@
     $("badge-role").textContent = t.hero.badgeRole;
     $("badge-org").textContent = t.hero.badgeOrg;
     $("badge-domain").textContent = p.domain;
+
+    if (p.strapText && $("lanyard-strap-textpath")) {
+      $("lanyard-strap-textpath").textContent = p.strapText;
+    }
+    if (p.qrUrl && $("card-qr-img")) {
+      $("card-qr-img").setAttribute("src", p.qrUrl);
+    }
+    if (t.hero.cardPoster) {
+      const cp = t.hero.cardPoster;
+      if ($("poster-pill-top")) $("poster-pill-top").textContent = cp.pillTop;
+      if ($("poster-headline-top")) $("poster-headline-top").textContent = cp.headlineTop;
+      if ($("poster-school-top")) $("poster-school-top").textContent = cp.schoolTop;
+      if ($("poster-school-sub")) $("poster-school-sub").textContent = cp.schoolSub;
+      if ($("poster-side-vertical")) $("poster-side-vertical").textContent = cp.sideVertical;
+      if ($("poster-bottom-left")) $("poster-bottom-left").textContent = cp.bottomLeft;
+      if ($("poster-back-corner")) $("poster-back-corner").textContent = cp.backCorner;
+      if ($("poster-back-connect")) $("poster-back-connect").textContent = cp.backConnect;
+      if ($("flip-card-btn")) $("flip-card-btn").textContent = cp.flipBtn;
+    }
+    if ($("poster-back-domain-vert")) {
+      $("poster-back-domain-vert").textContent = p.domain.toUpperCase();
+    }
+    if ($("poster-back-role")) {
+      $("poster-back-role").textContent = t.hero.badgeRole + " · NEU";
+    }
 
     renderModeDynamicLabels();
 
@@ -1027,60 +1157,107 @@
       )
       .join("");
 
-    // 03 / Honors & Case Studies
+    // 03 / Certificates & Achievements + Category Filter Tabs
     $("honors-tag").textContent = t.sections.honorsTag;
     $("honors-title").textContent = t.sections.honorsTitle;
     $("honors-desc").textContent = t.sections.honorsDesc;
 
-    $("honors-grid").innerHTML = t.honors
-      .map((h) => {
-        const imgSrc =
-          p.illustrations && h.imageKey && p.illustrations[h.imageKey]
-            ? p.illustrations[h.imageKey]
-            : "";
-        return `
-      <article class="honor-card spotlight-card tilt-card corner-frame reveal in-view">
-        ${cornersHtml()}
-        <div>
-          ${
-            imgSrc
-              ? `<div
-                  class="honor-visual-cover lightbox-trigger"
-                  role="button"
-                  tabindex="0"
-                  data-img="${escapeHtml(imgSrc)}"
-                  data-title="${escapeHtml(h.title)}"
-                  data-desc="${escapeHtml(h.issuer + " · " + h.metric)}"
-                >
-                  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(h.title)}" loading="lazy" />
-                  <span class="fig-badge">${escapeHtml(h.figCode || "")}</span>
-                  <span class="proof-zoom-pill">🔍</span>
-                </div>`
-              : ""
-          }
-          <div class="honor-body">
-            <div class="honor-top-bar">
-              <span class="honor-rank">${escapeHtml(h.rank)}</span>
-              <span class="honor-date">${escapeHtml(h.date)}</span>
-            </div>
-            <h3 class="honor-title">${escapeHtml(h.title)}</h3>
-            <div class="honor-issuer">${escapeHtml(h.issuer)}</div>
+    function renderHonorsCards() {
+      const tabsEl = $("honors-tabs");
+      if (tabsEl && t.sections.honorsTabs) {
+        const counts = {
+          all: t.honors.length,
+          certificate: t.honors.filter((x) => x.category === "certificate").length,
+          award: t.honors.filter((x) => x.category === "award").length
+        };
+        const tabDefs = [
+          { key: "all", label: t.sections.honorsTabs.all, count: counts.all },
+          { key: "certificate", label: t.sections.honorsTabs.certificate, count: counts.certificate },
+          { key: "award", label: t.sections.honorsTabs.award, count: counts.award }
+        ];
+        tabsEl.innerHTML = tabDefs
+          .map(
+            (tb) => `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${activeHonorTab === tb.key ? "true" : "false"}"
+            class="honor-tab-btn ${activeHonorTab === tb.key ? "active" : ""}"
+            data-honor-tab="${escapeHtml(tb.key)}"
+          >
+            <span>${escapeHtml(tb.label)}</span>
+            <span class="honor-tab-count">(${tb.count})</span>
+          </button>
+        `
+          )
+          .join("");
 
-            <div class="case-block">
-              <div class="case-label">${escapeHtml(h.challengeLabel)}</div>
-              <p class="case-text">${escapeHtml(h.challenge)}</p>
-            </div>
-            <div class="case-block">
-              <div class="case-label">${escapeHtml(h.solutionLabel)}</div>
-              <p class="case-text">${escapeHtml(h.solution)}</p>
+        tabsEl.querySelectorAll(".honor-tab-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeHonorTab = btn.dataset.honorTab || "all";
+            renderHonorsCards();
+            bindInteractiveCards();
+          });
+        });
+      }
+
+      const filteredHonors =
+        activeHonorTab === "all"
+          ? t.honors
+          : t.honors.filter((h) => h.category === activeHonorTab);
+
+      $("honors-grid").innerHTML = filteredHonors
+        .map((h) => {
+          const imgSrc =
+            p.illustrations && h.imageKey && p.illustrations[h.imageKey]
+              ? p.illustrations[h.imageKey]
+              : "";
+          return `
+        <article class="honor-card spotlight-card tilt-card corner-frame reveal in-view">
+          ${cornersHtml()}
+          <div>
+            ${
+              imgSrc
+                ? `<div
+                    class="honor-visual-cover lightbox-trigger"
+                    role="button"
+                    tabindex="0"
+                    data-img="${escapeHtml(imgSrc)}"
+                    data-title="${escapeHtml(h.title)}"
+                    data-desc="${escapeHtml(h.issuer + " · " + h.metric)}"
+                  >
+                    <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(h.title)}" loading="lazy" />
+                    <span class="fig-badge">${escapeHtml(h.figCode || "")}</span>
+                    <span class="proof-zoom-pill">🔍</span>
+                  </div>`
+                : ""
+            }
+            <div class="honor-body">
+              <div class="honor-top-bar">
+                <span class="honor-rank">${escapeHtml(h.rank)}</span>
+                <span class="honor-date">${escapeHtml(h.date)}</span>
+              </div>
+              <h3 class="honor-title">${escapeHtml(h.title)}</h3>
+              <div class="honor-issuer">${escapeHtml(h.issuer)}</div>
+
+              <div class="case-block">
+                <div class="case-label">${escapeHtml(h.challengeLabel)}</div>
+                <p class="case-text">${escapeHtml(h.challenge)}</p>
+              </div>
+              <div class="case-block">
+                <div class="case-label">${escapeHtml(h.solutionLabel)}</div>
+                <p class="case-text">${escapeHtml(h.solution)}</p>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="honor-metric-footer">✦ ${escapeHtml(h.metric)}</div>
-      </article>
-    `;
-      })
-      .join("");
+          <div class="honor-metric-footer">✦ ${escapeHtml(h.metric)}</div>
+        </article>
+      `;
+        })
+        .join("");
+    }
+
+    renderHonorsCards();
 
     // 04 / Education & Skills
     $("edu-tag").textContent = t.sections.educationTag;
@@ -1147,10 +1324,23 @@
       )
       .join("");
 
-    // 05 / Contact & Footer
+    // 05 / Contact Me & Footer
     $("contact-tag").textContent = t.sections.contactTag;
     $("contact-title").textContent = t.sections.contactTitle;
     $("contact-desc").textContent = t.sections.contactDesc;
+
+    if ($("contact-form-title")) $("contact-form-title").textContent = t.contact.formTitle;
+    if ($("contact-form-subtitle")) $("contact-form-subtitle").textContent = t.contact.formSubtitle;
+    if ($("cf-name-label")) $("cf-name-label").textContent = t.contact.nameLabel;
+    if ($("cf-name")) $("cf-name").setAttribute("placeholder", t.contact.namePlaceholder);
+    if ($("cf-email-label")) $("cf-email-label").textContent = t.contact.emailInputLabel;
+    if ($("cf-email")) $("cf-email").setAttribute("placeholder", t.contact.emailPlaceholder);
+    if ($("cf-msg-label")) $("cf-msg-label").textContent = t.contact.msgLabel;
+    if ($("cf-message")) $("cf-message").setAttribute("placeholder", t.contact.msgPlaceholder);
+    if ($("cf-submit-btn")) $("cf-submit-btn").textContent = t.contact.sendBtn;
+    if ($("contact-channels-title")) $("contact-channels-title").textContent = t.contact.channelsTitle;
+    if ($("contact-channels-subtitle")) $("contact-channels-subtitle").textContent = t.contact.channelsSubtitle;
+    if ($("back-to-top-btn")) $("back-to-top-btn").textContent = t.contact.backToTop;
 
     $("contact-email-label").textContent = t.contact.emailLabel;
     $("contact-email-val").textContent = p.email;
@@ -1192,6 +1382,41 @@
       e.preventDefault();
       copyEmail();
     });
+
+    const contactForm = $("contact-form");
+    if (contactForm) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const t = DATA.i18n[currentLang];
+        const senderName = ($("cf-name") && $("cf-name").value.trim()) || "";
+        const senderEmail = ($("cf-email") && $("cf-email").value.trim()) || "";
+        const msgBody = ($("cf-message") && $("cf-message").value.trim()) || "";
+        const subject = encodeURIComponent(
+          (currentLang === "vi" ? "Liên hệ từ Portfolio — " : "Portfolio Inquiry — ") +
+            (senderName || senderEmail)
+        );
+        const body = encodeURIComponent(
+          msgBody +
+            "\n\n---\n" +
+            (currentLang === "vi" ? "Người gửi: " : "From: ") +
+            senderName +
+            (senderEmail ? " (" + senderEmail + ")" : "")
+        );
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(DATA.profile.email).catch(() => {});
+        }
+        showToast(t.contact.sentToast + " (" + DATA.profile.email + ")");
+        window.location.href = "mailto:" + DATA.profile.email + "?subject=" + subject + "&body=" + body;
+        contactForm.reset();
+      });
+    }
+
+    const backToTopBtn = $("back-to-top-btn");
+    if (backToTopBtn) {
+      backToTopBtn.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
 
     // Command Palette & Lightbox
     $("cmd-open-btn").addEventListener("click", openCmdModal);

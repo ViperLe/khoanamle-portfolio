@@ -154,7 +154,7 @@ window.PORTFOLIO_DATA = {
         experienceTitle: "Professional Experience",
         experienceDesc:
           "Transforming fragmented operations into scalable data systems and high-trust partner ecosystems.",
-        experienceFigCaption: "FIG. 01 — IN THE FIELD: CLIENT & PARTNER ENGAGEMENT",
+        experienceFigCaption: "IN THE FIELD: CLIENT & PARTNER ENGAGEMENT",
         honorsTag: "03 / Strategic Case Studies & Honors",
         honorsTitle: "Distinctions & Case Breakdowns",
         honorsDesc:
@@ -163,7 +163,7 @@ window.PORTFOLIO_DATA = {
         educationTitle: "Education & Quantitative Toolkit",
         educationDesc:
           "Rigorous training in International Economics paired with statistical modeling and business productivity software.",
-        educationFigCaption: "FIG. 03 — QUANTITATIVE ECONOMETRICS & DATA SCIENCE · NEU AEP",
+        educationFigCaption: "SẢNH A2 NEU",
         contactTag: "05 / Initiate Collaboration",
         contactTitle: "Ready to Drive Strategic Growth",
         contactDesc:
@@ -460,7 +460,7 @@ window.PORTFOLIO_DATA = {
         experienceTitle: "Kinh Nghiệm Làm Việc",
         experienceDesc:
           "Chuyển đổi quy trình rời rạc thành hệ thống dữ liệu tập trung và phát triển mạng lưới đối tác bền vững.",
-        experienceFigCaption: "HÌNH 01 — LÀM VIỆC TRỰC TIẾP CÙNG KHÁCH HÀNG & ĐỐI TÁC",
+        experienceFigCaption: "LÀM VIỆC TRỰC TIẾP CÙNG KHÁCH HÀNG & ĐỐI TÁC",
         honorsTag: "03 / Giải Thưởng & Phân Tích Case Study",
         honorsTitle: "Thành Tích & Đề Án Tiêu Biểu",
         honorsDesc:
@@ -469,7 +469,7 @@ window.PORTFOLIO_DATA = {
         educationTitle: "Học Vấn & Bộ Kỹ Năng Định Lượng",
         educationDesc:
           "Kết hợp nền tảng Kinh tế Quốc tế (AEP) cùng các phần mềm phân tích thống kê và quản trị hiện đại.",
-        educationFigCaption: "HÌNH 03 — KINH TẾ LƯỢNG & KHOA HỌC DỮ LIỆU · NEU AEP",
+        educationFigCaption: "SẢNH A2 NEU",
         contactTag: "05 / Kết Nối Trực Tiếp",
         contactTitle: "Sẵn Sàng Đồng Hành Tạo Giá Trị Mới",
         contactDesc:

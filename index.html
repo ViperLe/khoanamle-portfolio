@@ -17,11 +17,11 @@
     <meta property="og:url" content="https://khoanamle.id.vn" />
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
 
-    <!-- Fonts with complete Vietnamese glyph coverage -->
+    <!-- Fonts: Newsreader (Editorial Display Serif) + Be Vietnam Pro (Vietnamese-Native Sans) + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&display=swap"
       rel="stylesheet"
     />
 
@@ -149,6 +149,51 @@
     <main id="top">
       <!-- HERO SECTION -->
       <section class="hero">
+        <!-- Serene Nature Backdrop + Gentle Passing Breeze Canvas -->
+        <div class="hero-nature-scene" aria-hidden="true">
+          <div class="hero-sunbeams"></div>
+
+          <!-- Distant Soft Misty Hills & Swaying Botanical Foliage -->
+          <svg class="hero-nature-svg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" fill="none">
+            <!-- Distant Soft Horizon Hills -->
+            <path
+              class="nature-hill-far"
+              d="M0 510C220 455 430 475 670 505C920 535 1170 450 1440 485V640H0V510Z"
+            />
+            <path
+              class="nature-hill-mid"
+              d="M0 548C260 515 510 565 810 530C1060 500 1270 525 1440 552V640H0V548Z"
+            />
+            <!-- Gentle Swaying Botanical Eucalyptus Branch (Upper Right Corner) -->
+            <g class="botanical-branch branch-top-right">
+              <path
+                class="branch-stem"
+                d="M1455 -10C1380 48 1312 110 1235 156"
+                stroke-width="1.6"
+                stroke-linecap="round"
+              />
+              <ellipse cx="1385" cy="48" rx="26" ry="11" transform="rotate(-24 1385 48)" />
+              <ellipse cx="1342" cy="88" rx="28" ry="11" transform="rotate(18 1342 88)" />
+              <ellipse cx="1335" cy="58" rx="24" ry="10" transform="rotate(-38 1335 58)" />
+              <ellipse cx="1290" cy="122" rx="26" ry="10" transform="rotate(14 1290 122)" />
+              <ellipse cx="1278" cy="95" rx="22" ry="9" transform="rotate(-32 1278 95)" />
+              <ellipse cx="1240" cy="152" rx="22" ry="9" transform="rotate(-12 1240 152)" />
+            </g>
+            <!-- Soft Meadow Grass Silhouettes (Bottom Right Edge) -->
+            <g class="botanical-branch branch-bottom-right">
+              <path d="M1340 640Q1352 575 1378 530" stroke-width="1.5" stroke-linecap="round" />
+              <path d="M1362 640Q1380 585 1412 548" stroke-width="1.4" stroke-linecap="round" />
+              <path d="M1318 640Q1324 590 1342 552" stroke-width="1.3" stroke-linecap="round" />
+            </g>
+          </svg>
+
+          <!-- Live Gentle Wind Ribbons & Drifting Leaves Canvas -->
+          <canvas id="wind-canvas" class="hero-wind-canvas"></canvas>
+
+          <!-- Readability Cushion Behind Foreground Text -->
+          <div class="hero-readability-veil"></div>
+        </div>
+
         <div class="container hero-grid">
           <!-- Left Narrative & Typography -->
           <div class="hero-copy">

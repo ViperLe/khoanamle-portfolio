@@ -185,12 +185,12 @@ window.PORTFOLIO_DATA = {
             "Contract Negotiation"
           ],
           bullets: [
-            "Spearheaded the digitalization of BD operations by automating data workflows and building real-time performance dashboards, reducing manual reporting time by ~30%.",
+            "Spearheaded the digitalization of BD operations by automating data workflows and building real-time performance dashboards, reducing manual reporting time by **~30%**.",
             "Centralized fragmented partner data, enabling executive leadership to make informed, data-driven strategic decisions.",
             "Orchestrated nationwide ecosystem expansion, developing and executing growth strategies that significantly increased organizational market presence.",
-            "Managed and nurtured relationships with 10+ strategic partner groups, serving as the core liaison for inter-departmental marketing and BD initiatives.",
+            "Managed and nurtured relationships with **10+ strategic partner groups**, serving as the core liaison for inter-departmental marketing and BD initiatives.",
             "Led end-to-end contract lifecycles including drafting, rigorous review, and negotiation to ensure legal compliance and secure long-term, mutually beneficial partnership terms.",
-            "Recognized as 'Best Business Development Team Member' (October 2025) for exceptional performance and proactive leadership."
+            "Recognized as **'Best Business Development Team Member' (October 2025)** for exceptional performance and proactive leadership."
           ],
           galleryLabel: "VERIFIED PROOF-OF-WORK ARTIFACTS · CLICK ANY SLIDE TO ENLARGE",
           awardPreviewImg: "assets/experience/marwuy-best-october.jpg",
@@ -228,9 +228,9 @@ window.PORTFOLIO_DATA = {
             "Brand Partnerships"
           ],
           bullets: [
-            "Served as the upstream project assistant across 3 seasons of the competition, successfully onboarding and coordinating 10+ expert judges.",
-            "Provided end-to-end support for contestants and addressed viewer inquiries throughout all 3 seasons of the event.",
-            "Spearheaded social media communication on Threads over 3 seasons, achieving viral reach with 4,100+ views and 200+ reacts, while expanding brand presence through strategic partner collaborations."
+            "Served as the upstream project assistant across **3 seasons** of the competition, successfully onboarding and coordinating **10+ expert judges**.",
+            "Provided end-to-end support for contestants and addressed viewer inquiries throughout all **3 seasons** of the event.",
+            "Spearheaded social media communication on Threads over **3 seasons**, achieving viral reach with **4,100+ views** and **200+ reacts**, while expanding brand presence through strategic partner collaborations."
           ]
         }
       ],
@@ -493,12 +493,12 @@ window.PORTFOLIO_DATA = {
             "Đàm phán Hợp đồng"
           ],
           bullets: [
-            "Tiên phong số hóa hoạt động BD bằng cách tự động hóa luồng dữ liệu và xây dựng dashboard theo dõi thời gian thực, giảm khoảng 30% thời gian báo cáo thủ công.",
+            "Tiên phong số hóa hoạt động BD bằng cách tự động hóa luồng dữ liệu và xây dựng dashboard theo dõi thời gian thực, giảm khoảng **30% thời gian báo cáo thủ công**.",
             "Tập trung hóa dữ liệu đối tác phân mảnh, giúp ban điều hành đưa ra các quyết định chiến lược dựa trên dữ liệu chính xác.",
             "Điều phối mở rộng hệ sinh thái toàn quốc, hoạch định và triển khai chiến lược tăng trưởng nâng cao độ phủ thị trường.",
-            "Quản lý và chăm sóc hơn 10 nhóm đối tác chiến lược, làm đầu mối phối hợp trọng tâm giữa Marketing và BD.",
+            "Quản lý và chăm sóc **10+ nhóm đối tác chiến lược**, làm đầu mối phối hợp trọng tâm giữa Marketing và BD.",
             "Trực tiếp phụ trách vòng đời hợp đồng từ soạn thảo, rà soát chặt chẽ đến đàm phán đảm bảo tuân thủ pháp lý và lợi ích dài hạn.",
-            "Được vinh danh 'Best Business Development Team Member' (10/2025) nhờ hiệu suất vượt trội và tinh thần dẫn dắt chủ động."
+            "Được vinh danh **'Best Business Development Team Member' (10/2025)** nhờ hiệu suất vượt trội và tinh thần dẫn dắt chủ động."
           ],
           galleryLabel: "MINH CHỨNG THỰC CHIẾN TẠI MARWUY · BẤM VÀO ẢNH ĐỂ PHÓNG TO",
           awardPreviewImg: "assets/experience/marwuy-best-october.jpg",
@@ -536,9 +536,9 @@ window.PORTFOLIO_DATA = {
             "Hợp tác Thương hiệu"
           ],
           bullets: [
-            "Đảm nhiệm vai trò trợ lý dự án tuyến đầu qua 3 mùa giải liên tiếp, mời gọi và điều phối thành công hơn 10 giám khảo chuyên gia.",
-            "Hỗ trợ xuyên suốt cho thí sinh và giải đáp thắc mắc khán giả trong cả 3 mùa sự kiện.",
-            "Chủ trì truyền thông trên nền tảng Threads qua 3 mùa giải, đạt độ phủ tự nhiên hơn 4.100+ lượt xem và 200+ tương tác, mở rộng nhận diện qua hợp tác đối tác."
+            "Đảm nhiệm vai trò trợ lý dự án tuyến đầu qua **3 mùa giải liên tiếp**, mời gọi và điều phối thành công **10+ giám khảo chuyên gia**.",
+            "Hỗ trợ xuyên suốt cho thí sinh và giải đáp thắc mắc khán giả trong cả **3 mùa sự kiện**.",
+            "Chủ trì truyền thông trên nền tảng Threads qua **3 mùa giải**, đạt độ phủ tự nhiên **4.100+ lượt xem** và **200+ tương tác**, mở rộng nhận diện qua hợp tác đối tác."
           ]
         }
       ],

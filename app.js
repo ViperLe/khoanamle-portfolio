@@ -79,6 +79,13 @@
       .replace(/"/g, "&quot;");
   }
 
+  function formatRichText(str) {
+    return escapeHtml(str).replace(
+      /\*\*(.+?)\*\*/g,
+      '<strong class="exp-stat">$1</strong>'
+    );
+  }
+
   function cornersHtml() {
     return (
       '<span class="corner c-tl"></span>' +
@@ -242,8 +249,10 @@
   }
 
   /* ==========================================================================
-     3D PHYSICS DRAGGABLE LANYARD / PRESS CARD
+     GENTLE CONTINUOUS BREEZE + 3D PRESS CARD FLUTTER ("PHE PHẨY")
      ========================================================================== */
+  window.__breezeState = { strength: 1 };
+
   function initLanyardPhysics() {
     const stage = $("lanyard-stage");
     const wrapper = $("lanyard-wrapper");
@@ -254,17 +263,25 @@
 
     if (!stage || !wrapper || !card || !strapOuter || !strapInner) return;
 
+    const prefersReducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let dx = 0;
     let dy = 0;
     let vx = 0;
     let vy = 0;
     let isDragging = false;
+    let isHovering = false;
     let dragStartX = 0;
     let dragStartY = 0;
     let originDx = 0;
     let originDy = 0;
     let hoverTiltX = 0;
     let hoverTiltY = 0;
+
+    card.addEventListener("pointerenter", () => {
+      isHovering = true;
+    });
 
     card.addEventListener("pointerdown", (e) => {
       isDragging = true;
@@ -290,8 +307,8 @@
         dx = Math.max(-145, Math.min(145, rawX));
         dy = Math.max(-42, Math.min(150, rawY));
       } else {
-        hoverTiltY = ((relX - 50) / 50) * 9;
-        hoverTiltX = -((relY - 50) / 50) * 8;
+        hoverTiltY = ((relX - 50) / 50) * 7;
+        hoverTiltX = -((relY - 50) / 50) * 6;
       }
     });
 
@@ -306,6 +323,7 @@
     card.addEventListener("pointerup", releaseDrag);
     card.addEventListener("pointercancel", releaseDrag);
     card.addEventListener("pointerleave", () => {
+      isHovering = false;
       if (!isDragging) {
         hoverTiltX = 0;
         hoverTiltY = 0;
@@ -314,22 +332,51 @@
 
     let tick = 0;
     function step() {
-      tick += 0.022;
+      tick += prefersReducedMotion ? 0 : 0.018;
+
+      // Multi-harmonic gentle outdoor breeze (smoothly oscillates ~0.25 to ~1.75)
+      const breeze = prefersReducedMotion
+        ? 0.4
+        : 1.0 +
+          0.42 * Math.sin(tick * 0.85) +
+          0.25 * Math.sin(tick * 1.95 + 1.1) +
+          0.14 * Math.sin(tick * 3.35 + 2.3);
+      window.__breezeState.strength = breeze;
+
       if (!isDragging) {
-        const baseTilt = currentTheme === "light" ? -3.5 : 0;
-        const idleTargetX = baseTilt + Math.sin(tick) * 4;
-        const idleTargetY = Math.cos(tick * 1.3) * 2.5;
-        const k = 0.085;
-        const damping = 0.86;
-        vx = (vx + (idleTargetX - dx) * k) * damping;
-        vy = (vy + (idleTargetY - dy) * k) * damping;
+        // Gentle rightward breeze lean (kept calm ~3px–11px so text is always easy to read)
+        const calmFactor = isHovering ? 0.35 : 1.0;
+        const windTargetX = 6.2 * breeze * calmFactor;
+        const windTargetY = (-1.1 * breeze + Math.cos(tick * 1.55) * 1.6) * calmFactor;
+        const k = 0.065;
+        const damping = 0.88;
+        vx = (vx + (windTargetX - dx) * k) * damping;
+        vy = (vy + (windTargetY - dy) * k) * damping;
         dx += vx;
         dy += vy;
       }
 
-      const rotZ = Math.max(-24, Math.min(24, -dx * 0.085 + vx * 0.35));
-      const rotX = isDragging ? Math.max(-18, Math.min(18, -dy * 0.08)) : hoverTiltX;
-      const rotY = isDragging ? Math.max(-20, Math.min(20, dx * 0.09)) : hoverTiltY;
+      // Soft "phe phẩy" paper flutter in 3D without making text hard to read
+      const flutterScale = prefersReducedMotion ? 0 : isHovering ? 0.25 : 1.0;
+      const windFlutterY =
+        (Math.sin(tick * 2.1) * 3.8 + Math.sin(tick * 3.7 + 0.8) * 1.5) * flutterScale;
+      const windFlutterX =
+        (1.1 + Math.cos(tick * 1.8 + 0.5) * 1.7) * flutterScale;
+
+      if (!isDragging && !isHovering && glare) {
+        glare.style.setProperty("--gx", (52 + windFlutterY * 3.2).toFixed(1) + "%");
+        glare.style.setProperty("--gy", (28 + windFlutterX * 2.5).toFixed(1) + "%");
+      }
+
+      const rotZ = isDragging
+        ? Math.max(-24, Math.min(24, -dx * 0.085 + vx * 0.35))
+        : Math.max(-5, Math.min(5, -dx * 0.22 + Math.sin(tick * 1.4) * 0.7 * flutterScale));
+      const rotX = isDragging
+        ? Math.max(-18, Math.min(18, -dy * 0.08))
+        : hoverTiltX + windFlutterX;
+      const rotY = isDragging
+        ? Math.max(-20, Math.min(20, dx * 0.09))
+        : hoverTiltY + windFlutterY;
 
       wrapper.style.transform =
         `translate3d(calc(-50% + ${dx.toFixed(2)}px), ${dy.toFixed(2)}px, 0) ` +
@@ -340,8 +387,10 @@
       const ay = 14;
       const bx = ax + dx * 0.96;
       const by = 74 + dy;
-      const cx = ax + dx * 0.38;
-      const cy = (ay + by) * 0.52 + Math.max(0, 16 - dy * 0.15);
+      // Ribbon billows gently to the right with the breeze
+      const ribbonBillow = isDragging ? 0 : breeze * 4.8 * flutterScale;
+      const cx = ax + dx * 0.45 + ribbonBillow;
+      const cy = (ay + by) * 0.52 + Math.max(0, 15 - dy * 0.14);
 
       const dPath = `M ${ax.toFixed(1)} ${ay} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
       strapOuter.setAttribute("d", dPath);
@@ -351,6 +400,145 @@
     }
 
     requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     PASSING WIND RIBBONS & FLOATING BOTANICAL LEAVES (Canvas)
+     ========================================================================== */
+  function initNatureWind() {
+    const canvas = $("wind-canvas");
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let w = 0;
+    let h = 0;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = canvas.clientWidth || window.innerWidth;
+      h = canvas.clientHeight || 600;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    // Gentle wind streamlines sweeping left -> right across the Hero & Press Card
+    const ribbons = Array.from({ length: 6 }, (_, i) => ({
+      x: (i / 6) * 1400,
+      yRatio: 0.16 + i * 0.135,
+      len: 210 + (i % 3) * 75,
+      amp: 10 + (i % 3) * 6,
+      speed: 1.05 + (i % 4) * 0.24,
+      phase: i * 1.3
+    }));
+
+    // Delicate floating botanical leaves riding the breeze
+    const leaves = Array.from({ length: 11 }, (_, i) => ({
+      x: Math.random() * 1300,
+      yRatio: 0.1 + Math.random() * 0.78,
+      size: 4.5 + (i % 4) * 1.4,
+      speed: 0.65 + (i % 5) * 0.18,
+      wobble: Math.random() * Math.PI * 2,
+      wobbleSpeed: 0.018 + (i % 3) * 0.007,
+      angle: Math.random() * Math.PI,
+      warm: i % 3 === 0
+    }));
+
+    let t = 0;
+    function renderWind() {
+      ctx.clearRect(0, 0, w, h);
+      t += 0.016;
+      const gust = (window.__breezeState && window.__breezeState.strength) || 1;
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
+      // 1. Draw silky wind streamlines
+      ribbons.forEach((r) => {
+        r.x += r.speed * (0.75 + gust * 0.42);
+        if (r.x - r.len > w + 80) {
+          r.x = -80;
+        }
+
+        const startX = r.x - r.len;
+        const endX = r.x;
+        const baseY = h * r.yRatio;
+
+        const grad = ctx.createLinearGradient(startX, baseY, endX, baseY);
+        if (isLight) {
+          grad.addColorStop(0, "rgba(102, 140, 104, 0)");
+          grad.addColorStop(0.45, "rgba(102, 140, 104, 0.22)");
+          grad.addColorStop(0.8, "rgba(186, 152, 104, 0.16)");
+          grad.addColorStop(1, "rgba(102, 140, 104, 0)");
+        } else {
+          grad.addColorStop(0, "rgba(148, 210, 186, 0)");
+          grad.addColorStop(0.5, "rgba(148, 210, 186, 0.15)");
+          grad.addColorStop(0.82, "rgba(218, 179, 78, 0.12)");
+          grad.addColorStop(1, "rgba(148, 210, 186, 0)");
+        }
+
+        ctx.beginPath();
+        const steps = 18;
+        for (let s = 0; s <= steps; s++) {
+          const px = startX + (r.len * s) / steps;
+          const py =
+            baseY +
+            Math.sin(px * 0.011 + t * 1.4 + r.phase) * r.amp +
+            Math.cos(px * 0.005 - t) * 4;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 1.35;
+        ctx.lineCap = "round";
+        ctx.stroke();
+      });
+
+      // 2. Draw delicate drifting leaves
+      leaves.forEach((lf) => {
+        lf.x += lf.speed * (0.7 + gust * 0.4);
+        lf.wobble += lf.wobbleSpeed;
+        lf.angle += 0.012 * Math.cos(lf.wobble);
+
+        if (lf.x > w + 30) {
+          lf.x = -30;
+          lf.yRatio = 0.1 + Math.random() * 0.78;
+        }
+
+        const lx = lf.x;
+        const ly = h * lf.yRatio + Math.sin(lf.wobble) * 14;
+
+        ctx.save();
+        ctx.translate(lx, ly);
+        ctx.rotate(lf.angle + Math.sin(lf.wobble) * 0.35);
+        ctx.scale(1, 0.62 + 0.28 * Math.sin(lf.wobble * 1.3));
+
+        ctx.beginPath();
+        ctx.moveTo(-lf.size, 0);
+        ctx.quadraticCurveTo(0, -lf.size * 0.85, lf.size, 0);
+        ctx.quadraticCurveTo(0, lf.size * 0.85, -lf.size, 0);
+        ctx.closePath();
+
+        if (isLight) {
+          ctx.fillStyle = lf.warm
+            ? "rgba(196, 146, 88, 0.26)"
+            : "rgba(104, 144, 106, 0.26)";
+        } else {
+          ctx.fillStyle = lf.warm
+            ? "rgba(218, 179, 78, 0.22)"
+            : "rgba(134, 198, 170, 0.2)";
+        }
+        ctx.fill();
+        ctx.restore();
+      });
+
+      requestAnimationFrame(renderWind);
+    }
+
+    requestAnimationFrame(renderWind);
   }
 
   /* ==========================================================================
@@ -800,7 +988,7 @@
           ${item.tags.map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join("")}
         </div>
         <ul class="exp-bullets">
-          ${item.bullets.map((bl) => `<li>${escapeHtml(bl)}</li>`).join("")}
+          ${item.bullets.map((bl) => `<li>${formatRichText(bl)}</li>`).join("")}
         </ul>
         ${
           item.gallery && item.gallery.length
@@ -1098,6 +1286,7 @@
     setupGlobalInteractions();
     initRoleRotator();
     initLanyardPhysics();
+    initNatureWind();
     initGlobeCanvas();
   });
 })();

@@ -154,7 +154,7 @@ window.PORTFOLIO_DATA = {
         experienceTitle: "Professional Experience",
         experienceDesc:
           "Transforming fragmented operations into scalable data systems and high-trust partner ecosystems.",
-        experienceFigCaption: "FIG. 01 — BD WORKFLOW DIGITALIZATION & ECOSYSTEM ANALYTICS (-30% MANUAL OVERHEAD)",
+        experienceFigCaption: "FIG. 01 — IN THE FIELD: CLIENT & PARTNER ENGAGEMENT",
         honorsTag: "03 / Strategic Case Studies & Honors",
         honorsTitle: "Distinctions & Case Breakdowns",
         honorsDesc:
@@ -460,7 +460,7 @@ window.PORTFOLIO_DATA = {
         experienceTitle: "Kinh Nghiệm Làm Việc",
         experienceDesc:
           "Chuyển đổi quy trình rời rạc thành hệ thống dữ liệu tập trung và phát triển mạng lưới đối tác bền vững.",
-        experienceFigCaption: "HÌNH 01 — SỐ HÓA QUY TRÌNH BD & HỆ THỐNG PHÂN TÍCH DỮ LIỆU (-30% THỜI GIAN BÁO CÁO)",
+        experienceFigCaption: "HÌNH 01 — LÀM VIỆC TRỰC TIẾP CÙNG KHÁCH HÀNG & ĐỐI TÁC",
         honorsTag: "03 / Giải Thưởng & Phân Tích Case Study",
         honorsTitle: "Thành Tích & Đề Án Tiêu Biểu",
         honorsDesc:

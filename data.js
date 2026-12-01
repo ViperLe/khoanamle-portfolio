@@ -112,7 +112,9 @@ window.PORTFOLIO_DATA = {
           title: "Manual Reporting Time Reduced",
           desc: "Built automated BD data pipelines & real-time executive dashboards at Marwuy Youth Foundation.",
           beforeLabel: "Legacy Manual Reporting",
-          afterLabel: "Automated Live Dashboard"
+          afterLabel: "Automated Live Dashboard",
+          linkLabel: "Detailed output clicked here",
+          linkUrl: "https://zsga0egx44w8.sg.larksuite.com/share/base/dashboard/shrlgGGCdvtauB1P2FZtzxVq5jb"
         },
         partners: {
           badge: "ECOSYSTEM EXPANSION",
@@ -418,7 +420,9 @@ window.PORTFOLIO_DATA = {
           title: "Giảm Thời Gian Báo Cáo Thủ Công",
           desc: "Tự động hóa luồng dữ liệu BD & xây dựng dashboard thời gian thực tại Marwuy Youth Foundation.",
           beforeLabel: "Quy trình thủ công cũ",
-          afterLabel: "Dashboard tự động hóa"
+          afterLabel: "Dashboard tự động hóa",
+          linkLabel: "Xem chi tiết kết quả tại đây",
+          linkUrl: "https://zsga0egx44w8.sg.larksuite.com/share/base/dashboard/shrlgGGCdvtauB1P2FZtzxVq5jb"
         },
         partners: {
           badge: "MỞ RỘNG HỆ SINH THÁI",

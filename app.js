@@ -691,6 +691,13 @@
             <div class="wf-track"><div class="wf-fill-new"></div></div>
           </div>
         </div>
+        ${
+          b.automation.linkUrl
+            ? `<a class="wf-detail-link" href="${escapeHtml(b.automation.linkUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+                b.automation.linkLabel || "Details"
+              )} <span aria-hidden="true">&#8599;</span></a>`
+            : ""
+        }
       </article>
 
       <article class="bento-cell span-4 spotlight-card corner-frame reveal in-view">

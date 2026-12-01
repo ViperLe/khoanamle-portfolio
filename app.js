@@ -1,0 +1,1015 @@
+(function () {
+  const DATA = window.PORTFOLIO_DATA;
+  if (!DATA) return;
+
+  let currentLang = localStorage.getItem("lkn_lang") || "en";
+  if (!DATA.i18n[currentLang]) currentLang = "en";
+
+  let currentTheme = localStorage.getItem("lkn_theme") || "dark";
+  document.documentElement.setAttribute("data-theme", currentTheme);
+
+  let roleIdx = 0;
+  let roleFlipTimeout = null;
+  let globalPointerX = 0;
+  let globalPointerY = 0;
+
+  const $ = (id) => document.getElementById(id);
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function cornersHtml() {
+    return (
+      '<span class="corner c-tl"></span>' +
+      '<span class="corner c-tr"></span>' +
+      '<span class="corner c-bl"></span>' +
+      '<span class="corner c-br"></span>'
+    );
+  }
+
+  function showToast(message) {
+    const toast = $("toast");
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("visible");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => {
+      toast.classList.remove("visible");
+    }, 2600);
+  }
+
+  function copyEmail() {
+    const t = DATA.i18n[currentLang];
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(DATA.profile.email).then(() => {
+        showToast(t.hero.copied + " (" + DATA.profile.email + ")");
+      });
+    } else {
+      window.location.href = "mailto:" + DATA.profile.email;
+    }
+  }
+
+  function setMode(mode) {
+    if (mode !== "dark" && mode !== "light") return;
+    currentTheme = mode;
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    localStorage.setItem("lkn_theme", currentTheme);
+    renderModeDynamicLabels();
+  }
+
+  function renderModeDynamicLabels() {
+    const t = DATA.i18n[currentLang];
+    const isDark = currentTheme === "dark";
+
+    $("mode-dark-btn").classList.toggle("active", isDark);
+    $("mode-light-btn").classList.toggle("active", !isDark);
+
+    $("style-persona-tag").textContent = isDark ? t.modes.darkTag : t.modes.lightTag;
+    $("hero-greeting").textContent = isDark ? t.hero.greetingDark : t.hero.greetingLight;
+    $("hero-name").textContent = isDark ? t.hero.nameUpper : t.hero.name;
+    $("badge-name").textContent = isDark ? t.hero.nameUpper : t.hero.name;
+    $("badge-status").textContent = "● " + (isDark ? t.hero.badgeStatusDark : t.hero.badgeStatusLight);
+    $("lanyard-hint").textContent = isDark ? t.hero.lanyardHintDark : t.hero.lanyardHintLight;
+    $("editorial-stamp").textContent = t.modes.stampText;
+  }
+
+  function setLanguage(lang) {
+    if (!DATA.i18n[lang]) return;
+    clearTimeout(roleFlipTimeout);
+    currentLang = lang;
+    localStorage.setItem("lkn_lang", currentLang);
+    roleIdx = 0;
+    const slotEl = $("role-slot-item");
+    if (slotEl) slotEl.classList.remove("flip-out", "flip-in-prep");
+    render();
+  }
+
+  /* ==========================================================================
+     AVATAR LOADER + INSTANT LOCAL FILE PREVIEW
+     ========================================================================== */
+  function initAvatar() {
+    const shell = $("avatar-shell");
+    const img = $("avatar-img");
+    if (!shell || !img) return;
+
+    img.onload = () => shell.classList.add("has-image");
+    img.onerror = () => {
+      // Fallback to stored preview if assets/avatar.jpg is not present yet
+      const saved = localStorage.getItem("lkn_custom_avatar");
+      if (saved && img.src !== saved) {
+        img.src = saved;
+      } else {
+        shell.classList.remove("has-image");
+      }
+    };
+
+    const saved = localStorage.getItem("lkn_custom_avatar");
+    if (DATA.profile.avatarUrl) {
+      img.src = DATA.profile.avatarUrl;
+    } else if (saved) {
+      img.src = saved;
+    }
+
+    const fileInput = $("avatar-file-input");
+    if (fileInput) {
+      fileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const dataUrl = ev.target.result;
+          try {
+            localStorage.setItem("lkn_custom_avatar", dataUrl);
+          } catch (_) {}
+          img.src = dataUrl;
+          shell.classList.add("has-image");
+          showToast(DATA.i18n[currentLang].hero.avatarUpdated);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+  }
+
+  function triggerAvatarUpload() {
+    const fileInput = $("avatar-file-input");
+    if (fileInput) fileInput.click();
+  }
+
+  /* ==========================================================================
+     LIVE HANOI CLOCK (GMT+7)
+     ========================================================================== */
+  function updateClock() {
+    const el = $("live-clock");
+    if (!el) return;
+    try {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: DATA.profile.timezone || "Asia/Ho_Chi_Minh",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      });
+      el.textContent = fmt.format(now);
+    } catch (_) {
+      el.textContent = new Date().toLocaleTimeString();
+    }
+  }
+
+  /* ==========================================================================
+     KINETIC SLOT-FLIPPER ROLE ROTATOR
+     ========================================================================== */
+  function initRoleRotator() {
+    setInterval(() => {
+      const el = $("role-slot-item");
+      const roles = DATA.i18n[currentLang].hero.roles;
+      if (!el || !roles || roles.length < 2) return;
+
+      el.classList.add("flip-out");
+      roleFlipTimeout = setTimeout(() => {
+        roleIdx = (roleIdx + 1) % DATA.i18n[currentLang].hero.roles.length;
+        el.classList.remove("flip-out");
+        el.classList.add("flip-in-prep");
+        el.textContent = DATA.i18n[currentLang].hero.roles[roleIdx];
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            el.classList.remove("flip-in-prep");
+          });
+        });
+      }, 280);
+    }, 2700);
+  }
+
+  /* ==========================================================================
+     3D PHYSICS DRAGGABLE LANYARD / PRESS CARD
+     ========================================================================== */
+  function initLanyardPhysics() {
+    const stage = $("lanyard-stage");
+    const wrapper = $("lanyard-wrapper");
+    const card = $("lanyard-card");
+    const glare = $("card-glare");
+    const strapOuter = $("lanyard-strap-outer");
+    const strapInner = $("lanyard-strap-inner");
+
+    if (!stage || !wrapper || !card || !strapOuter || !strapInner) return;
+
+    let dx = 0;
+    let dy = 0;
+    let vx = 0;
+    let vy = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let originDx = 0;
+    let originDy = 0;
+    let hoverTiltX = 0;
+    let hoverTiltY = 0;
+
+    card.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      card.setPointerCapture(e.pointerId);
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      originDx = dx;
+      originDy = dy;
+      vx = 0;
+      vy = 0;
+    });
+
+    card.addEventListener("pointermove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const relX = ((e.clientX - rect.left) / rect.width) * 100;
+      const relY = ((e.clientY - rect.top) / rect.height) * 100;
+      glare.style.setProperty("--gx", relX.toFixed(1) + "%");
+      glare.style.setProperty("--gy", relY.toFixed(1) + "%");
+
+      if (isDragging) {
+        const rawX = originDx + (e.clientX - dragStartX);
+        const rawY = originDy + (e.clientY - dragStartY);
+        dx = Math.max(-145, Math.min(145, rawX));
+        dy = Math.max(-42, Math.min(150, rawY));
+      } else {
+        hoverTiltY = ((relX - 50) / 50) * 9;
+        hoverTiltX = -((relY - 50) / 50) * 8;
+      }
+    });
+
+    function releaseDrag(e) {
+      if (!isDragging) return;
+      isDragging = false;
+      try {
+        card.releasePointerCapture(e.pointerId);
+      } catch (_) {}
+    }
+
+    card.addEventListener("pointerup", releaseDrag);
+    card.addEventListener("pointercancel", releaseDrag);
+    card.addEventListener("pointerleave", () => {
+      if (!isDragging) {
+        hoverTiltX = 0;
+        hoverTiltY = 0;
+      }
+    });
+
+    let tick = 0;
+    function step() {
+      tick += 0.022;
+      if (!isDragging) {
+        const baseTilt = currentTheme === "light" ? -3.5 : 0;
+        const idleTargetX = baseTilt + Math.sin(tick) * 4;
+        const idleTargetY = Math.cos(tick * 1.3) * 2.5;
+        const k = 0.085;
+        const damping = 0.86;
+        vx = (vx + (idleTargetX - dx) * k) * damping;
+        vy = (vy + (idleTargetY - dy) * k) * damping;
+        dx += vx;
+        dy += vy;
+      }
+
+      const rotZ = Math.max(-24, Math.min(24, -dx * 0.085 + vx * 0.35));
+      const rotX = isDragging ? Math.max(-18, Math.min(18, -dy * 0.08)) : hoverTiltX;
+      const rotY = isDragging ? Math.max(-20, Math.min(20, dx * 0.09)) : hoverTiltY;
+
+      wrapper.style.transform =
+        `translate3d(calc(-50% + ${dx.toFixed(2)}px), ${dy.toFixed(2)}px, 0) ` +
+        `rotateZ(${rotZ.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+      const stageW = stage.clientWidth || 400;
+      const ax = stageW / 2;
+      const ay = 14;
+      const bx = ax + dx * 0.96;
+      const by = 74 + dy;
+      const cx = ax + dx * 0.38;
+      const cy = (ay + by) * 0.52 + Math.max(0, 16 - dy * 0.15);
+
+      const dPath = `M ${ax.toFixed(1)} ${ay} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+      strapOuter.setAttribute("d", dPath);
+      strapInner.setAttribute("d", dPath);
+
+      requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  /* ==========================================================================
+     3D WIREFRAME / MERIDIAN GLOBE (Canvas)
+     ========================================================================== */
+  function initGlobeCanvas() {
+    const canvas = $("globe-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let rotY = 0.4;
+
+    const hubs = [
+      { lat: 21.02, lon: 105.83, primary: true },
+      { lat: 1.35, lon: 103.82 },
+      { lat: 35.67, lon: 139.65 },
+      { lat: 51.5, lon: -0.12 },
+      { lat: 37.77, lon: -122.41 },
+      { lat: -33.86, lon: 151.2 },
+      { lat: 25.2, lon: 55.27 }
+    ];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = canvas.clientWidth || 440;
+      height = canvas.clientHeight || 520;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+
+    function project(latDeg, lonDeg, radius, tiltX, spinY) {
+      const lat = (latDeg * Math.PI) / 180;
+      const lon = (lonDeg * Math.PI) / 180 + spinY;
+
+      const x0 = radius * Math.cos(lat) * Math.sin(lon);
+      const y0 = -radius * Math.sin(lat);
+      const z0 = radius * Math.cos(lat) * Math.cos(lon);
+
+      const cosX = Math.cos(tiltX);
+      const sinX = Math.sin(tiltX);
+      const y1 = y0 * cosX - z0 * sinX;
+      const z1 = y0 * sinX + z0 * cosX;
+
+      const perspective = 620 / (620 - z1);
+      return {
+        x: width / 2 + x0 * perspective,
+        y: height * 0.54 + y1 * perspective,
+        z: z1
+      };
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      const styles = getComputedStyle(document.documentElement);
+      const strokeColor = styles.getPropertyValue("--globe-stroke").trim() || "rgba(218,179,78,0.22)";
+      const nodeColor = styles.getPropertyValue("--globe-node").trim() || "#dab34e";
+
+      const radius = Math.min(width, height) * 0.42;
+      rotY += 0.0032;
+      const tiltX = 0.26 + globalPointerY * 0.14;
+      const spin = rotY + globalPointerX * 0.25;
+
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = strokeColor;
+
+      for (let lon = 0; lon < 360; lon += 30) {
+        ctx.beginPath();
+        for (let lat = -80; lat <= 80; lat += 8) {
+          const p = project(lat, lon, radius, tiltX, spin);
+          if (lat === -80) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        for (let lon = 0; lon <= 360; lon += 8) {
+          const p = project(lat, lon, radius, tiltX, spin);
+          if (lon === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      hubs.forEach((h) => {
+        const p = project(h.lat, h.lon, radius, tiltX, spin);
+        if (p.z > -radius * 0.25) {
+          ctx.beginPath();
+          ctx.fillStyle = nodeColor;
+          ctx.arc(p.x, p.y, h.primary ? 4.5 : 2.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  /* ==========================================================================
+     SPOTLIGHT CARDS & 3D TILT BINDINGS
+     ========================================================================== */
+  function bindInteractiveCards() {
+    document.querySelectorAll(".spotlight-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(e.clientX - r.left).toFixed(0)}px`);
+        card.style.setProperty("--my", `${(e.clientY - r.top).toFixed(0)}px`);
+      });
+    });
+
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        if (currentTheme === "light") return; // Keep crisp flat print offset in Editorial Light mode
+        const r = card.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-ny * 7).toFixed(2)}deg) rotateY(${(nx * 7).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    document.querySelectorAll(".lightbox-trigger").forEach((el) => {
+      el.addEventListener("click", () => {
+        openLightbox(el.dataset.img, el.dataset.title, el.dataset.desc);
+      });
+    });
+  }
+
+  /* ==========================================================================
+     ⌘K COMMAND PALETTE
+     ========================================================================== */
+  function renderCommandList(filterText) {
+    const list = $("cmd-list");
+    if (!list) return;
+    const actions = DATA.i18n[currentLang].cmd.actions;
+    const q = (filterText || "").toLowerCase().trim();
+    const filtered = actions.filter((a) => a.label.toLowerCase().includes(q));
+
+    list.innerHTML = filtered
+      .map(
+        (a) => `
+      <li class="cmd-item" data-cmd="${escapeHtml(a.id)}">
+        <span>${escapeHtml(a.label)}</span>
+        <span class="cmd-shortcut">${escapeHtml(a.shortcut)}</span>
+      </li>
+    `
+      )
+      .join("");
+
+    list.querySelectorAll(".cmd-item").forEach((item) => {
+      item.addEventListener("click", () => runCommandAction(item.dataset.cmd));
+    });
+  }
+
+  function openCmdModal() {
+    const backdrop = $("cmd-backdrop");
+    const input = $("cmd-input");
+    if (!backdrop || !input) return;
+    backdrop.hidden = false;
+    input.value = "";
+    renderCommandList("");
+    setTimeout(() => input.focus(), 20);
+  }
+
+  function closeCmdModal() {
+    const backdrop = $("cmd-backdrop");
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  function openLightbox(src, title, desc) {
+    const backdrop = $("lightbox-backdrop");
+    const img = $("lightbox-img");
+    const titleEl = $("lightbox-title");
+    const descEl = $("lightbox-desc");
+    if (!backdrop || !img || !src) return;
+    img.src = src;
+    if (titleEl) titleEl.textContent = title || "";
+    if (descEl) descEl.textContent = desc || "";
+    backdrop.hidden = false;
+  }
+
+  function closeLightbox() {
+    const backdrop = $("lightbox-backdrop");
+    if (backdrop) backdrop.hidden = true;
+  }
+
+  function runCommandAction(id) {
+    closeCmdModal();
+    if (id === "switch-dark") setMode("dark");
+    else if (id === "switch-light") setMode("light");
+    else if (id === "upload-avatar") triggerAvatarUpload();
+    else if (id === "copy-email") copyEmail();
+    else if (id === "download-cv") {
+      const a = document.createElement("a");
+      a.href = DATA.profile.cvPdfUrl;
+      a.download = "";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    } else if (id === "toggle-lang") {
+      setLanguage(currentLang === "en" ? "vi" : "en");
+    } else if (id === "go-bento") {
+      location.hash = "#bento";
+    } else if (id === "go-exp") {
+      location.hash = "#experience";
+    } else if (id === "go-honors") {
+      location.hash = "#honors";
+    } else if (id === "open-linkedin") {
+      window.open(DATA.profile.linkedinUrl, "_blank", "noopener");
+    }
+  }
+
+  /* ==========================================================================
+     RENDER FULL PAGE FROM DATA.JS
+     ========================================================================== */
+  function render() {
+    const t = DATA.i18n[currentLang];
+    const p = DATA.profile;
+
+    document.documentElement.lang = currentLang;
+    document.title = t.metaTitle;
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === currentLang);
+    });
+
+    $("mode-dark-label").textContent = t.modes.darkLabel;
+    $("mode-light-label").textContent = t.modes.lightLabel;
+    if ($("avatar-upload-btn")) {
+      $("avatar-upload-btn").textContent = t.modes.uploadAvatar;
+    }
+    if ($("hero-linkedin-btn")) {
+      $("hero-linkedin-btn").setAttribute("href", p.linkedinUrl);
+    }
+
+    // Header & Brand
+    $("brand-initials").textContent = p.initials;
+    const dParts = p.domain.split(".");
+    $("brand-domain").innerHTML =
+      escapeHtml(dParts[0]) + "<span>." + escapeHtml(dParts.slice(1).join(".")) + "</span>";
+
+    $("nav-bento").textContent = t.nav.bento;
+    $("nav-experience").textContent = t.nav.experience;
+    $("nav-honors").textContent = t.nav.honors;
+    $("nav-education").textContent = t.nav.education;
+    $("nav-contact").textContent = t.nav.contact;
+    $("header-cv-btn").textContent = t.nav.downloadCv;
+    $("header-cv-btn").setAttribute("href", p.cvPdfUrl);
+    $("rail-cv").setAttribute("href", p.cvPdfUrl);
+    $("rail-phone").setAttribute("href", "tel:" + p.phoneRaw);
+
+    // Hero & Dual-Mode Dynamic Labels
+    $("hero-availability").textContent = t.hero.availability;
+    $("hero-role-prefix").textContent = t.hero.rolePrefix;
+    $("role-slot-item").textContent = t.hero.roles[roleIdx % t.hero.roles.length];
+    $("hero-summary").textContent = t.hero.summary;
+    $("hero-primary-cta").textContent = t.hero.primaryCta;
+    $("hero-cv-cta").textContent = t.hero.secondaryCta;
+    $("hero-cv-cta").setAttribute("href", p.cvPdfUrl);
+
+    $("badge-pass-id").textContent = p.passId;
+    $("avatar-monogram").textContent = p.initials;
+    $("badge-role").textContent = t.hero.badgeRole;
+    $("badge-org").textContent = t.hero.badgeOrg;
+    $("badge-domain").textContent = p.domain;
+
+    renderModeDynamicLabels();
+
+    // Marquee
+    const marqueeBlock = t.marquee
+      .map(
+        (m) =>
+          `<span class="marquee-item">${escapeHtml(m)} <span class="marquee-star">✦</span></span>`
+      )
+      .join("");
+    $("marquee-track").innerHTML = marqueeBlock + marqueeBlock;
+
+    // 01 / Bento Grid
+    const b = t.bento;
+    $("bento-tag").textContent = b.tag;
+    $("bento-title").textContent = b.title;
+    $("bento-desc").textContent = b.desc;
+
+    $("bento-grid").innerHTML = `
+      <article class="bento-cell span-5 spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          <div class="bento-eyebrow">${escapeHtml(b.automation.badge)}</div>
+          <div class="bento-metric">${escapeHtml(b.automation.metric)}</div>
+          <h3 class="bento-card-title">${escapeHtml(b.automation.title)}</h3>
+          <p class="bento-card-desc">${escapeHtml(b.automation.desc)}</p>
+        </div>
+        <div class="workflow-bars">
+          <div class="wf-row">
+            <span>${escapeHtml(b.automation.beforeLabel)} (100%)</span>
+            <div class="wf-track"><div class="wf-fill-old"></div></div>
+          </div>
+          <div class="wf-row">
+            <span>${escapeHtml(b.automation.afterLabel)} (70%)</span>
+            <div class="wf-track"><div class="wf-fill-new"></div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="bento-cell span-4 spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          <div class="bento-eyebrow">${escapeHtml(b.partners.badge)}</div>
+          <div class="bento-metric">${escapeHtml(b.partners.metric)}</div>
+          <h3 class="bento-card-title">${escapeHtml(b.partners.title)}</h3>
+          <p class="bento-card-desc">${escapeHtml(b.partners.desc)}</p>
+        </div>
+        <div class="bento-pills">
+          ${b.partners.pills.map((pl) => `<span class="tag-chip">${escapeHtml(pl)}</span>`).join("")}
+        </div>
+      </article>
+
+      <article class="bento-cell span-3 spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          <div class="bento-eyebrow">${escapeHtml(b.clock.badge)}</div>
+          <div class="live-clock-display" id="live-clock">--:--:--</div>
+          <h3 class="bento-card-title">${escapeHtml(b.clock.city)}</h3>
+          <p class="bento-card-desc">${escapeHtml(b.clock.status)}</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="bento-copy-btn">
+          ${escapeHtml(b.clock.copyBtn)}
+        </button>
+      </article>
+
+      <article class="bento-cell span-4 spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          <div class="bento-eyebrow">${escapeHtml(b.schallenge.badge)}</div>
+          <div class="bento-metric">${escapeHtml(b.schallenge.metric)}<span>${escapeHtml(b.schallenge.sub)}</span></div>
+          <h3 class="bento-card-title">${escapeHtml(b.schallenge.title)}</h3>
+          <p class="bento-card-desc">${escapeHtml(b.schallenge.desc)}</p>
+        </div>
+      </article>
+
+      <article class="bento-cell span-4 spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          <div class="bento-eyebrow">${escapeHtml(b.logichain.badge)}</div>
+          <div class="bento-metric">${escapeHtml(b.logichain.metric)}<span>${escapeHtml(b.logichain.sub)}</span></div>
+          <h3 class="bento-card-title">${escapeHtml(b.logichain.title)}</h3>
+          <p class="bento-card-desc">${escapeHtml(b.logichain.desc)}</p>
+        </div>
+      </article>
+
+      <article class="bento-cell span-4 spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          <div class="bento-eyebrow">${escapeHtml(b.threads.badge)}</div>
+          <div class="bento-metric">${escapeHtml(b.threads.metric)}<span>${escapeHtml(b.threads.sub)}</span></div>
+          <h3 class="bento-card-title">${escapeHtml(b.threads.title)}</h3>
+          <p class="bento-card-desc">${escapeHtml(b.threads.desc)}</p>
+        </div>
+      </article>
+    `;
+
+    updateClock();
+    const bentoCopy = $("bento-copy-btn");
+    if (bentoCopy) bentoCopy.addEventListener("click", copyEmail);
+
+    // 02 / Experience
+    $("exp-tag").textContent = t.sections.experienceTag;
+    $("exp-title").textContent = t.sections.experienceTitle;
+    $("exp-desc").textContent = t.sections.experienceDesc;
+    if ($("exp-fig-caption")) {
+      $("exp-fig-caption").textContent = t.sections.experienceFigCaption;
+    }
+    if ($("exp-visual-img") && p.illustrations && p.illustrations.experience) {
+      $("exp-visual-img").setAttribute("src", p.illustrations.experience);
+    }
+
+    $("experience-list").innerHTML = t.experience
+      .map(
+        (item) => `
+      <article class="exp-card spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <span class="exp-node" aria-hidden="true"></span>
+        <div class="exp-top">
+          <div>
+            <h3 class="exp-role">${escapeHtml(item.role)}</h3>
+            <div class="exp-org">${escapeHtml(item.organization)} <span>· ${escapeHtml(item.location)}</span></div>
+          </div>
+          <div class="exp-meta-right">
+            <span class="exp-period">${escapeHtml(item.period)}</span>
+            ${
+              item.highlightBadge
+                ? item.awardPreviewImg
+                  ? `<button type="button" class="exp-highlight exp-highlight-btn lightbox-trigger" data-img="${escapeHtml(
+                      item.awardPreviewImg
+                    )}" data-title="${escapeHtml(item.highlightBadge)}" data-desc="${escapeHtml(
+                      item.organization + " · " + item.role
+                    )}">${escapeHtml(item.highlightBadge)} ↗</button>`
+                  : `<span class="exp-highlight">${escapeHtml(item.highlightBadge)}</span>`
+                : ""
+            }
+          </div>
+        </div>
+        <div class="exp-tags">
+          ${item.tags.map((tag) => `<span class="tag-chip">${escapeHtml(tag)}</span>`).join("")}
+        </div>
+        <ul class="exp-bullets">
+          ${item.bullets.map((bl) => `<li>${escapeHtml(bl)}</li>`).join("")}
+        </ul>
+        ${
+          item.gallery && item.gallery.length
+            ? `<div class="exp-gallery-section">
+                <div class="exp-gallery-label">${escapeHtml(item.galleryLabel || "")}</div>
+                <div class="exp-gallery-grid">
+                  ${item.gallery
+                    .map(
+                      (g) => `
+                    <button
+                      type="button"
+                      class="exp-proof-card lightbox-trigger"
+                      data-img="${escapeHtml(g.img)}"
+                      data-title="${escapeHtml(g.title)}"
+                      data-desc="${escapeHtml(g.desc)}"
+                    >
+                      <div class="exp-proof-thumb">
+                        <img src="${escapeHtml(g.img)}" alt="${escapeHtml(g.title)}" loading="lazy" />
+                        <span class="proof-zoom-pill">🔍 Zoom</span>
+                      </div>
+                      <div class="exp-proof-info">
+                        <div class="exp-proof-tag">${escapeHtml(g.tag)}</div>
+                        <div class="exp-proof-title">${escapeHtml(g.title)}</div>
+                        <p class="exp-proof-desc">${escapeHtml(g.desc)}</p>
+                      </div>
+                    </button>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            : ""
+        }
+      </article>
+    `
+      )
+      .join("");
+
+    // 03 / Honors & Case Studies
+    $("honors-tag").textContent = t.sections.honorsTag;
+    $("honors-title").textContent = t.sections.honorsTitle;
+    $("honors-desc").textContent = t.sections.honorsDesc;
+
+    $("honors-grid").innerHTML = t.honors
+      .map((h) => {
+        const imgSrc =
+          p.illustrations && h.imageKey && p.illustrations[h.imageKey]
+            ? p.illustrations[h.imageKey]
+            : "";
+        return `
+      <article class="honor-card spotlight-card tilt-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <div>
+          ${
+            imgSrc
+              ? `<div
+                  class="honor-visual-cover lightbox-trigger"
+                  role="button"
+                  tabindex="0"
+                  data-img="${escapeHtml(imgSrc)}"
+                  data-title="${escapeHtml(h.title)}"
+                  data-desc="${escapeHtml(h.issuer + " · " + h.metric)}"
+                >
+                  <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(h.title)}" loading="lazy" />
+                  <span class="fig-badge">${escapeHtml(h.figCode || "")}</span>
+                  <span class="proof-zoom-pill">🔍</span>
+                </div>`
+              : ""
+          }
+          <div class="honor-body">
+            <div class="honor-top-bar">
+              <span class="honor-rank">${escapeHtml(h.rank)}</span>
+              <span class="honor-date">${escapeHtml(h.date)}</span>
+            </div>
+            <h3 class="honor-title">${escapeHtml(h.title)}</h3>
+            <div class="honor-issuer">${escapeHtml(h.issuer)}</div>
+
+            <div class="case-block">
+              <div class="case-label">${escapeHtml(h.challengeLabel)}</div>
+              <p class="case-text">${escapeHtml(h.challenge)}</p>
+            </div>
+            <div class="case-block">
+              <div class="case-label">${escapeHtml(h.solutionLabel)}</div>
+              <p class="case-text">${escapeHtml(h.solution)}</p>
+            </div>
+          </div>
+        </div>
+        <div class="honor-metric-footer">✦ ${escapeHtml(h.metric)}</div>
+      </article>
+    `;
+      })
+      .join("");
+
+    // 04 / Education & Skills
+    $("edu-tag").textContent = t.sections.educationTag;
+    $("edu-title").textContent = t.sections.educationTitle;
+    $("edu-desc").textContent = t.sections.educationDesc;
+
+    const edu = t.education;
+    const eduImg = p.illustrations && p.illustrations.education ? p.illustrations.education : "";
+    $("edu-card").innerHTML = `
+      ${cornersHtml()}
+      <div class="edu-info-col">
+        <h3 class="edu-school">${escapeHtml(edu.school)}</h3>
+        <div class="edu-degree">${escapeHtml(edu.degree)}</div>
+        <div class="edu-program">${escapeHtml(edu.program)} · ${escapeHtml(edu.location)}</div>
+        <span class="edu-period">${escapeHtml(edu.period)}</span>
+
+        <div class="edu-coursework-block">
+          <div class="coursework-label">${escapeHtml(edu.courseworkLabel)}</div>
+          <div class="coursework-chips">
+            ${edu.coursework.map((c) => `<span class="tag-chip">${escapeHtml(c)}</span>`).join("")}
+          </div>
+        </div>
+      </div>
+      ${
+        eduImg
+          ? `<figure class="edu-visual-plate">
+              <div class="edu-img-frame">
+                <img src="${escapeHtml(eduImg)}" alt="${escapeHtml(edu.school)}" loading="lazy" />
+              </div>
+              <figcaption class="visual-caption">${escapeHtml(
+                t.sections.educationFigCaption || ""
+              )}</figcaption>
+            </figure>`
+          : ""
+      }
+    `;
+
+    $("skills-grid").innerHTML = t.skillCategories
+      .map(
+        (cat) => `
+      <article class="skill-card spotlight-card corner-frame reveal in-view">
+        ${cornersHtml()}
+        <h3>${escapeHtml(cat.title)}</h3>
+        <p>${escapeHtml(cat.subtitle)}</p>
+        <ul class="skill-list">
+          ${cat.items
+            .map(
+              (s) => `
+            <li>
+              <div class="skill-row-top">
+                <span>${escapeHtml(s.name)}</span>
+                <span class="skill-tag">${escapeHtml(s.tag)}</span>
+              </div>
+              <div class="skill-bar-track">
+                <div class="skill-bar-fill" style="width: ${escapeHtml(s.level)}"></div>
+              </div>
+            </li>
+          `
+            )
+            .join("")}
+        </ul>
+      </article>
+    `
+      )
+      .join("");
+
+    // 05 / Contact & Footer
+    $("contact-tag").textContent = t.sections.contactTag;
+    $("contact-title").textContent = t.sections.contactTitle;
+    $("contact-desc").textContent = t.sections.contactDesc;
+
+    $("contact-email-label").textContent = t.contact.emailLabel;
+    $("contact-email-val").textContent = p.email;
+    $("contact-phone-label").textContent = t.contact.phoneLabel;
+    $("contact-phone-val").textContent = p.phone;
+    $("contact-phone-card").setAttribute("href", "tel:" + p.phoneRaw);
+    $("contact-linkedin-label").textContent = t.contact.linkedinLabel;
+    $("contact-linkedin-val").textContent = p.linkedinHandle;
+    $("contact-linkedin-card").setAttribute("href", p.linkedinUrl);
+    $("contact-cv-label").textContent = t.contact.cvLabel;
+    $("contact-cv-val").textContent = t.contact.cvAction;
+    $("contact-cv-card").setAttribute("href", p.cvPdfUrl);
+
+    $("footer-copy").textContent =
+      "© " + new Date().getFullYear() + " " + t.hero.name + ". All rights reserved.";
+    $("footer-note").textContent = t.contact.footerNote;
+
+    $("cmd-input").setAttribute("placeholder", t.cmd.placeholder);
+
+    bindInteractiveCards();
+  }
+
+  /* ==========================================================================
+     GLOBAL SCROLL, CURSOR & KEYBOARD LISTENERS
+     ========================================================================== */
+  function setupGlobalInteractions() {
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.lang));
+    });
+
+    $("mode-dark-btn").addEventListener("click", () => setMode("dark"));
+    $("mode-light-btn").addEventListener("click", () => setMode("light"));
+    if ($("avatar-upload-btn")) {
+      $("avatar-upload-btn").addEventListener("click", triggerAvatarUpload);
+    }
+
+    $("rail-email").addEventListener("click", copyEmail);
+    $("contact-email-card").addEventListener("click", (e) => {
+      e.preventDefault();
+      copyEmail();
+    });
+
+    // Command Palette & Lightbox
+    $("cmd-open-btn").addEventListener("click", openCmdModal);
+    $("cmd-close-btn").addEventListener("click", closeCmdModal);
+    $("cmd-backdrop").addEventListener("click", (e) => {
+      if (e.target === $("cmd-backdrop")) closeCmdModal();
+    });
+    $("cmd-input").addEventListener("input", (e) => renderCommandList(e.target.value));
+
+    if ($("lightbox-close")) {
+      $("lightbox-close").addEventListener("click", closeLightbox);
+    }
+    if ($("lightbox-backdrop")) {
+      $("lightbox-backdrop").addEventListener("click", (e) => {
+        if (e.target === $("lightbox-backdrop")) closeLightbox();
+      });
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        const isHidden = $("cmd-backdrop").hidden;
+        if (isHidden) openCmdModal();
+        else closeCmdModal();
+      } else if (e.key === "Escape") {
+        if ($("lightbox-backdrop") && !$("lightbox-backdrop").hidden) closeLightbox();
+        if (!$("cmd-backdrop").hidden) closeCmdModal();
+      }
+    });
+
+    // Mobile Menu
+    const menuBtn = $("mobile-menu-btn");
+    const navLinks = $("nav-links");
+    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    navLinks.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => navLinks.classList.remove("open"));
+    });
+
+    // Cursor Glow
+    const cursorGlow = $("cursor-glow");
+    window.addEventListener("pointermove", (e) => {
+      globalPointerX = e.clientX / window.innerWidth - 0.5;
+      globalPointerY = e.clientY / window.innerHeight - 0.5;
+      if (cursorGlow) {
+        cursorGlow.style.opacity = "1";
+        cursorGlow.style.left = e.clientX + "px";
+        cursorGlow.style.top = e.clientY + "px";
+      }
+    });
+
+    // Scroll Progress & Timeline Beam
+    const scrollProgress = $("scroll-progress");
+    const timelineWrap = $("timeline-wrap");
+    const timelineBeam = $("timeline-beam");
+
+    function onScroll() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      if (scrollProgress) scrollProgress.style.width = pct.toFixed(1) + "%";
+
+      if (timelineWrap && timelineBeam) {
+        const rect = timelineWrap.getBoundingClientRect();
+        const viewMid = window.innerHeight * 0.65;
+        const raw = ((viewMid - rect.top) / Math.max(1, rect.height)) * 100;
+        const beamPct = Math.min(100, Math.max(12, raw));
+        timelineBeam.style.height = beamPct.toFixed(1) + "%";
+      }
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add("in-view");
+          });
+        },
+        { threshold: 0.08 }
+      );
+      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+    }
+
+    setInterval(updateClock, 1000);
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initAvatar();
+    render();
+    setupGlobalInteractions();
+    initRoleRotator();
+    initLanyardPhysics();
+    initGlobeCanvas();
+  });
+})();

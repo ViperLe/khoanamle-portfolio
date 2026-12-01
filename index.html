@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Khoa Nam — Dual-Style Portfolio (Cyber 3D &amp; Editorial) | khoanamle.id.vn</title>
+    <meta
+      name="description"
+      content="Dual-Style Interactive Portfolio of Le Khoa Nam (Lê Khoa Nam) — Cyber 3D Dark Mode & Editorial Print Light Mode. Business Development & International Economics (AEP) at NEU."
+    />
+    <meta property="og:title" content="Le Khoa Nam — Dual-Style Portfolio | khoanamle.id.vn" />
+    <meta
+      property="og:description"
+      content="Experience two distinct design worlds: Cyber 3D Studio (Dark) & Editorial Print Magazine (Light) · khoanamle.id.vn"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://khoanamle.id.vn" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+
+    <!-- Fonts with complete Vietnamese glyph coverage -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Scroll Progress Bar -->
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Ambient Cursor Glow (Dark Cyber Mode) -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Dual-Mode Backdrop (Cyber Grid in Dark / Archival Paper Grain in Light) -->
+    <div class="bg-backdrop" aria-hidden="true"></div>
+
+    <!-- Hidden File Input for Instant Avatar Preview -->
+    <input type="file" id="avatar-file-input" accept="image/*" hidden />
+
+    <!-- Persistent Bottom-Left Monochrome Social Rail -->
+    <aside class="side-rail" aria-label="Quick Social & Contact Links">
+      <a
+        href="https://www.linkedin.com/in/khoanamle08/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rail-btn"
+        title="LinkedIn"
+        aria-label="LinkedIn Profile"
+      >
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+          <rect x="2" y="9" width="4" height="12"></rect>
+          <circle cx="4" cy="4" r="2"></circle>
+        </svg>
+      </a>
+      <button type="button" class="rail-btn" id="rail-email" title="Copy Email" aria-label="Copy Email">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+        </svg>
+      </button>
+      <a href="tel:+84368190769" class="rail-btn" id="rail-phone" title="Call Phone" aria-label="Call Phone">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+      </a>
+      <a href="assets/Le_Khoa_Nam_CV.pdf" download class="rail-btn" id="rail-cv" title="Download CV PDF" aria-label="Download CV PDF">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7 10 12 15 17 10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+      </a>
+      <div class="rail-line" aria-hidden="true"></div>
+    </aside>
+
+    <!-- Sticky Header -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" id="brand-initials">LKN</span>
+          <span class="brand-domain" id="brand-domain">khoanamle<span>.id.vn</span></span>
+        </a>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
+          <a href="#bento" id="nav-bento">Impact</a>
+          <a href="#experience" id="nav-experience">Experience</a>
+          <a href="#honors" id="nav-honors">Case Studies</a>
+          <a href="#education" id="nav-education">Toolkit</a>
+          <a href="#contact" id="nav-contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <!-- PROMINENT DUAL-STYLE MODE SWITCHER (DARK CYBER 3D vs LIGHT EDITORIAL) -->
+          <div class="mode-switcher" role="group" aria-label="Design Style Mode Switcher">
+            <button type="button" class="mode-btn active" id="mode-dark-btn" data-mode="dark">
+              <span class="mode-icon">🌙</span>
+              <span id="mode-dark-label">Cyber 3D</span>
+            </button>
+            <button type="button" class="mode-btn" id="mode-light-btn" data-mode="light">
+              <span class="mode-icon">☀️</span>
+              <span id="mode-light-label">Editorial</span>
+            </button>
+          </div>
+
+          <div class="control-pill" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en">EN</button>
+            <button type="button" class="lang-btn" data-lang="vi">VI</button>
+          </div>
+
+          <button type="button" class="cmd-trigger" id="cmd-open-btn" aria-label="Open Command Menu">
+            <span>⌘K</span>
+          </button>
+
+          <a
+            href="assets/Le_Khoa_Nam_CV.pdf"
+            download
+            class="btn btn-primary btn-sm header-cv-btn"
+            id="header-cv-btn"
+          >
+            Download CV
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO SECTION -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <!-- Left Narrative & Typography -->
+          <div class="hero-copy">
+            <div class="hero-top-badges">
+              <div class="status-pill">
+                <span class="status-dot"></span>
+                <span id="hero-availability">Available for BD, Strategy &amp; Growth Roles · Hanoi, VN</span>
+              </div>
+              <span class="style-persona-tag" id="style-persona-tag">DARK MODE · CYBER 3D STUDIO</span>
+            </div>
+
+            <div class="hero-greeting" id="hero-greeting">HELLO! I'M</div>
+            <h1 class="hero-name" id="hero-name">LE KHOA NAM</h1>
+
+            <!-- Kinetic Slot-Flip Role Switcher -->
+            <div class="kinetic-role-row">
+              <span class="role-prefix" id="hero-role-prefix">A Data-Driven</span>
+              <span class="role-slot-window" aria-live="polite">
+                <span class="role-slot-item" id="role-slot-item">BD EXECUTIVE</span>
+              </span>
+            </div>
+
+            <p class="hero-summary" id="hero-summary"></p>
+
+            <div class="hero-cta-row">
+              <a href="#bento" class="btn btn-primary" id="hero-primary-cta">Explore Impact</a>
+              <a
+                href="assets/Le_Khoa_Nam_CV.pdf"
+                download
+                class="btn btn-outline"
+                id="hero-cv-cta"
+              >
+                Download CV
+              </a>
+              <a
+                href="https://www.linkedin.com/in/khoanamle08/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+                id="hero-linkedin-btn"
+              >
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Stage: Morphs between 3D Cyber Hologram Lanyard (Dark) & Archival Editorial Press Card (Light) -->
+          <div class="hero-stage" id="lanyard-stage">
+            <div class="ambient-rim-glow" aria-hidden="true"></div>
+            <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
+
+            <!-- Anchor Bracket & Elastic Strap SVG -->
+            <div class="lanyard-anchor-pin" aria-hidden="true">
+              <span></span>
+            </div>
+            <svg class="lanyard-svg" id="lanyard-svg" aria-hidden="true">
+              <path id="lanyard-strap-outer" class="strap-outer" d="M 200 14 Q 200 50 200 78"></path>
+              <path id="lanyard-strap-inner" class="strap-inner" d="M 200 14 Q 200 50 200 78"></path>
+            </svg>
+
+            <!-- Draggable Dual-Persona Pass / Magazine Card -->
+            <div class="lanyard-card-wrapper" id="lanyard-wrapper">
+              <article
+                class="lanyard-card corner-frame"
+                id="lanyard-card"
+                tabindex="0"
+                aria-label="Interactive Portrait Card — Drag to swing"
+              >
+                <span class="corner c-tl"></span>
+                <span class="corner c-tr"></span>
+                <span class="corner c-bl"></span>
+                <span class="corner c-br"></span>
+                <div class="card-glare" id="card-glare"></div>
+
+                <!-- Editorial Red Press Stamp (Visible in Light Editorial Mode) -->
+                <div class="editorial-stamp" id="editorial-stamp">NEU AEP · VERIFIED</div>
+
+                <!-- Metal Clasp Slot -->
+                <div class="lanyard-clasp" aria-hidden="true">
+                  <div class="clasp-hole"></div>
+                </div>
+
+                <div class="pass-top-row">
+                  <span class="pass-verified" id="badge-status">● VERIFIED PROFILE</span>
+                  <span class="pass-id" id="badge-pass-id">NEU-AEP-2028</span>
+                </div>
+
+                <!-- Dual-Art-Direction Portrait Frame -->
+                <div class="pass-avatar-wrap" id="avatar-shell">
+                  <div class="cyber-aura-ring" aria-hidden="true"></div>
+                  <img id="avatar-img" alt="Le Khoa Nam Portrait" draggable="false" />
+                  <div class="scanline-overlay" aria-hidden="true"></div>
+
+                  <!-- Stylized Executive Vector Portrait + Monogram Fallback (morphs between Dark Cyber & Light Ink Sketch!) -->
+                  <div class="pass-fallback-art">
+                    <svg class="exec-silhouette" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                      <circle cx="60" cy="42" r="20" stroke="currentColor" stroke-width="2.2" />
+                      <path
+                        d="M24 106C27 83 41 72 60 72C79 72 93 83 96 106"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                      />
+                      <!-- Suit lapels & tie accent -->
+                      <path
+                        d="M47 75L60 95L73 75"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                      <path d="M60 82L57 98L60 104L63 98L60 82Z" fill="currentColor" fill-opacity="0.35" />
+                    </svg>
+                    <span class="pass-monogram" id="avatar-monogram">LKN</span>
+                  </div>
+                </div>
+
+                <div class="pass-identity">
+                  <h2 class="pass-name" id="badge-name">LE KHOA NAM</h2>
+                  <div class="pass-role" id="badge-role">BUSINESS DEVELOPMENT</div>
+                  <div class="pass-org" id="badge-org">NEU · INT'L ECONOMICS (AEP)</div>
+                </div>
+
+                <div class="pass-divider"></div>
+
+                <div class="pass-footer">
+                  <div class="pass-barcode" aria-hidden="true"></div>
+                  <span class="pass-domain" id="badge-domain">khoanamle.id.vn</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="lanyard-hint" id="lanyard-hint">✦ Drag &amp; pull 3D hologram pass</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- INFINITE KINETIC MARQUEE -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track"></div>
+      </div>
+
+      <!-- 01 / INTERACTIVE BENTO / EDITORIAL GRID -->
+      <section class="section section-bento" id="bento">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag" id="bento-tag">01 / Interactive Impact Dashboard</div>
+            <h2 class="section-title" id="bento-title">Quantified Execution at a Glance</h2>
+            <p class="section-desc" id="bento-desc"></p>
+          </div>
+
+          <div class="bento-grid" id="bento-grid"></div>
+        </div>
+      </section>
+
+      <!-- 02 / EXPERIENCE TIMELINE -->
+      <section class="section section-experience" id="experience">
+        <div class="container">
+          <div class="exp-header-split reveal">
+            <div class="section-header exp-header-copy">
+              <div class="section-tag" id="exp-tag">02 / Career Choreography</div>
+              <h2 class="section-title" id="exp-title">Professional Experience</h2>
+              <p class="section-desc" id="exp-desc"></p>
+            </div>
+
+            <figure class="section-visual-plate spotlight-card corner-frame">
+              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="visual-img-wrap">
+                <img
+                  id="exp-visual-img"
+                  src="assets/illustrations/bd-analytics.jpg"
+                  alt="Business Development Workflow Digitalization & Executive Analytics"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="visual-caption" id="exp-fig-caption">
+                FIG. 01 — BD WORKFLOW DIGITALIZATION &amp; ECOSYSTEM ANALYTICS (-30% MANUAL OVERHEAD)
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="timeline-wrap" id="timeline-wrap">
+            <div class="timeline-rail" aria-hidden="true">
+              <div class="timeline-beam" id="timeline-beam"></div>
+            </div>
+            <div class="timeline-items" id="experience-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 / STRATEGIC CASE STUDIES & HONORS -->
+      <section class="section section-honors" id="honors">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag" id="honors-tag">03 / Strategic Case Studies &amp; Honors</div>
+            <h2 class="section-title" id="honors-title">Distinctions &amp; Case Breakdowns</h2>
+            <p class="section-desc" id="honors-desc"></p>
+          </div>
+
+          <div class="honors-grid" id="honors-grid"></div>
+        </div>
+      </section>
+
+      <!-- 04 / EDUCATION & QUANTITATIVE TOOLKIT -->
+      <section class="section section-education" id="education">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag" id="edu-tag">04 / Academic Foundation &amp; Analytical Stack</div>
+            <h2 class="section-title" id="edu-title">Education &amp; Quantitative Toolkit</h2>
+            <p class="section-desc" id="edu-desc"></p>
+          </div>
+
+          <div class="edu-card spotlight-card corner-frame reveal" id="edu-card"></div>
+          <div class="skills-grid" id="skills-grid"></div>
+        </div>
+      </section>
+
+      <!-- 05 / CONTACT SECTION -->
+      <section class="section section-contact" id="contact">
+        <div class="container">
+          <div class="section-header reveal">
+            <div class="section-tag" id="contact-tag">05 / Initiate Collaboration</div>
+            <h2 class="section-title" id="contact-title">Ready to Drive Strategic Growth</h2>
+            <p class="section-desc" id="contact-desc"></p>
+          </div>
+
+          <div class="contact-grid">
+            <a href="mailto:nampsp2304@gmail.com" class="contact-card spotlight-card corner-frame" id="contact-email-card">
+              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label" id="contact-email-label">Direct Email</div>
+                <div class="contact-value" id="contact-email-val">nampsp2304@gmail.com</div>
+              </div>
+            </a>
+
+            <a href="tel:+84368190769" class="contact-card spotlight-card corner-frame" id="contact-phone-card">
+              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label" id="contact-phone-label">Phone / Zalo</div>
+                <div class="contact-value" id="contact-phone-val">+84 368 190 769</div>
+              </div>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/khoanamle08/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-card spotlight-card corner-frame"
+              id="contact-linkedin-card"
+            >
+              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                  <rect x="2" y="9" width="4" height="12"></rect>
+                  <circle cx="4" cy="4" r="2"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label" id="contact-linkedin-label">LinkedIn Profile</div>
+                <div class="contact-value" id="contact-linkedin-val">linkedin.com/in/khoanamle08</div>
+              </div>
+            </a>
+
+            <a
+              href="assets/Le_Khoa_Nam_CV.pdf"
+              download
+              class="contact-card spotlight-card corner-frame"
+              id="contact-cv-card"
+            >
+              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+              <div class="contact-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </div>
+              <div>
+                <div class="contact-label" id="contact-cv-label">Official Curriculum Vitae</div>
+                <div class="contact-value" id="contact-cv-val">Download PDF Resume</div>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span id="footer-copy">© 2026 Le Khoa Nam. All rights reserved.</span>
+        <span id="footer-note">Dual-Design Edition (Cyber 3D &amp; Editorial Print) · khoanamle.id.vn</span>
+      </div>
+    </footer>
+
+    <!-- ⌘K COMMAND PALETTE MODAL -->
+    <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+      <div class="cmd-modal corner-frame" role="dialog" aria-modal="true" aria-label="Quick Command Menu">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+        <div class="cmd-search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="cmd-input" placeholder="Type a command or switch design style..." autocomplete="off" />
+          <kbd class="esc-kbd" id="cmd-close-btn">ESC</kbd>
+        </div>
+        <ul class="cmd-list" id="cmd-list"></ul>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- FULL-RESOLUTION IMAGE LIGHTBOX MODAL -->
+    <div class="lightbox-backdrop" id="lightbox-backdrop" hidden>
+      <div class="lightbox-dialog corner-frame" role="dialog" aria-modal="true" aria-label="Image Preview">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕ ESC</button>
+        <div class="lightbox-img-stage">
+          <img id="lightbox-img" alt="Proof of work preview" />
+        </div>
+        <div class="lightbox-meta">
+          <div class="lightbox-title" id="lightbox-title"></div>
+          <div class="lightbox-desc" id="lightbox-desc"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

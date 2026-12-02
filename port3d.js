@@ -1,7 +1,7 @@
 /**
  * ============================================================================
- * 3D SHIPPING CONTAINER PORT & OVERHEAD GANTRY CRANE (Three.js + GSAP)
- * Built for Le Khoa Nam's Skills & Quantitative Toolkit Showcase
+ * 3-CONTAINER 3D SHIPPING PORT & CARGO PACKAGE ("KIỆN HÀNG") SHOWCASE
+ * Three.js + GSAP — Built for Le Khoa Nam's 3 Core Skill & Toolkit Pillars
  * ============================================================================
  */
 (function () {
@@ -53,17 +53,15 @@
   }
 
   /* High-DPI split front door textures (left half & right half) */
-  function createSplitDoorTextures(hexColor, lines, indexNum) {
+  function createSplitDoorTextures(hexColor, lines, indexNum, pkgCount, pkgUnit) {
     const full = document.createElement("canvas");
     full.width = 1024;
     full.height = 540;
     const ctx = full.getContext("2d");
 
-    // Base container color
     ctx.fillStyle = hexColor;
     ctx.fillRect(0, 0, full.width, full.height);
 
-    // Corrugated vertical rib shading
     const ribs = 22;
     const step = full.width / ribs;
     for (let i = 0; i < ribs; i++) {
@@ -74,42 +72,44 @@
       ctx.fillRect(x + step * 0.56, 18, step * 0.28, full.height - 36);
     }
 
-    // Outer steel frame border + center door gasket seam
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.28)";
+    ctx.strokeStyle = "rgba(0, 0, 0, 0.3)";
     ctx.lineWidth = 18;
     ctx.strokeRect(9, 9, full.width - 18, full.height - 18);
 
     ctx.fillStyle = "rgba(10, 14, 24, 0.55)";
     ctx.fillRect(full.width / 2 - 4, 0, 8, full.height);
 
-    // ISO Container serial markings (top-right)
-    const isLightPaint = hexColor.toUpperCase() === "#EAB308" || hexColor.toUpperCase() === "#9CA3AF";
-    const textMain = isLightPaint ? "#FFFFFF" : "#FFFFFF";
     ctx.save();
-    ctx.shadowColor = "rgba(0, 0, 0, 0.32)";
+    ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
     ctx.shadowBlur = 8;
     ctx.shadowOffsetY = 3;
 
-    ctx.fillStyle = "rgba(255, 255, 255, 0.82)";
+    // Top-right ISO & Cargo package count
+    ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
     ctx.font = "700 22px 'JetBrains Mono', monospace";
     ctx.textAlign = "right";
-    ctx.fillText("LKNU 260" + (indexNum + 1) + "0 · 40HC", full.width - 48, 66);
+    ctx.fillText(
+      "LKNU 0" + (indexNum + 1) + " · " + pkgCount + " " + (pkgUnit || "PKGS"),
+      full.width - 46,
+      64
+    );
 
-    // Bold uppercase container label (top-left, stacked 2 lines like reference)
-    ctx.fillStyle = textMain;
+    // Bold uppercase container title across front doors
+    ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "left";
-    ctx.font = "800 104px 'Space Grotesk', 'Inter', sans-serif";
+    ctx.font = "800 84px 'Inter', 'Be Vietnam Pro', sans-serif";
     const l1 = (lines && lines[0]) || "";
     const l2 = (lines && lines[1]) || "";
-    ctx.fillText(l1, 54, 168);
+    ctx.fillText(l1, 52, 178);
     if (l2) {
-      ctx.fillText(l2, 54, 272);
+      ctx.fillText(l2, 52, 272);
     }
 
-    // Bottom corner index badge
-    ctx.font = "700 26px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
-    ctx.fillText("0" + (indexNum + 1), 56, full.height - 44);
+    // Bottom corner index badge + hazard ticks
+    ctx.font = "700 28px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
+    ctx.fillText("0" + (indexNum + 1) + " / 03", 52, full.height - 44);
+    ctx.fillText("///", full.width - 104, full.height - 44);
     ctx.restore();
 
     function cropHalf(offsetX) {
@@ -130,96 +130,133 @@
     };
   }
 
-  /* Soft radial blob shadow texture for ground contact */
+  /* 3D Kraft Cargo Box Front Sticker Texture (visible inside 3D cavity during door swing) */
+  function create3DCargoCrateTexture() {
+    const c = document.createElement("canvas");
+    c.width = 256;
+    c.height = 160;
+    const ctx = c.getContext("2d");
+
+    ctx.fillStyle = "#E4BE8B";
+    ctx.fillRect(0, 0, 256, 160);
+
+    // Corrugated cardboard subtle lines
+    ctx.fillStyle = "rgba(120, 78, 32, 0.08)";
+    for (let x = 0; x < 256; x += 8) {
+      ctx.fillRect(x, 0, 3, 160);
+    }
+
+    // Packing tape top strip
+    ctx.fillStyle = "#C29256";
+    ctx.fillRect(88, 0, 80, 26);
+
+    // White shipping manifest sticker
+    ctx.fillStyle = "#FFFDF9";
+    ctx.fillRect(22, 36, 212, 96);
+    ctx.strokeStyle = "#1E293B";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(22, 36, 212, 96);
+
+    // Barcode stripes on sticker
+    ctx.fillStyle = "#1E293B";
+    for (let bx = 36; bx < 118; bx += 7) {
+      ctx.fillRect(bx, 50, bx % 2 === 0 ? 4 : 2, 18);
+    }
+    ctx.fillStyle = "#DC2626";
+    ctx.fillRect(166, 50, 54, 16);
+
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(36, 82, 168, 12);
+    ctx.fillRect(36, 102, 120, 10);
+
+    const tex = new THREE.CanvasTexture(c);
+    tex.encoding = THREE.sRGBEncoding;
+    return tex;
+  }
+
   function createSoftShadowTexture() {
     const c = document.createElement("canvas");
     c.width = 128;
     c.height = 128;
     const ctx = c.getContext("2d");
     const g = ctx.createRadialGradient(64, 64, 10, 64, 64, 62);
-    g.addColorStop(0, "rgba(4, 12, 42, 0.52)");
-    g.addColorStop(0.55, "rgba(4, 12, 42, 0.22)");
+    g.addColorStop(0, "rgba(4, 12, 42, 0.54)");
+    g.addColorStop(0.55, "rgba(4, 12, 42, 0.24)");
     g.addColorStop(1, "rgba(4, 12, 42, 0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 128, 128);
     return new THREE.CanvasTexture(c);
   }
 
-  function renderInteriorHtml(containerData, yardData) {
-    let bodyHtml = "";
-    if (containerData.layout === "cards") {
-      const cols = containerData.items.length === 3 ? "cols-3" : "cols-2";
-      bodyHtml = `
-        <div class="p3d-cards-grid ${cols}">
-          ${containerData.items
-            .map(
-              (it) => `
-            <div class="p3d-mini-card">
-              <div class="p3d-mini-top">
-                <span class="p3d-mini-title">${escapeHtml(it.title)}</span>
-                <span class="p3d-mini-tag">${escapeHtml(it.meta)}</span>
-              </div>
-              <p class="p3d-mini-desc">${escapeHtml(it.desc)}</p>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-    } else if (containerData.layout === "steps") {
-      bodyHtml = `
-        <div class="p3d-steps-grid">
-          ${containerData.items
-            .map(
-              (st) => `
-            <div class="p3d-step-item">
-              <span class="p3d-step-num">${escapeHtml(st.num)}</span>
-              <div>
-                <div class="p3d-mini-title">${escapeHtml(st.title)}</div>
-                <p class="p3d-mini-desc">${escapeHtml(st.desc)}</p>
-              </div>
-            </div>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-    } else if (containerData.layout === "badges") {
-      bodyHtml = `
-        <div class="p3d-badges-wrap">
-          ${containerData.items
-            .map(
-              (b) => `
-            <span class="p3d-tech-pill">
-              <span class="p3d-pill-dot" style="background:${escapeHtml(containerData.color)}"></span>
-              ${escapeHtml(b)}
-            </span>
-          `
-            )
-            .join("")}
-        </div>
-      `;
-    } else if (containerData.layout === "cta") {
-      bodyHtml = `
-        <div class="p3d-cta-row">
-          <a href="#contact" class="p3d-cta-btn" id="p3d-inner-cta">
-            ${escapeHtml(containerData.ctaButton || yardData.ctaLabel)}
-          </a>
-        </div>
-      `;
-    }
+  function boxIconSvg() {
+    return `<svg class="pkg-cube-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>`;
+  }
 
+  function renderPackagesGridHtml(packages, colorHex) {
+    return `
+      <div class="cargo-pkgs-grid" style="--pkg-accent:${escapeHtml(colorHex)}">
+        ${(packages || [])
+          .map(
+            (pkg) => `
+          <div class="cargo-pkg-card">
+            <span class="pkg-tape-strip" aria-hidden="true"></span>
+            <div class="pkg-manifest-top">
+              <span class="pkg-serial">
+                ${boxIconSvg()}
+                <span>${escapeHtml(pkg.code)}</span>
+                <span class="pkg-mini-barcode" aria-hidden="true"></span>
+              </span>
+              <span class="pkg-tier-stamp">${escapeHtml(pkg.tag)}</span>
+            </div>
+            <div class="pkg-skill-name">${escapeHtml(pkg.name)}</div>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderInteriorHtml(containerData, idx, total) {
     return `
       <div class="p3d-card-head">
-        <div>
-          <div class="p3d-eyebrow" style="color:${escapeHtml(containerData.color)}">${escapeHtml(containerData.code)}</div>
+        <div class="p3d-head-copy">
+          <div class="p3d-eyebrow" style="color:${escapeHtml(containerData.accent || "#93C5FD")}">
+            ${escapeHtml(containerData.code)}
+          </div>
           <h3 class="p3d-heading">${escapeHtml(containerData.heading)}</h3>
           <p class="p3d-subtitle">${escapeHtml(containerData.subtitle)}</p>
         </div>
-        <button type="button" class="p3d-close-btn" id="p3d-close-btn" aria-label="Close container">✕</button>
+        <div class="p3d-head-actions">
+          <button type="button" class="p3d-step-nav-btn" id="p3d-prev-btn" title="Previous container" aria-label="Previous container">‹</button>
+          <span class="p3d-counter-pill">0${idx + 1} / 0${total}</span>
+          <button type="button" class="p3d-step-nav-btn" id="p3d-next-btn" title="Next container" aria-label="Next container">›</button>
+          <button type="button" class="p3d-close-btn" id="p3d-close-btn" title="Lower container" aria-label="Close container">✕</button>
+        </div>
       </div>
       <div class="p3d-card-body">
-        ${bodyHtml}
+        ${renderPackagesGridHtml(containerData.packages, containerData.color)}
+      </div>
+    `;
+  }
+
+  function renderAllOverviewHtml(yardData) {
+    return `
+      <div class="port3d-all-inner">
+        ${yardData.containers
+          .map(
+            (c) => `
+          <article class="port3d-all-col" style="--col-accent:${escapeHtml(c.color)}">
+            <div class="port3d-all-col-head">
+              <div class="p3d-eyebrow" style="color:${escapeHtml(c.accent || "#93C5FD")}">${escapeHtml(c.code)}</div>
+              <h3 class="p3d-heading">${escapeHtml(c.heading)}</h3>
+              <p class="p3d-subtitle">${escapeHtml(c.subtitle)}</p>
+            </div>
+            ${renderPackagesGridHtml(c.packages, c.color)}
+          </article>
+        `
+          )
+          .join("")}
       </div>
     `;
   }
@@ -232,30 +269,31 @@
     const yard = getYardData(lang);
     if (!yard || !yard.containers || !yard.containers.length) return;
 
-    // If already initialized, just update language UI labels & active card
     if (portInstance && portInstance.mount === mount && document.getElementById("port3d-stage")) {
       portInstance.updateLanguage(lang);
       return;
     }
 
-    // Build Stage DOM
     mount.innerHTML = `
       <div class="port3d-stage" id="port3d-stage">
-        <!-- Top Minimal Port Navbar -->
+        <!-- Top Minimal Port Navbar (Only the 3 Core Containers + View All Toggle) -->
         <div class="port3d-topbar">
           <span class="port3d-brand" id="port3d-brand">${escapeHtml(yard.brand)}</span>
-          <nav class="port3d-nav" id="port3d-nav" aria-label="Container Port Sections">
+          <nav class="port3d-nav" id="port3d-nav" aria-label="3 Skill Containers">
             ${yard.containers
               .map(
                 (c, i) => `
               <button type="button" class="port3d-nav-btn" data-cidx="${i}">
-                ${escapeHtml(c.navLabel)}
+                <span class="port3d-nav-dot" style="background:${escapeHtml(c.color)}"></span>
+                <span class="port3d-nav-text">${escapeHtml(c.navLabel)}</span>
               </button>
             `
               )
               .join("")}
           </nav>
-          <a href="#contact" class="port3d-talk-btn" id="port3d-talk-btn">${escapeHtml(yard.ctaLabel)}</a>
+          <button type="button" class="port3d-talk-btn" id="port3d-viewall-btn">
+            ${escapeHtml(yard.viewAllLabel)}
+          </button>
         </div>
 
         <!-- Giant Background Display Word -->
@@ -264,8 +302,11 @@
         <!-- Three.js WebGL Scene -->
         <canvas class="port3d-canvas" id="port3d-canvas"></canvas>
 
-        <!-- Synchronized Dark Interior Card Overlay -->
+        <!-- Synchronized Dark Interior Cargo Manifest Overlay -->
         <div class="port3d-interior-card" id="port3d-interior-card" hidden></div>
+
+        <!-- Optional "View All 3 Containers" Side-by-Side Cargo Manifest Drawer -->
+        <div class="port3d-all-drawer" id="port3d-all-drawer" hidden></div>
 
         <!-- Subtle Bottom Instruction Hint -->
         <div class="port3d-bottom-hint" id="port3d-bottom-hint">${escapeHtml(yard.hintIdle)}</div>
@@ -279,12 +320,14 @@
     const stage = document.getElementById("port3d-stage");
     const canvas = document.getElementById("port3d-canvas");
     const interiorCard = document.getElementById("port3d-interior-card");
+    const allDrawer = document.getElementById("port3d-all-drawer");
+    const viewAllBtn = document.getElementById("port3d-viewall-btn");
     const bottomHint = document.getElementById("port3d-bottom-hint");
 
     // 1. Scene, Camera, Renderer
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(41, 16 / 9, 0.1, 80);
-    camera.position.set(0, 0.08, 9.7);
+    const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 80);
+    camera.position.set(0, 0.08, 9.5);
     camera.lookAt(0, -0.22, 0);
 
     const renderer = new THREE.WebGLRenderer({
@@ -296,15 +339,15 @@
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.08;
+    renderer.toneMappingExposure = 1.1;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     // 2. Studio Lighting + Contact Shadows
-    const hemiLight = new THREE.HemisphereLight(0xe0ecff, 0x102a7a, 0.92);
+    const hemiLight = new THREE.HemisphereLight(0xe6f0ff, 0x102a7a, 0.96);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff5e6, 1.28);
+    const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.32);
     keyLight.position.set(5.5, 9.5, 8.5);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.width = 1024;
@@ -318,49 +361,41 @@
     keyLight.shadow.bias = -0.0012;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.72);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.75);
     rimLight.position.set(-7, 4.5, -4);
     scene.add(rimLight);
 
     const shadowFloor = new THREE.Mesh(
       new THREE.PlaneGeometry(24, 12),
-      new THREE.ShadowMaterial({ opacity: 0.24 })
+      new THREE.ShadowMaterial({ opacity: 0.25 })
     );
     shadowFloor.rotation.x = -Math.PI / 2;
-    shadowFloor.position.y = -3.22;
+    shadowFloor.position.y = -3.12;
     shadowFloor.receiveShadow = true;
     scene.add(shadowFloor);
 
-    // 3. Container Constants & 2-Row Staggered Home Slots
-    const CW = 2.52;
-    const CH = 1.32;
-    const CD = 1.3;
-    const WT = 0.055;
+    // 3. 3 Large Hero Containers + Real 3D Cargo Packages Inside Each Cavity
+    const CW = 2.86;
+    const CH = 1.48;
+    const CD = 1.44;
+    const WT = 0.06;
 
-    const HOIST_POS = { x: 0, y: 0.24, z: 4.55 };
-    const HOIST_SCALE = { x: 1.12, y: 1.24, z: 1.06 };
-    const RAIL_Y = 1.44;
-    const RAIL_Z = 4.55;
+    const HOIST_POS = { x: 0, y: 0.24, z: 4.32 };
+    const HOIST_SCALE = { x: 1.08, y: 1.16, z: 1.04 };
+    const RAIL_Y = 1.42;
+    const RAIL_Z = 4.32;
 
     const HOME_SLOTS = [
-      // Bottom Row (4 containers, playfully tilted)
-      { pos: [-4.02, -2.54, 0.32], rot: [0.02, 0.16, 0.03] },
-      { pos: [-1.34, -2.56, 0.52], rot: [0.0, -0.1, -0.02] },
-      { pos: [1.34, -2.55, 0.42], rot: [0.02, 0.12, 0.025] },
-      { pos: [4.02, -2.54, 0.26], rot: [0.01, -0.17, -0.03] },
-      // Upper Row (3 containers resting staggered above)
-      { pos: [-2.68, -1.19, 0.1], rot: [0.01, 0.11, -0.024] },
-      { pos: [0.02, -1.18, 0.2], rot: [0.02, -0.08, 0.018] },
-      { pos: [2.72, -1.19, 0.08], rot: [0.01, -0.13, -0.02] }
+      // Container 01 (Left — Crimson Red)
+      { pos: [-3.28, -2.26, 0.22], rot: [0.015, 0.17, 0.024] },
+      // Container 02 (Center — Cobalt Blue, slightly forward)
+      { pos: [0.0, -2.3, 0.56], rot: [0.01, -0.04, -0.014] },
+      // Container 03 (Right — Amber Gold)
+      { pos: [3.28, -2.26, 0.22], rot: [0.015, -0.17, -0.024] }
     ];
 
     const bumpSide = createCorrugatedBumpTexture(18);
     const bumpEnd = createCorrugatedBumpTexture(9);
-    const darkInteriorMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0f19,
-      roughness: 0.92,
-      metalness: 0.05
-    });
     const darkBackSideMat = new THREE.MeshStandardMaterial({
       color: 0x0b0f19,
       roughness: 0.92,
@@ -370,13 +405,28 @@
     const invisibleMat = new THREE.MeshBasicMaterial({ visible: false });
     const silverMetalMat = new THREE.MeshStandardMaterial({
       color: 0xe5e7eb,
-      roughness: 0.24,
-      metalness: 0.78
+      roughness: 0.22,
+      metalness: 0.8
     });
     const castingMat = new THREE.MeshStandardMaterial({
-      color: 0xdbe2ec,
-      roughness: 0.45,
+      color: 0xe2e8f0,
+      roughness: 0.42,
       metalness: 0.45
+    });
+    const kraftSideMat = new THREE.MeshStandardMaterial({
+      color: 0xd9b079,
+      roughness: 0.78,
+      metalness: 0.04
+    });
+    const kraftFrontMat = new THREE.MeshStandardMaterial({
+      map: create3DCargoCrateTexture(),
+      roughness: 0.72,
+      metalness: 0.04
+    });
+    const palletMat = new THREE.MeshStandardMaterial({
+      color: 0x8b5a2b,
+      roughness: 0.85,
+      metalness: 0.05
     });
     const blobShadowTex = createSoftShadowTexture();
 
@@ -442,7 +492,7 @@
       backWall.position.set(0, 0, -CD / 2 + WT / 2);
       addPart(backWall);
 
-      // Dark Matte Interior Cavity Liner (open +Z front)
+      // Dark Matte Interior Cavity Liner
       const linerMats = [
         darkBackSideMat,
         darkBackSideMat,
@@ -458,8 +508,37 @@
       cavityLiner.position.set(0, 0, WT * 0.2);
       group.add(cavityLiner);
 
-      // 8 Corner Castings
-      const cs = 0.11;
+      // Physical 3D Cargo Packages ("Kiện hàng") stacked inside the cavity (matches item count!)
+      const pkgCount = (cData.packages && cData.packages.length) || 4;
+      const pallet = new THREE.Mesh(new THREE.BoxGeometry(CW * 0.82, 0.06, CD * 0.68), palletMat);
+      pallet.position.set(0, -CH / 2 + WT + 0.03, -0.05);
+      group.add(pallet);
+
+      const crateMats = [
+        kraftSideMat,
+        kraftSideMat,
+        kraftSideMat,
+        kraftSideMat,
+        kraftFrontMat,
+        kraftSideMat
+      ];
+      for (let p = 0; p < pkgCount; p++) {
+        const col = p % 2;
+        const row = Math.floor(p / 2);
+        const boxW = CW * 0.37;
+        const boxH = CH * 0.34;
+        const boxD = CD * 0.56;
+        const crate = new THREE.Mesh(new THREE.BoxGeometry(boxW, boxH, boxD), crateMats);
+        crate.position.set(
+          (col === 0 ? -1 : 1) * (boxW * 0.54),
+          -CH / 2 + WT + 0.08 + boxH * 0.5 + row * (boxH + 0.04),
+          -0.04
+        );
+        group.add(crate);
+      }
+
+      // 8 Industrial Corner Castings
+      const cs = 0.12;
       [-1, 1].forEach((sx) => {
         [-1, 1].forEach((sy) => {
           [-1, 1].forEach((sz) => {
@@ -476,32 +555,35 @@
         });
       });
 
-      // Split High-DPI Front Doors with Hinge Pivots & Silver Locking Bars
-      const { leftTex, rightTex } = createSplitDoorTextures(cData.color, cData.doorLines, idx);
+      // Split Front Doors with Silver Locking Rods
+      const { leftTex, rightTex } = createSplitDoorTextures(
+        cData.color,
+        cData.doorLines,
+        idx,
+        pkgCount,
+        yard.pkgUnit
+      );
       const doorW = CW / 2 - 0.012;
       const doorH = CH - 0.04;
-      const doorT = 0.048;
+      const doorT = 0.05;
 
+      const leftFrontMat = new THREE.MeshStandardMaterial({
+        map: leftTex,
+        roughness: 0.4,
+        metalness: 0.24,
+        bumpMap: bumpEnd,
+        bumpScale: 0.018
+      });
       const leftDoorPivot = new THREE.Group();
       leftDoorPivot.position.set(-CW / 2 + 0.01, 0, CD / 2 - doorT / 2);
-      const leftDoorMats = [
+      const leftDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, doorT), [
         paintFlatMat,
         paintFlatMat,
         paintFlatMat,
         paintFlatMat,
-        new THREE.MeshStandardMaterial({
-          map: leftTex,
-          roughness: 0.4,
-          metalness: 0.24,
-          bumpMap: bumpEnd,
-          bumpScale: 0.018
-        }),
+        leftFrontMat,
         paintMatEnd
-      ];
-      const leftDoorMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(doorW, doorH, doorT),
-        leftDoorMats
-      );
+      ]);
       leftDoorMesh.position.set(doorW / 2, 0, 0);
       leftDoorMesh.castShadow = true;
       leftDoorMesh.receiveShadow = true;
@@ -509,10 +591,9 @@
       pickableMeshes.push(leftDoorMesh);
       leftDoorPivot.add(leftDoorMesh);
 
-      // Left door 2 silver locking bars
       [doorW * 0.62, doorW * 0.86].forEach((bx) => {
         const bar = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.015, 0.015, doorH * 0.94, 10),
+          new THREE.CylinderGeometry(0.016, 0.016, doorH * 0.94, 10),
           silverMetalMat
         );
         bar.position.set(bx, 0, doorT / 2 + 0.016);
@@ -522,26 +603,23 @@
       });
       group.add(leftDoorPivot);
 
+      const rightFrontMat = new THREE.MeshStandardMaterial({
+        map: rightTex,
+        roughness: 0.4,
+        metalness: 0.24,
+        bumpMap: bumpEnd,
+        bumpScale: 0.018
+      });
       const rightDoorPivot = new THREE.Group();
       rightDoorPivot.position.set(CW / 2 - 0.01, 0, CD / 2 - doorT / 2);
-      const rightDoorMats = [
+      const rightDoorMesh = new THREE.Mesh(new THREE.BoxGeometry(doorW, doorH, doorT), [
         paintFlatMat,
         paintFlatMat,
         paintFlatMat,
         paintFlatMat,
-        new THREE.MeshStandardMaterial({
-          map: rightTex,
-          roughness: 0.4,
-          metalness: 0.24,
-          bumpMap: bumpEnd,
-          bumpScale: 0.018
-        }),
+        rightFrontMat,
         paintMatEnd
-      ];
-      const rightDoorMesh = new THREE.Mesh(
-        new THREE.BoxGeometry(doorW, doorH, doorT),
-        rightDoorMats
-      );
+      ]);
       rightDoorMesh.position.set(-doorW / 2, 0, 0);
       rightDoorMesh.castShadow = true;
       rightDoorMesh.receiveShadow = true;
@@ -549,10 +627,9 @@
       pickableMeshes.push(rightDoorMesh);
       rightDoorPivot.add(rightDoorMesh);
 
-      // Right door 2 silver locking bars
       [-doorW * 0.62, -doorW * 0.86].forEach((bx) => {
         const bar = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.015, 0.015, doorH * 0.94, 10),
+          new THREE.CylinderGeometry(0.016, 0.016, doorH * 0.94, 10),
           silverMetalMat
         );
         bar.position.set(bx, 0, doorT / 2 + 0.016);
@@ -562,20 +639,17 @@
       });
       group.add(rightDoorPivot);
 
-      // Soft contact shadow blob on ground under bottom-row containers
-      if (idx < 4) {
-        const blob = new THREE.Mesh(
-          new THREE.PlaneGeometry(CW * 1.28, CD * 1.45),
-          new THREE.MeshBasicMaterial({
-            map: blobShadowTex,
-            transparent: true,
-            depthWrite: false
-          })
-        );
-        blob.rotation.x = -Math.PI / 2;
-        blob.position.set(slot.pos[0], -3.2, slot.pos[2]);
-        scene.add(blob);
-      }
+      const blob = new THREE.Mesh(
+        new THREE.PlaneGeometry(CW * 1.3, CD * 1.5),
+        new THREE.MeshBasicMaterial({
+          map: blobShadowTex,
+          transparent: true,
+          depthWrite: false
+        })
+      );
+      blob.rotation.x = -Math.PI / 2;
+      blob.position.set(slot.pos[0], -3.1, slot.pos[2]);
+      scene.add(blob);
 
       scene.add(group);
       containers.push({
@@ -583,12 +657,14 @@
         group,
         leftDoorPivot,
         rightDoorPivot,
+        leftFrontMat,
+        rightFrontMat,
         homePos: { x: slot.pos[0], y: slot.pos[1], z: slot.pos[2] },
         homeRot: { x: slot.rot[0], y: slot.rot[1], z: slot.rot[2] }
       });
     });
 
-    // 4. Overhead White Gantry Crane (Rail + Sliding Trolley + Cables + Spreader Claw)
+    // 4. Overhead White Gantry Crane
     const whiteCraneMat = new THREE.MeshStandardMaterial({
       color: 0xf8fafc,
       roughness: 0.28,
@@ -605,12 +681,10 @@
       metalness: 0.72
     });
 
-    // Full-width sleek white rail beam
     const railBeam = new THREE.Mesh(new THREE.BoxGeometry(26, 0.085, 0.18), whiteCraneMat);
     railBeam.position.set(0, RAIL_Y, RAIL_Z);
     scene.add(railBeam);
 
-    // Sliding trolley carriage
     const trolleyGroup = new THREE.Group();
     trolleyGroup.position.set(0, RAIL_Y - 0.01, RAIL_Z);
     const trolleyBody = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.16, 0.26), whiteCraneMat);
@@ -621,12 +695,11 @@
         darkRollerMat
       );
       wheel.rotation.x = Math.PI / 2;
-      wheel.position.set(wx, 0.0, 0);
+      wheel.position.set(wx, 0, 0);
       trolleyGroup.add(wheel);
     });
     scene.add(trolleyGroup);
 
-    // Spreader claw with 4 corner twist-lock clamps
     const clawGroup = new THREE.Group();
     const spreaderW = CW + 0.08;
     const spreaderD = CD * 0.72;
@@ -650,7 +723,6 @@
     });
     scene.add(clawGroup);
 
-    // 2 Extendable hoist cables linking trolley -> spreader claw
     const cables = [-0.2, 0.2].map(() => {
       const geo = new THREE.CylinderGeometry(0.014, 0.014, 1, 8);
       const mesh = new THREE.Mesh(geo, cableMat);
@@ -671,18 +743,16 @@
       trolleyGroup.position.x = craneState.trolleyX;
       clawGroup.position.set(craneState.clawX, craneState.clawY, craneState.clawZ);
 
-      // Pendulum sway proportional to horizontal velocity
       const vx = craneState.clawX - craneState.prevClawX;
       craneState.prevClawX = craneState.clawX;
       const targetSway = Math.max(-0.14, Math.min(0.14, -vx * 1.45));
       craneState.swayZ += (targetSway - craneState.swayZ) * 0.22;
       clawGroup.rotation.z = craneState.swayZ;
 
-      // Stretch & orient twin hoist cables between trolley and claw
-      [-0.16, 0.16].forEach((offsetX, i) => {
+      [-0.18, 0.18].forEach((offsetX, i) => {
         const pTop = new THREE.Vector3(craneState.trolleyX + offsetX, RAIL_Y - 0.08, RAIL_Z);
         const pBot = new THREE.Vector3(
-          craneState.clawX + offsetX * 2.2,
+          craneState.clawX + offsetX * 2.3,
           craneState.clawY + 0.04,
           craneState.clawZ
         );
@@ -695,9 +765,10 @@
       });
     }
 
-    // 5. Sizing & Projecting 3D Cavity -> Crisp 2D Interior Card Bounds
+    // 5. Sizing & Projecting 3D Cavity -> Crisp 2D Cargo Manifest Bounds
     let stageW = 1140;
-    let stageH = 670;
+    let stageH = 660;
+    let isAllViewOpen = false;
 
     function updateSize() {
       if (!stage) return;
@@ -706,12 +777,11 @@
       const aspect = stageW / Math.max(1, stageH);
       camera.aspect = aspect;
 
-      // Adapt camera distance smoothly on narrower screens so all 7 containers & swung doors fit!
-      if (aspect < 1.32) {
-        const zoomOut = Math.min(1.62, 1.32 / Math.max(0.58, aspect));
-        camera.position.z = 9.7 * zoomOut;
+      if (aspect < 1.3) {
+        const zoomOut = Math.min(1.58, 1.3 / Math.max(0.58, aspect));
+        camera.position.z = 9.5 * zoomOut;
       } else {
-        camera.position.z = 9.7;
+        camera.position.z = 9.5;
       }
       camera.lookAt(0, -0.22, 0);
       camera.updateProjectionMatrix();
@@ -733,8 +803,8 @@
       const x2 = ((br.x + 1) * 0.5) * stageW;
       const y2 = ((-br.y + 1) * 0.5) * stageH;
 
-      let cardW = Math.max(290, x2 - x1);
-      let cardH = Math.max(220, y2 - y1);
+      let cardW = Math.max(300, x2 - x1);
+      let cardH = Math.max(225, y2 - y1);
       if (stageW < 640) {
         cardW = Math.min(stageW - 24, Math.max(cardW, stageW - 32));
         interiorCard.style.width = cardW.toFixed(1) + "px";
@@ -759,16 +829,23 @@
     let hoveredIdx = -1;
     let isAnimating = false;
     let queuedAction = null;
-    let pointerNDC = new THREE.Vector2(0, 0);
-    let hasPointer = false;
+    const pointerNDC = new THREE.Vector2(0, 0);
     const raycaster = new THREE.Raycaster();
 
     function syncNavHighlight() {
-      stage.querySelectorAll(".port3d-nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.cidx) === activeIdx);
-      });
       const yData = getYardData(getLang());
+      stage.querySelectorAll(".port3d-nav-btn").forEach((btn) => {
+        btn.classList.toggle(
+          "active",
+          !isAllViewOpen && Number(btn.dataset.cidx) === activeIdx
+        );
+      });
+      if (viewAllBtn && yData) {
+        viewAllBtn.textContent = isAllViewOpen ? yData.craneViewLabel : yData.viewAllLabel;
+        viewAllBtn.classList.toggle("active", isAllViewOpen);
+      }
       if (bottomHint && yData) {
+        bottomHint.hidden = isAllViewOpen;
         bottomHint.textContent = activeIdx >= 0 ? yData.closeHint : yData.hintIdle;
       }
     }
@@ -776,25 +853,63 @@
     function populateInteriorCard(idx) {
       const yData = getYardData(getLang());
       if (!yData || !yData.containers[idx]) return;
-      interiorCard.innerHTML = renderInteriorHtml(yData.containers[idx], yData);
+      interiorCard.innerHTML = renderInteriorHtml(
+        yData.containers[idx],
+        idx,
+        yData.containers.length
+      );
       const closeBtn = document.getElementById("p3d-close-btn");
+      const prevBtn = document.getElementById("p3d-prev-btn");
+      const nextBtn = document.getElementById("p3d-next-btn");
       if (closeBtn) {
         closeBtn.addEventListener("click", (ev) => {
           ev.stopPropagation();
           closeOpenContainer();
         });
       }
+      if (prevBtn) {
+        prevBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const n = yData.containers.length;
+          selectContainer((idx - 1 + n) % n);
+        });
+      }
+      if (nextBtn) {
+        nextBtn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const n = yData.containers.length;
+          selectContainer((idx + 1) % n);
+        });
+      }
       positionInteriorCard();
     }
 
+    function setAllView(open) {
+      isAllViewOpen = open;
+      const yData = getYardData(getLang());
+      if (allDrawer && yData) {
+        if (open) {
+          allDrawer.innerHTML = renderAllOverviewHtml(yData);
+          allDrawer.hidden = false;
+          gsap.fromTo(
+            allDrawer,
+            { opacity: 0, y: 12 },
+            { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }
+          );
+        } else {
+          allDrawer.hidden = true;
+        }
+      }
+      syncNavHighlight();
+    }
+
     function appendPutBackSteps(tl, cObj) {
-      // Step A: Fade out interior UI, shut doors, lower back to home slot, release claw
       tl.to(
         interiorCard,
         {
           opacity: 0,
           y: 8,
-          duration: 0.18,
+          duration: 0.16,
           ease: "power2.in",
           onComplete: () => {
             interiorCard.hidden = true;
@@ -806,7 +921,7 @@
         [cObj.leftDoorPivot.rotation, cObj.rightDoorPivot.rotation],
         {
           y: 0,
-          duration: 0.38,
+          duration: 0.36,
           ease: "power2.inOut"
         },
         0.08
@@ -817,10 +932,10 @@
           x: cObj.homePos.x,
           y: cObj.homePos.y,
           z: cObj.homePos.z,
-          duration: 0.62,
+          duration: 0.6,
           ease: "power3.inOut"
         },
-        0.38
+        0.36
       );
       tl.to(
         cObj.group.scale,
@@ -828,10 +943,10 @@
           x: 1,
           y: 1,
           z: 1,
-          duration: 0.62,
+          duration: 0.6,
           ease: "power3.inOut"
         },
-        0.38
+        0.36
       );
       tl.to(
         clawGroup.scale,
@@ -839,10 +954,10 @@
           x: 1,
           y: 1,
           z: 1,
-          duration: 0.62,
+          duration: 0.6,
           ease: "power3.inOut"
         },
-        0.38
+        0.36
       );
       tl.to(
         cObj.group.rotation,
@@ -850,10 +965,10 @@
           x: cObj.homeRot.x,
           y: cObj.homeRot.y,
           z: cObj.homeRot.z,
-          duration: 0.62,
+          duration: 0.6,
           ease: "power3.inOut"
         },
-        0.38
+        0.36
       );
       tl.to(
         craneState,
@@ -862,24 +977,27 @@
           clawX: cObj.homePos.x,
           clawY: cObj.homePos.y + CH / 2 + 0.1,
           clawZ: cObj.homePos.z,
-          duration: 0.62,
+          duration: 0.6,
           ease: "power3.inOut"
         },
-        0.38
+        0.36
       );
       tl.to(
         craneState,
         {
           clawY: RAIL_Y - 0.42,
           clawZ: RAIL_Z,
-          duration: 0.28,
+          duration: 0.26,
           ease: "power2.out"
         },
-        1.0
+        0.96
       );
     }
 
     function selectContainer(targetIdx) {
+      if (isAllViewOpen) {
+        setAllView(false);
+      }
       if (targetIdx < 0 || targetIdx >= containers.length) return;
       if (isAnimating) {
         queuedAction = { type: "select", idx: targetIdx };
@@ -913,16 +1031,14 @@
       let tCursor = 0;
       if (prevIdx >= 0) {
         appendPutBackSteps(tl, containers[prevIdx]);
-        tCursor = 1.24;
+        tCursor = 1.18;
       }
 
       const target = containers[targetIdx];
       const grabY = target.homePos.y + CH / 2 + 0.1;
-
-      // Reset any hover lift on target
       gsap.killTweensOf(target.group.position);
 
-      // Step B: Travel crane trolley along rail & lower claw to grab container
+      // Step B: Travel & Grab
       tl.to(
         craneState,
         {
@@ -930,25 +1046,24 @@
           clawX: target.homePos.x,
           clawY: RAIL_Y - 0.35,
           clawZ: target.homePos.z,
-          duration: 0.46,
+          duration: 0.44,
           ease: "power2.inOut"
         },
         tCursor
       );
-      tCursor += 0.44;
+      tCursor += 0.42;
 
       tl.to(
         craneState,
         {
           clawY: grabY,
-          duration: 0.32,
+          duration: 0.3,
           ease: "power2.in"
         },
         tCursor
       );
-      tCursor += 0.32;
+      tCursor += 0.3;
 
-      // Clamp-latch micro-bounce
       tl.to(
         craneState,
         {
@@ -973,7 +1088,7 @@
       );
       tCursor += 0.14;
 
-      // Step C: Hoist container + claw to Hero Center stage facing camera
+      // Step C: Hoist to Hero Center
       tl.to(
         craneState,
         {
@@ -981,7 +1096,7 @@
           clawX: HOIST_POS.x,
           clawY: HOIST_POS.y + (CH * HOIST_SCALE.y) / 2 + 0.09,
           clawZ: HOIST_POS.z,
-          duration: 0.74,
+          duration: 0.72,
           ease: "power3.out"
         },
         tCursor
@@ -992,7 +1107,7 @@
           x: HOIST_POS.x,
           y: HOIST_POS.y,
           z: HOIST_POS.z,
-          duration: 0.74,
+          duration: 0.72,
           ease: "power3.out"
         },
         tCursor
@@ -1003,7 +1118,7 @@
           x: HOIST_SCALE.x,
           y: HOIST_SCALE.y,
           z: HOIST_SCALE.z,
-          duration: 0.74,
+          duration: 0.72,
           ease: "power3.out"
         },
         tCursor
@@ -1014,7 +1129,7 @@
           x: HOIST_SCALE.x,
           y: 1,
           z: HOIST_SCALE.z,
-          duration: 0.74,
+          duration: 0.72,
           ease: "power3.out"
         },
         tCursor
@@ -1025,19 +1140,19 @@
           x: 0,
           y: 0,
           z: 0,
-          duration: 0.74,
+          duration: 0.72,
           ease: "power3.out"
         },
         tCursor
       );
-      tCursor += 0.62;
+      tCursor += 0.6;
 
-      // Step D: Swing both corrugated doors outward 115deg
+      // Step D: Swing Doors Open 115deg (revealing 3D crates inside!)
       tl.to(
         target.leftDoorPivot.rotation,
         {
           y: -2.02,
-          duration: 0.58,
+          duration: 0.56,
           ease: "back.out(1.35)"
         },
         tCursor
@@ -1046,19 +1161,32 @@
         target.rightDoorPivot.rotation,
         {
           y: 2.02,
-          duration: 0.58,
+          duration: 0.56,
           ease: "back.out(1.35)"
         },
         tCursor
       );
 
-      // Step E: Reveal dark interior card cleanly inside open cavity
+      // Step E: Reveal Tactile Cargo Packages UI + Stagger Each Crate
       tl.call(
         () => {
           populateInteriorCard(targetIdx);
           interiorCard.hidden = false;
           gsap.set(interiorCard, { opacity: 0, y: 10 });
           positionInteriorCard();
+          const pkgCards = interiorCard.querySelectorAll(".cargo-pkg-card");
+          gsap.fromTo(
+            pkgCards,
+            { opacity: 0, y: 10, scale: 0.96 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.28,
+              stagger: 0.05,
+              ease: "back.out(1.4)"
+            }
+          );
         },
         null,
         tCursor + 0.22
@@ -1068,10 +1196,10 @@
         {
           opacity: 1,
           y: 0,
-          duration: 0.3,
+          duration: 0.28,
           ease: "power2.out"
         },
-        tCursor + 0.24
+        tCursor + 0.22
       );
     }
 
@@ -1099,18 +1227,17 @@
       appendPutBackSteps(tl, cObj);
     }
 
-    // 7. Pointer Raycasting (Hover Lift + Idle Crane Drift + Click to Hoist / Click Outside to Close)
+    // 7. Pointer Raycasting & Controls
     canvas.addEventListener("pointermove", (e) => {
+      if (isAllViewOpen) return;
       const rect = canvas.getBoundingClientRect();
       pointerNDC.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
       pointerNDC.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
-      hasPointer = true;
 
       if (isAnimating) return;
 
-      // Subtle idle crane drift toward pointer X when no container is held
       if (activeIdx < 0) {
-        const driftX = pointerNDC.x * 2.8;
+        const driftX = pointerNDC.x * 2.6;
         gsap.to(craneState, {
           trolleyX: driftX,
           clawX: driftX,
@@ -1132,7 +1259,7 @@
           const prevC = containers[hoveredIdx];
           gsap.to(prevC.group.position, {
             y: prevC.homePos.y,
-            duration: 0.25,
+            duration: 0.24,
             ease: "power2.out"
           });
         }
@@ -1140,8 +1267,8 @@
         if (hoveredIdx >= 0 && hoveredIdx !== activeIdx) {
           const nextC = containers[hoveredIdx];
           gsap.to(nextC.group.position, {
-            y: nextC.homePos.y + 0.11,
-            duration: 0.25,
+            y: nextC.homePos.y + 0.12,
+            duration: 0.24,
             ease: "power2.out"
           });
           canvas.style.cursor = "pointer";
@@ -1152,12 +1279,11 @@
     });
 
     canvas.addEventListener("pointerleave", () => {
-      hasPointer = false;
       if (!isAnimating && hoveredIdx >= 0 && hoveredIdx !== activeIdx) {
         const prevC = containers[hoveredIdx];
         gsap.to(prevC.group.position, {
           y: prevC.homePos.y,
-          duration: 0.25,
+          duration: 0.24,
           ease: "power2.out"
         });
       }
@@ -1166,6 +1292,7 @@
     });
 
     canvas.addEventListener("click", (e) => {
+      if (isAllViewOpen) return;
       const rect = canvas.getBoundingClientRect();
       pointerNDC.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
       pointerNDC.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
@@ -1177,29 +1304,31 @@
           : -1;
 
       if (hitIdx >= 0) {
-        if (hitIdx !== activeIdx) {
-          selectContainer(hitIdx);
-        }
+        if (hitIdx !== activeIdx) selectContainer(hitIdx);
       } else if (activeIdx >= 0) {
         closeOpenContainer();
       }
     });
 
-    // Top Navbar Links inside Stage
     stage.querySelectorAll(".port3d-nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const idx = Number(btn.dataset.cidx);
-        selectContainer(idx);
+        selectContainer(Number(btn.dataset.cidx));
       });
     });
 
-    // ESC key closes open container
+    if (viewAllBtn) {
+      viewAllBtn.addEventListener("click", () => {
+        setAllView(!isAllViewOpen);
+      });
+    }
+
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && activeIdx >= 0) {
+      if (e.key === "Escape") {
         const lb = document.getElementById("lightbox-backdrop");
         const cmd = document.getElementById("cmd-backdrop");
         if ((lb && !lb.hidden) || (cmd && !cmd.hidden)) return;
-        closeOpenContainer();
+        if (isAllViewOpen) setAllView(false);
+        else if (activeIdx >= 0) closeOpenContainer();
       }
     });
 
@@ -1207,7 +1336,6 @@
     updateSize();
     syncCraneVisuals();
 
-    // 8. 60fps Render Loop (Visibility-Aware + First-View Auto Demo Hoist)
     let isVisible = true;
     let demoTriggered = false;
 
@@ -1219,10 +1347,10 @@
             if (entry.isIntersecting && !demoTriggered) {
               demoTriggered = true;
               setTimeout(() => {
-                if (activeIdx < 0 && !isAnimating) {
+                if (activeIdx < 0 && !isAnimating && !isAllViewOpen) {
                   selectContainer(0);
                 }
-              }, 380);
+              }, 350);
             }
           });
         },
@@ -1247,21 +1375,44 @@
         const y = getYardData(newLang);
         if (!y) return;
         const brandEl = document.getElementById("port3d-brand");
-        const talkEl = document.getElementById("port3d-talk-btn");
         const giantEl = document.getElementById("port3d-giant-type");
         if (brandEl) brandEl.textContent = y.brand;
-        if (talkEl) talkEl.textContent = y.ctaLabel;
         if (giantEl) giantEl.textContent = y.watermark;
 
         stage.querySelectorAll(".port3d-nav-btn").forEach((btn) => {
           const idx = Number(btn.dataset.cidx);
-          if (y.containers[idx]) {
-            btn.textContent = y.containers[idx].navLabel;
+          const txt = btn.querySelector(".port3d-nav-text");
+          if (txt && y.containers[idx]) {
+            txt.textContent = y.containers[idx].navLabel;
           }
         });
+
+        // Repaint 3D container front doors in the selected language!
+        containers.forEach((cObj, idx) => {
+          const cData = y.containers[idx];
+          if (!cData) return;
+          const pkgCount = (cData.packages && cData.packages.length) || 4;
+          const { leftTex, rightTex } = createSplitDoorTextures(
+            cData.color,
+            cData.doorLines,
+            idx,
+            pkgCount,
+            y.pkgUnit
+          );
+          if (cObj.leftFrontMat.map) cObj.leftFrontMat.map.dispose();
+          if (cObj.rightFrontMat.map) cObj.rightFrontMat.map.dispose();
+          cObj.leftFrontMat.map = leftTex;
+          cObj.rightFrontMat.map = rightTex;
+          cObj.leftFrontMat.needsUpdate = true;
+          cObj.rightFrontMat.needsUpdate = true;
+        });
+
         syncNavHighlight();
         if (activeIdx >= 0) {
           populateInteriorCard(activeIdx);
+        }
+        if (isAllViewOpen && allDrawer) {
+          allDrawer.innerHTML = renderAllOverviewHtml(y);
         }
       }
     };

@@ -5,7 +5,7 @@
   let currentLang = localStorage.getItem("lkn_lang") || "en";
   if (!DATA.i18n[currentLang]) currentLang = "en";
 
-  let currentTheme = localStorage.getItem("lkn_theme3") || "dark";
+  let currentTheme = localStorage.getItem("lkn_theme_v4") || "light";
   document.documentElement.setAttribute("data-theme", currentTheme);
   const stalePreloader = document.getElementById("preloader");
   if (stalePreloader) stalePreloader.remove();
@@ -162,7 +162,7 @@
     if (mode !== "dark" && mode !== "light") return;
     currentTheme = mode;
     document.documentElement.setAttribute("data-theme", currentTheme);
-    localStorage.setItem("lkn_theme3", currentTheme);
+    localStorage.setItem("lkn_theme_v4", currentTheme);
     renderModeDynamicLabels();
   }
 

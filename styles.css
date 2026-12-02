@@ -396,6 +396,10 @@ a {
   gap: 18px;
 }
 
+[data-theme="light"] #nav-home {
+  display: none;
+}
+
 .nav-links a {
   font-family: var(--sans-font);
   font-size: 0.82rem;
@@ -2629,7 +2633,7 @@ a {
 }
 
 /* ============================================================================
-   3D SHIPPING CONTAINER PORT & OVERHEAD GANTRY CRANE (Three.js + GSAP)
+   3-CONTAINER 3D SHIPPING PORT & TACTILE CARGO PACKAGES ("KIỆN HÀNG")
    ============================================================================ */
 .skills-grid {
   display: block;
@@ -2638,10 +2642,10 @@ a {
 .port3d-stage {
   position: relative;
   width: 100%;
-  height: 676px;
+  height: 668px;
   border-radius: 22px;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 46%, #2b6bff 0%, #1f55de 52%, #1340b8 100%);
+  background: radial-gradient(circle at 50% 46%, #2b6bff 0%, #1e52d8 52%, #11389f 100%);
   border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.32),
@@ -2650,7 +2654,7 @@ a {
 }
 
 [data-theme="light"] .port3d-stage {
-  border-radius: 12px;
+  border-radius: 10px;
   border: 2px solid #141413;
   box-shadow: 8px 8px 0px #141413;
 }
@@ -2662,19 +2666,19 @@ a {
   left: 0;
   right: 0;
   height: 54px;
-  padding: 0 22px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  z-index: 6;
+  z-index: 8;
 }
 
 .port3d-brand {
-  font-family: "Inter", "Space Grotesk", sans-serif;
-  font-size: 1.08rem;
-  font-weight: 800;
-  letter-spacing: -0.04em;
+  font-family: "JetBrains Mono", "Inter", monospace;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: #ffffff;
   text-transform: lowercase;
   flex-shrink: 0;
@@ -2683,7 +2687,7 @@ a {
 .port3d-nav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
@@ -2694,51 +2698,65 @@ a {
 }
 
 .port3d-nav-btn {
-  border: none;
-  background: transparent;
-  color: rgba(235, 244, 255, 0.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 24, 68, 0.28);
+  color: rgba(240, 246, 255, 0.92);
   font-family: "Inter", "Be Vietnam Pro", sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   font-weight: 500;
-  padding: 6px 11px;
+  padding: 6px 13px;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background 0.2s ease, color 0.2s ease;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.port3d-nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
 }
 
 .port3d-nav-btn:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 .port3d-nav-btn.active {
-  color: #1340b8;
+  color: #0f172a;
   background: #ffffff;
+  border-color: #ffffff;
   font-weight: 600;
-  box-shadow: 0 4px 14px rgba(10, 25, 70, 0.25);
+  box-shadow: 0 4px 14px rgba(10, 25, 70, 0.28);
 }
 
 .port3d-talk-btn {
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
-  padding: 7px 15px;
+  padding: 7px 14px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.36);
   color: #ffffff;
   font-family: "Inter", "Be Vietnam Pro", sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
+  cursor: pointer;
   backdrop-filter: blur(8px);
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition: all 0.2s ease;
 }
 
-.port3d-talk-btn:hover {
+.port3d-talk-btn:hover,
+.port3d-talk-btn.active {
   background: #ffffff;
-  color: #1340b8;
-  transform: translateY(-1px);
+  color: #11389f;
 }
 
 /* Giant Pale Icy-Blue Background Display Word Behind 3D Containers */
@@ -2760,7 +2778,7 @@ a {
   white-space: nowrap;
 }
 
-/* Three.js Transparent WebGL Canvas (sits in front of giant type) */
+/* Three.js Transparent WebGL Canvas */
 .port3d-canvas {
   position: absolute;
   inset: 0;
@@ -2770,21 +2788,21 @@ a {
   z-index: 3;
 }
 
-/* Synchronized Dark Interior Card Overlay (#0B0F19) Framed Inside Open Container */
+/* Synchronized Dark Steel Container Interior (#0B0F19) Holding Tactile Cargo Crates */
 .port3d-interior-card {
   position: absolute;
   z-index: 5;
   background: #0b0f19;
   background-image: repeating-linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0.022) 0px,
-    rgba(255, 255, 255, 0.022) 1px,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
     transparent 1px,
-    transparent 20px
+    transparent 18px
   );
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 5px;
-  padding: 13px 16px 14px;
+  padding: 12px 15px 13px;
   color: #f8fafc;
   display: flex;
   flex-direction: column;
@@ -2793,7 +2811,7 @@ a {
   overflow-y: auto;
   scrollbar-width: thin;
   box-shadow:
-    inset 0 8px 24px rgba(0, 0, 0, 0.65),
+    inset 0 10px 26px rgba(0, 0, 0, 0.7),
     0 16px 36px -16px rgba(3, 8, 24, 0.85);
   user-select: text;
 }
@@ -2811,190 +2829,231 @@ a {
 
 .p3d-eyebrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  margin-bottom: 3px;
+  margin-bottom: 2px;
 }
 
 .p3d-heading {
   font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
-  font-size: clamp(1.06rem, 1.65vw, 1.32rem);
+  font-size: clamp(1.02rem, 1.55vw, 1.24rem);
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.18;
+  line-height: 1.16;
   color: #ffffff;
   margin-bottom: 2px;
 }
 
 .p3d-subtitle {
-  font-size: 0.75rem;
-  line-height: 1.42;
+  font-size: 0.73rem;
+  line-height: 1.35;
   color: #94a3b8;
 }
 
+.p3d-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.p3d-counter-pill {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 0 5px;
+}
+
+.p3d-step-nav-btn,
 .p3d-close-btn {
-  width: 26px;
-  height: 26px;
+  width: 25px;
+  height: 25px;
   flex-shrink: 0;
   border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: rgba(255, 255, 255, 0.06);
-  color: #cbd5e1;
-  font-size: 0.76rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  line-height: 1;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
 }
 
-.p3d-close-btn:hover {
-  background: rgba(239, 68, 68, 0.25);
-  border-color: rgba(248, 113, 113, 0.5);
+.p3d-close-btn {
+  font-size: 0.72rem;
+  margin-left: 2px;
+}
+
+.p3d-step-nav-btn:hover {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(147, 197, 253, 0.55);
   color: #ffffff;
 }
 
-.p3d-cards-grid {
+.p3d-close-btn:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #ffffff;
+}
+
+/* ---------- 4 TACTILE CARGO PACKAGES ("KIỆN HÀNG") GRID ---------- */
+.cargo-pkgs-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
+  gap: 9px;
 }
 
-.p3d-cards-grid.cols-3 {
-  grid-template-columns: repeat(3, 1fr);
+.cargo-pkg-card {
+  position: relative;
+  background: linear-gradient(180deg, #faf4e8 0%, #efe3cc 100%);
+  border: 1.5px solid #d5bc93;
+  border-bottom: 4px solid #b38b53;
+  border-right: 3px solid #c59f69;
+  border-radius: 6px;
+  padding: 9px 11px 8px;
+  color: #141413;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.p3d-mini-card {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 7px;
-  padding: 6px 9px;
-  transition: border-color 0.2s ease, background 0.2s ease;
+.cargo-pkg-card:hover {
+  transform: translateY(-2.5px);
+  border-color: var(--pkg-accent, #dc2626);
+  border-bottom-color: #9c753e;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42);
 }
 
-.p3d-mini-card:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(96, 165, 250, 0.45);
+/* Kraft Packing Tape Strip on Top Center of Each Parcel */
+.pkg-tape-strip {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 5px;
+  border-radius: 0 0 2px 2px;
+  background: rgba(186, 138, 72, 0.62);
+  border-left: 1px dashed rgba(120, 82, 30, 0.35);
+  border-right: 1px dashed rgba(120, 82, 30, 0.35);
 }
 
-.p3d-mini-top {
+.pkg-manifest-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  margin-bottom: 2px;
 }
 
-.p3d-mini-title {
-  font-family: "Inter", "Be Vietnam Pro", sans-serif;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: #f8fafc;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.pkg-serial {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #5c4b32;
+  letter-spacing: 0.04em;
 }
 
-.p3d-mini-tag {
+.pkg-cube-icon {
+  color: var(--pkg-accent, #dc2626);
+  flex-shrink: 0;
+}
+
+.pkg-mini-barcode {
+  display: inline-block;
+  width: 20px;
+  height: 8px;
+  margin-left: 2px;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1e293b 0px,
+    #1e293b 1.5px,
+    transparent 1.5px,
+    transparent 3px,
+    #1e293b 3px,
+    #1e293b 4px,
+    transparent 4px,
+    transparent 6px
+  );
+}
+
+.pkg-tier-stamp {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.56rem;
-  font-weight: 600;
-  color: #93c5fd;
-  background: rgba(59, 130, 246, 0.16);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--pkg-accent, #b91c1c);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid currentColor;
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: 3px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.p3d-mini-desc {
-  font-size: 0.66rem;
-  line-height: 1.3;
-  color: #94a3b8;
-}
-
-.p3d-steps-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 8px;
-}
-
-.p3d-step-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  padding: 8px 10px;
-}
-
-.p3d-step-num {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  color: #fde047;
-  background: rgba(234, 179, 8, 0.16);
-  padding: 2px 6px;
-  border-radius: 5px;
-  flex-shrink: 0;
-}
-
-.p3d-badges-wrap {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-}
-
-.p3d-tech-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  color: #f1f5f9;
-  font-size: 0.75rem;
-  font-weight: 500;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
-}
-
-.p3d-tech-pill:hover {
-  transform: translateY(-1px);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.4);
-}
-
-.p3d-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
-
-.p3d-cta-row {
-  padding-top: 4px;
-}
-
-.p3d-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: #2563eb;
-  color: #ffffff;
-  font-size: 0.82rem;
+.pkg-skill-name {
+  font-family: "Be Vietnam Pro", "Inter", sans-serif;
+  font-size: 0.78rem;
   font-weight: 600;
-  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.55);
-  transition: background 0.2s ease, transform 0.2s ease;
+  line-height: 1.28;
+  color: #141413;
+  letter-spacing: -0.01em;
 }
 
-.p3d-cta-btn:hover {
-  background: #3b82f6;
-  transform: translateY(-2px);
+/* ---------- "VIEW ALL 3 CONTAINERS" SIDE-BY-SIDE CARGO MANIFEST ---------- */
+.port3d-all-drawer {
+  position: absolute;
+  inset: 58px 18px 18px 18px;
+  z-index: 7;
+  background: rgba(9, 15, 32, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(16px);
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  user-select: text;
+}
+
+.port3d-all-drawer[hidden] {
+  display: none !important;
+}
+
+.port3d-all-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.port3d-all-col {
+  background: #0d1324;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--col-accent, #2563eb);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.port3d-all-col .cargo-pkgs-grid {
+  grid-template-columns: 1fr;
 }
 
 .port3d-bottom-hint {
@@ -3007,45 +3066,54 @@ a {
   font-family: "JetBrains Mono", monospace;
   font-size: 0.62rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  color: rgba(235, 244, 255, 0.85);
-  background: rgba(8, 22, 68, 0.46);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 4px 12px;
+  letter-spacing: 0.08em;
+  color: rgba(235, 244, 255, 0.9);
+  background: rgba(8, 22, 68, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 14px;
   border-radius: 999px;
   backdrop-filter: blur(6px);
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
-  .port3d-stage {
-    height: 600px;
-  }
-
-  .port3d-talk-btn {
-    display: none;
-  }
-
-  .p3d-cards-grid.cols-3 {
-    grid-template-columns: 1fr;
-  }
+.port3d-bottom-hint[hidden] {
+  display: none !important;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 960px) {
   .port3d-stage {
-    height: 560px;
-  }
-
-  .port3d-topbar {
-    padding: 0 12px;
+    height: 610px;
   }
 
   .port3d-brand {
     display: none;
   }
 
-  .p3d-cards-grid,
-  .p3d-steps-grid {
+  .port3d-all-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .port3d-all-drawer {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .port3d-stage {
+    height: 580px;
+  }
+
+  .port3d-topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .port3d-talk-btn {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+
+  .cargo-pkgs-grid {
     grid-template-columns: 1fr;
   }
 

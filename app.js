@@ -7,6 +7,8 @@
 
   let currentTheme = localStorage.getItem("lkn_theme3") || "dark";
   document.documentElement.setAttribute("data-theme", currentTheme);
+  const stalePreloader = document.getElementById("preloader");
+  if (stalePreloader) stalePreloader.remove();
 
   let expSlideIdx = 0;
   let expSlideTimer = null;

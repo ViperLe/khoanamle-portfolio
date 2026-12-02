@@ -3715,7 +3715,15 @@ a {
 /* ============================================================================
    RESPONSIVE BREAKPOINTS
    ============================================================================ */
-@media (max-width: 1140px) {
+#preloader,
+.preloader {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+@media (max-width: 1020px) {
   .nav-links {
     display: none;
     position: absolute;

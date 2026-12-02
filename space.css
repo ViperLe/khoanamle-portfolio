@@ -67,6 +67,14 @@
   display: none !important;
 }
 
+#preloader,
+.preloader {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 /* Subtle Top Scroll Bar below Header Brand */
 [data-theme="dark"] .scroll-progress {
   height: 2px;
@@ -110,7 +118,7 @@
   padding-top: 76px;
 }
 
-@media (min-width: 1141px) {
+@media (min-width: 1021px) {
   [data-theme="dark"] .nav-links {
     position: absolute;
     left: 50%;
@@ -178,10 +186,10 @@
 [data-theme="dark"] .view-counter,
 [data-theme="dark"] .cmd-trigger,
 [data-theme="dark"] .icon-btn {
-  background: rgba(12, 19, 38, 0.54);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 14, 30, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 [data-theme="dark"] .mode-btn span:not(.mode-icon) {
@@ -635,7 +643,7 @@
 }
 
 /* ---------- MOBILE & TABLET RESPONSIVE POLISH ---------- */
-@media (max-width: 1140px) {
+@media (max-width: 1020px) {
   [data-theme="dark"] .nav-links {
     background: rgba(4, 8, 22, 0.96);
     backdrop-filter: blur(22px);

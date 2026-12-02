@@ -82,7 +82,7 @@ window.PORTFOLIO_DATA = {
           "ECOSYSTEM BUILDER"
         ],
         summary:
-          "International Economics student (Advanced Education Program) at National Economics University — blending workflow digitalization (-30% reporting time), nationwide partner development, and top-tier national case competition strategy.",
+          "International Economics student (Advanced Education Program) at National Economics University — blending workflow digitalization (significantly reducing manual reporting time), nationwide partner development, and top-tier national case competition strategy.",
         primaryCta: "Explore Overall",
         secondaryCta: "Download CV",
         cmdCta: "Press ⌘K",
@@ -111,7 +111,7 @@ window.PORTFOLIO_DATA = {
         "BUSINESS DEVELOPMENT DIGITALIZATION",
         "TOP 12 SCHALLENGE 2025",
         "TOP 40 LOGICHAIN 2025",
-        "-30% REPORTING AUTOMATION",
+        "AUTOMATED LIVE BD DASHBOARDS",
         "10+ STRATEGIC PARTNER GROUPS",
         "CROSS-BORDER MARKET STRATEGY",
         "SPSS · SMARTPLS · EXCEL DASHBOARDS",
@@ -123,7 +123,7 @@ window.PORTFOLIO_DATA = {
         desc: "Key operational metrics, national competition rankings, and live availability structured for rapid executive review.",
         automation: {
           badge: "WORKFLOW DIGITALIZATION",
-          metric: "-30%",
+          metric: "Significantly",
           title: "Manual Reporting Time Reduced",
           desc: "Built automated BD data pipelines & real-time executive dashboards at Marwuy Youth Foundation.",
           beforeLabel: "Legacy Manual Reporting",
@@ -205,7 +205,7 @@ window.PORTFOLIO_DATA = {
             "Contract Negotiation"
           ],
           bullets: [
-            "Spearheaded the digitalization of BD operations by automating data workflows and building real-time performance dashboards, reducing manual reporting time by **~30%**.",
+            "Spearheaded the digitalization of BD operations by automating data workflows and building real-time performance dashboards, **significantly reducing manual reporting time**.",
             "Centralized fragmented partner data, enabling executive leadership to make informed, data-driven strategic decisions.",
             "Orchestrated nationwide ecosystem expansion, developing and executing growth strategies that significantly increased organizational market presence.",
             "Managed and nurtured relationships with **10+ strategic partner groups**, serving as the core liaison for inter-departmental marketing and BD initiatives.",
@@ -300,7 +300,7 @@ window.PORTFOLIO_DATA = {
             "Eliminate manual partner tracking silos while scaling nationwide partnership velocity.",
           solutionLabel: "Strategic Execution",
           solution:
-            "Automated reporting pipelines (-30% manual effort), standardized contract lifecycles, and led 10+ strategic alliances.",
+            "Automated reporting pipelines to significantly reduce manual effort, standardized contract lifecycles, and led 10+ strategic alliances.",
           metric: "#1 BD Team Recognition"
         }
       ],
@@ -503,7 +503,7 @@ window.PORTFOLIO_DATA = {
           "MỞ RỘNG ĐỐI TÁC"
         ],
         summary:
-          "Sinh viên Chương trình Tiên tiến ngành Kinh tế Quốc tế — Đại học Kinh tế Quốc dân (NEU), kết hợp tư duy số hóa vận hành BD (-30% thời gian báo cáo), mở rộng mạng lưới đối tác toàn quốc và giải quyết bài toán chiến lược kinh doanh xuyên biên giới.",
+          "Sinh viên Chương trình Tiên tiến ngành Kinh tế Quốc tế — Đại học Kinh tế Quốc dân (NEU), kết hợp tư duy số hóa vận hành BD (giảm đáng kể thời gian báo cáo thủ công), mở rộng mạng lưới đối tác toàn quốc và giải quyết bài toán chiến lược kinh doanh xuyên biên giới.",
         primaryCta: "Xem Tổng Quan",
         secondaryCta: "Tải CV (PDF)",
         cmdCta: "Bấm ⌘K",
@@ -532,7 +532,7 @@ window.PORTFOLIO_DATA = {
         "SỐ HÓA VẬN HÀNH BUSINESS DEVELOPMENT",
         "TOP 12 SCHALLENGE 2025",
         "TOP 40 LOGICHAIN 2025",
-        "-30% THỜI GIAN BÁO CÁO THỦ CÔNG",
+        "TỰ ĐỘNG HÓA BÁO CÁO & DASHBOARD BD",
         "10+ NHÓM ĐỐI TÁC CHIẾN LƯỢC",
         "CHIẾN LƯỢC MỞ RỘNG XUYÊN BIÊN GIỚI",
         "SPSS · SMARTPLS · EXCEL DASHBOARDS",
@@ -544,8 +544,8 @@ window.PORTFOLIO_DATA = {
         desc: "Tổng hợp trực quan các chỉ số tối ưu vận hành, thứ hạng thi giải Case toàn quốc và trạng thái kết nối trực tiếp.",
         automation: {
           badge: "SỐ HÓA QUY TRÌNH BD",
-          metric: "-30%",
-          title: "Giảm Thời Gian Báo Cáo Thủ Công",
+          metric: "Giảm Đáng Kể",
+          title: "Thời Gian Báo Cáo Thủ Công",
           desc: "Tự động hóa luồng dữ liệu BD & xây dựng dashboard thời gian thực tại Marwuy Youth Foundation.",
           beforeLabel: "Quy trình thủ công cũ",
           afterLabel: "Dashboard tự động hóa",
@@ -626,7 +626,7 @@ window.PORTFOLIO_DATA = {
             "Đàm phán Hợp đồng"
           ],
           bullets: [
-            "Tiên phong số hóa hoạt động BD bằng cách tự động hóa luồng dữ liệu và xây dựng dashboard theo dõi thời gian thực, giảm khoảng **30% thời gian báo cáo thủ công**.",
+            "Tiên phong số hóa hoạt động BD bằng cách tự động hóa luồng dữ liệu và xây dựng dashboard theo dõi thời gian thực, giúp **giảm đáng kể thời gian báo cáo thủ công**.",
             "Tập trung hóa dữ liệu đối tác phân mảnh, giúp ban điều hành đưa ra các quyết định chiến lược dựa trên dữ liệu chính xác.",
             "Điều phối mở rộng hệ sinh thái toàn quốc, hoạch định và triển khai chiến lược tăng trưởng nâng cao độ phủ thị trường.",
             "Quản lý và chăm sóc **10+ nhóm đối tác chiến lược**, làm đầu mối phối hợp trọng tâm giữa Marketing và BD.",
@@ -721,7 +721,7 @@ window.PORTFOLIO_DATA = {
             "Xóa bỏ tình trạng dữ liệu đối tác rời rạc và rút ngắn thời gian tổng hợp báo cáo khi mở rộng quy mô toàn quốc.",
           solutionLabel: "Giải pháp triển khai",
           solution:
-            "Tự động hóa quy trình báo cáo (-30% thời gian), chuẩn hóa hợp đồng và dẫn dắt kết nối hơn 10 nhóm đối tác chiến lược.",
+            "Tự động hóa quy trình báo cáo giúp giảm đáng kể thời gian thủ công, chuẩn hóa hợp đồng và dẫn dắt kết nối hơn 10 nhóm đối tác chiến lược.",
           metric: "Danh hiệu Nhân sự BD Tiêu biểu"
         }
       ],

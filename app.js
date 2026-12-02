@@ -1019,19 +1019,14 @@
         ${cornersHtml()}
         <div>
           <div class="bento-eyebrow">${escapeHtml(b.automation.badge)}</div>
-          <div class="bento-metric">${escapeHtml(b.automation.metric)}</div>
+          <div class="bento-metric bento-metric-word">${escapeHtml(b.automation.metric)}</div>
           <h3 class="bento-card-title">${escapeHtml(b.automation.title)}</h3>
           <p class="bento-card-desc">${escapeHtml(b.automation.desc)}</p>
         </div>
-        <div class="workflow-bars">
-          <div class="wf-row">
-            <span>${escapeHtml(b.automation.beforeLabel)} (100%)</span>
-            <div class="wf-track"><div class="wf-fill-old"></div></div>
-          </div>
-          <div class="wf-row">
-            <span>${escapeHtml(b.automation.afterLabel)} (70%)</span>
-            <div class="wf-track"><div class="wf-fill-new"></div></div>
-          </div>
+        <div class="workflow-shift-pills">
+          <span class="wf-pill wf-pill-old">${escapeHtml(b.automation.beforeLabel)}</span>
+          <span class="wf-shift-arrow" aria-hidden="true">→</span>
+          <span class="wf-pill wf-pill-new">${escapeHtml(b.automation.afterLabel)}</span>
         </div>
         ${
           b.automation.linkUrl

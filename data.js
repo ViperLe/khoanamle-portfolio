@@ -37,7 +37,8 @@ window.PORTFOLIO_DATA = {
     experienceSlides: [
       "assets/illustrations/marketing-big-day-2025-1.jpg",
       "assets/illustrations/marketing-big-day-2025-2.jpg",
-      "assets/illustrations/marketing-big-day-2025-3.jpg"
+      "assets/illustrations/marketing-big-day-2025-3.jpg",
+      "assets/illustrations/marketing-hive-2025.jpg"
     ],
     illustrations: {
       experience: "assets/illustrations/bd-analytics.jpg",

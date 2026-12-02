@@ -320,12 +320,124 @@ window.PORTFOLIO_DATA = {
         ]
       },
       skillYard: {
-        railCode: "LKN CARGO TERMINAL · CAPABILITY & TOOLKIT YARD",
-        railHint: "CLICK ANY CONTAINER BELOW TO HOIST & OPEN",
+        brand: "khoanamle",
+        ctaLabel: "Let's Talk →",
         watermark: "TOOLKIT",
-        hoistedBadge: "OPEN ↑",
-        showAllBtn: "Open All 3",
-        craneBtn: "Crane Mode"
+        hintIdle: "CLICK ANY 3D CONTAINER OR TAB ABOVE TO HOIST & OPEN",
+        closeHint: "ESC OR CLICK OUTSIDE TO RETURN CONTAINER",
+        containers: [
+          {
+            id: "data",
+            navLabel: "Data & Stats",
+            doorLines: ["DATA &", "STATS"],
+            code: "01 / DATA & ANALYTICS",
+            color: "#E85D2A",
+            heading: "Data & Statistical Analytics",
+            subtitle: "Quantitative modeling, econometric research & automated live reporting.",
+            layout: "cards",
+            items: [
+              { title: "Excel Automation", meta: "Advanced · -30% Time", desc: "Automated BD pipelines & executive KPI dashboards" },
+              { title: "SPSS Analytics", meta: "Proficient", desc: "Hypothesis testing, regression & survey modeling" },
+              { title: "SmartPLS (SEM)", meta: "Proficient", desc: "Structural equation modeling & path analysis" },
+              { title: "Data Science in Econ", meta: "Academic Core", desc: "Quantitative forecasting & economic datasets" }
+            ]
+          },
+          {
+            id: "bd",
+            navLabel: "Commercial & BD",
+            doorLines: ["BD &", "GROWTH"],
+            code: "02 / COMMERCIAL & BD",
+            color: "#1D4ED8",
+            heading: "Commercial & Ecosystem Growth",
+            subtitle: "Scaling nationwide partnerships, contract governance & deal execution.",
+            layout: "cards",
+            items: [
+              { title: "BD Operations & Growth", meta: "Core · Best Member", desc: "Nationwide partner acquisition & onboarding" },
+              { title: "Contract Lifecycle", meta: "End-to-End", desc: "Drafting, compliance review & win-win negotiation" },
+              { title: "10+ Partner Alliances", meta: "Ecosystem", desc: "Cross-departmental marketing & BD liaison" },
+              { title: "Workflow Digitalization", meta: "Live Base", desc: "Centralized fragmented partner records into 1 hub" }
+            ]
+          },
+          {
+            id: "strategy",
+            navLabel: "Case Strategy",
+            doorLines: ["CASE", "STRATEGY"],
+            code: "03 / STRATEGY EXECUTION",
+            color: "#EAB308",
+            heading: "Strategy & Supply Chain",
+            subtitle: "National business case competition execution under real constraints.",
+            layout: "steps",
+            items: [
+              { num: "01", title: "Cross-Border Entry", desc: "Top 12 SCHALLENGE 2025 market sizing & expansion" },
+              { num: "02", title: "Supply Chain Optimization", desc: "Top 40 LOGICHAIN 2025 multi-tier logistics flow" },
+              { num: "03", title: "Financial & ROI Modeling", desc: "Feasibility, unit economics & risk mitigation" },
+              { num: "04", title: "Phased GTM Roadmap", desc: "Actionable execution milestones & KPI tracking" }
+            ]
+          },
+          {
+            id: "toolkit",
+            navLabel: "Toolkit",
+            doorLines: ["TOOL", "KIT"],
+            code: "04 / EXECUTIVE TOOLKIT",
+            color: "#9CA3AF",
+            heading: "Executive Software & Comms",
+            subtitle: "Daily productivity, visual storytelling & high-reach social channels.",
+            layout: "badges",
+            items: [
+              "Microsoft Excel (Dashboards)",
+              "PowerPoint & Pitch Decks",
+              "Google Workspace",
+              "Microsoft Word",
+              "LarkSuite Base Automation",
+              "Canva Visual Design",
+              "Threads Viral Comms (4,100+ Views)"
+            ]
+          },
+          {
+            id: "languages",
+            navLabel: "Languages",
+            doorLines: ["LANG", "UAGES"],
+            code: "05 / BILINGUAL FLUENCY",
+            color: "#DC2626",
+            heading: "Languages & Communication",
+            subtitle: "Bilingual business & academic communication across international contexts.",
+            layout: "cards",
+            items: [
+              { title: "Vietnamese", meta: "Native Speaker", desc: "Executive negotiation, contract drafting & publiccomms" },
+              { title: "English", meta: "B2 Level · AEP", desc: "100% English-taught International Economics curriculum" },
+              { title: "Stakeholder Liaison", meta: "10+ Judges", desc: "Coordinated expert judge panels across 3 contest seasons" }
+            ]
+          },
+          {
+            id: "coursework",
+            navLabel: "Coursework",
+            doorLines: ["ECON", "STACK"],
+            code: "06 / ACADEMIC STACK",
+            color: "#EF4444",
+            heading: "NEU Quantitative Foundation",
+            subtitle: "Advanced Education Program (AEP) — Bachelor of International Economics.",
+            layout: "badges",
+            items: [
+              "International Economics",
+              "International Business",
+              "Data Science in Economics & Business",
+              "Statistics",
+              "Accounting Principles",
+              "NEU · Expected 2028"
+            ]
+          },
+          {
+            id: "hello",
+            navLabel: "Contact",
+            doorLines: ["SAY", "HELLO"],
+            code: "07 / SAY HELLO",
+            color: "#1E3A8A",
+            heading: "Ready to build growth together?",
+            subtitle: "Available for Business Development, Strategy, and Supply Chain internships & projects in Hanoi.",
+            layout: "cta",
+            ctaButton: "Start a Conversation →"
+          }
+        ]
       },
       skillCategories: [
         {
@@ -686,12 +798,124 @@ window.PORTFOLIO_DATA = {
         ]
       },
       skillYard: {
-        railCode: "CẢNG CONTAINER NĂNG LỰC · LKN TOOLKIT YARD",
-        railHint: "BẤM VÀO THÙNG CONTAINER BÊN DƯỚI ĐỂ CẨU & MỞ",
+        brand: "khoanamle",
+        ctaLabel: "Liên hệ →",
         watermark: "TOOLKIT",
-        hoistedBadge: "ĐANG MỞ ↑",
-        showAllBtn: "Mở cả 3",
-        craneBtn: "Chế độ Cẩu"
+        hintIdle: "BẤM VÀO THÙNG CONTAINER 3D HOẶC THANH MENU ĐỂ CẨU & MỞ",
+        closeHint: "NHẤN ESC HOẶC BẤM RA NGOÀI ĐỂ HẠ THÙNG",
+        containers: [
+          {
+            id: "data",
+            navLabel: "Dữ liệu & Thống kê",
+            doorLines: ["DATA &", "STATS"],
+            code: "01 / PHÂN TÍCH & THỐNG KÊ",
+            color: "#E85D2A",
+            heading: "Phân Tích Dữ Liệu & Thống Kê",
+            subtitle: "Mô hình định lượng, kiểm định thống kê & tự động hóa báo cáo thời gian thực.",
+            layout: "cards",
+            items: [
+              { title: "Excel Tự động hóa", meta: "Nâng cao · -30% TG", desc: "Tự động hóa luồng dữ liệu BD & dashboard điều hành" },
+              { title: "Phân tích SPSS", meta: "Thành thạo", desc: "Kiểm định giả thuyết, hồi quy & xử lý dữ liệu khảo sát" },
+              { title: "SmartPLS (SEM)", meta: "Thành thạo", desc: "Mô hình cấu trúc tuyến tính SEM & phân tích nhân tố" },
+              { title: "Khoa học Dữ liệu KT", meta: "Nền tảng", desc: "Phân tích dữ liệu kinh tế & dự báo định lượng" }
+            ]
+          },
+          {
+            id: "bd",
+            navLabel: "Phát triển KD",
+            doorLines: ["BD &", "GROWTH"],
+            code: "02 / PHÁT TRIỂN KINH DOANH",
+            color: "#1D4ED8",
+            heading: "Vận Hành BD & Mở Rộng Đối Tác",
+            subtitle: "Mở rộng mạng lưới đối tác toàn quốc, quản trị hợp đồng & số hóa quy trình.",
+            layout: "cards",
+            items: [
+              { title: "Vận hành & Tăng trưởng BD", meta: "Mũi nhọn · MVP 10/25", desc: "Phát triển & chăm sóc hệ sinh thái đối tác toàn quốc" },
+              { title: "Đàm phán Hợp đồng", meta: "Trọn vòng đời", desc: "Soạn thảo, rà soát pháp lý & đàm phán điều khoản" },
+              { title: "10+ Nhóm Đối tác", meta: "Hệ sinh thái", desc: "Đầu mối phối hợp chiến lược giữa Marketing & BD" },
+              { title: "Số hóa Vận hành", meta: "LarkSuite Live", desc: "Tập trung hóa dữ liệu đối tác phân mảnh về một nguồn" }
+            ]
+          },
+          {
+            id: "strategy",
+            navLabel: "Chiến lược",
+            doorLines: ["CASE", "STRATEGY"],
+            code: "03 / THỰC THI CHIẾN LƯỢC",
+            color: "#EAB308",
+            heading: "Chiến Lược & Chuỗi Cung Ứng",
+            subtitle: "Giải quyết bài toán kinh doanh & logistics cấp quốc gia dưới áp lực thực tế.",
+            layout: "steps",
+            items: [
+              { num: "01", title: "Mở rộng Xuyên biên giới", desc: "Top 12 SCHALLENGE 2025 — định cỡ thị trường & thâm nhập" },
+              { num: "02", title: "Tối ưu Chuỗi cung ứng", desc: "Top 40 LOGICHAIN 2025 — giải điểm nghẽn vận hành đa tầng" },
+              { num: "03", title: "Thẩm định Tài chính & ROI", desc: "Mô hình dòng tiền, hiệu quả chi phí & quản trị rủi ro" },
+              { num: "04", title: "Lộ trình Thực thi GTM", desc: "Thiết kế lộ trình triển khai đa giai đoạn & bộ chỉ số KPI" }
+            ]
+          },
+          {
+            id: "toolkit",
+            navLabel: "Bộ công cụ",
+            doorLines: ["TOOL", "KIT"],
+            code: "04 / CÔNG CỤ QUẢN TRỊ",
+            color: "#9CA3AF",
+            heading: "Phần Mềm Quản Trị & Truyền Thông",
+            subtitle: "Bộ công cụ làm việc hiệu suất cao, thiết kế thuyết trình & truyền thông số.",
+            layout: "badges",
+            items: [
+              "Microsoft Excel (Dashboards)",
+              "PowerPoint & Pitch Deck",
+              "Google Workspace",
+              "Microsoft Word",
+              "LarkSuite Base Automation",
+              "Canva Visual Design",
+              "Truyền thông Threads (4.100+ Views)"
+            ]
+          },
+          {
+            id: "languages",
+            navLabel: "Ngoại ngữ",
+            doorLines: ["LANG", "UAGES"],
+            code: "05 / SONG NGỮ & GIAO TIẾP",
+            color: "#DC2626",
+            heading: "Ngoại Ngữ & Điều Phối Đối Ngoại",
+            subtitle: "Giao tiếp học thuật và làm việc chuyên nghiệp trong môi trường song ngữ.",
+            layout: "cards",
+            items: [
+              { title: "Tiếng Việt", meta: "Bản ngữ", desc: "Đàm phán thương mại, soạn thảo hợp đồng & truyền thông" },
+              { title: "Tiếng Anh", meta: "Trình độ B2 · AEP", desc: "Học tập 100% bằng tiếng Anh tại Chương trình Tiên tiến NEU" },
+              { title: "Điều phối Chuyên gia", meta: "10+ Giám khảo", desc: "Mời gọi & làm việc cùng hội đồng giám khảo qua 3 mùa giải" }
+            ]
+          },
+          {
+            id: "coursework",
+            navLabel: "Học phần",
+            doorLines: ["ECON", "STACK"],
+            code: "06 / NỀN TẢNG ĐỊNH LƯỢNG",
+            color: "#EF4444",
+            heading: "Tổ Hợp Kinh Tế Quốc Tế NEU",
+            subtitle: "Chương trình Tiên tiến (AEP) — Đại học Kinh tế Quốc dân.",
+            layout: "badges",
+            items: [
+              "Kinh tế Quốc tế",
+              "Kinh doanh Quốc tế",
+              "Khoa học Dữ liệu trong Kinh tế & KD",
+              "Thống kê học",
+              "Nguyên lý Kế toán",
+              "NEU · Dự kiến 2028"
+            ]
+          },
+          {
+            id: "hello",
+            navLabel: "Kết nối",
+            doorLines: ["SAY", "HELLO"],
+            code: "07 / KẾT NỐI HỢP TÁC",
+            color: "#1E3A8A",
+            heading: "Sẵn sàng đồng hành bứt phá?",
+            subtitle: "Mở đón các cơ hội thực tập & dự án Business Development, Chiến lược và Chuỗi cung ứng.",
+            layout: "cta",
+            ctaButton: "Trao đổi ngay →"
+          }
+        ]
       },
       skillCategories: [
         {

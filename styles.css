@@ -2629,494 +2629,432 @@ a {
 }
 
 /* ============================================================================
-   INTERACTIVE GANTRY CRANE & SHIPPING-CONTAINER SKILLS SHOWCASE (ZERO BARS)
-   Inspired by @ui.debbie's container-yard portfolio
+   3D SHIPPING CONTAINER PORT & OVERHEAD GANTRY CRANE (Three.js + GSAP)
    ============================================================================ */
 .skills-grid {
   display: block;
 }
 
-.cargo-terminal {
-  --active-c-main: #e03e2d;
-  --active-c-dark: #b42a1b;
-  --active-c-accent: #ff6b57;
+.port3d-stage {
   position: relative;
-  border-radius: 20px;
-  padding: 20px 24px 28px;
+  width: 100%;
+  height: 676px;
+  border-radius: 22px;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(16, 48, 122, 0.42) 0%, rgba(10, 24, 62, 0.72) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(circle at 50% 46%, #2b6bff 0%, #1f55de 52%, #1340b8 100%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 24px 60px -24px rgba(0, 0, 0, 0.75);
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 28px 64px -22px rgba(5, 12, 34, 0.85);
+  user-select: none;
 }
 
-[data-theme="light"] .cargo-terminal {
-  border-radius: 8px;
-  background: linear-gradient(180deg, #1d56d8 0%, #1744b0 100%);
+[data-theme="light"] .port3d-stage {
+  border-radius: 12px;
   border: 2px solid #141413;
-  box-shadow: 7px 7px 0px #141413;
-  color: #ffffff;
+  box-shadow: 8px 8px 0px #141413;
 }
 
-.cargo-terminal[data-color="red"] {
-  --active-c-main: #e03e2d;
-  --active-c-dark: #a92618;
-  --active-c-accent: #ff6b57;
-}
-
-.cargo-terminal[data-color="blue"] {
-  --active-c-main: #2563eb;
-  --active-c-dark: #1d4ed8;
-  --active-c-accent: #60a5fa;
-}
-
-.cargo-terminal[data-color="amber"] {
-  --active-c-main: #eab308;
-  --active-c-dark: #b48204;
-  --active-c-accent: #fde047;
-}
-
-/* Top Gantry Header & Mode Toggle */
-.gantry-top-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
-  position: relative;
-  z-index: 3;
-}
-
-.gantry-code {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(226, 232, 240, 0.85);
-}
-
-.gantry-right-controls {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.gantry-hint {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.64rem;
-  letter-spacing: 0.08em;
-  color: rgba(226, 232, 240, 0.72);
-}
-
-.cargo-mode-btn {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.cargo-mode-btn:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: translateY(-1px);
-}
-
-/* Overhead White Steel Gantry Rail + Trolley + Spreader Bar */
-.gantry-rail-track {
-  position: relative;
-  height: 44px;
-  margin: 0 -24px;
-  padding: 0 24px;
-  z-index: 4;
-}
-
-.gantry-beam-line {
+/* Fixed Minimal Port Header Inside Stage */
+.port3d-topbar {
   position: absolute;
-  top: 8px;
+  top: 0;
   left: 0;
   right: 0;
-  height: 6px;
-  background: linear-gradient(180deg, #f8fafc 0%, #cbd5e1 100%);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-
-.gantry-spreader-assembly {
-  position: relative;
-  width: min(640px, 84%);
-  margin: 0 auto;
-  height: 44px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gantry-trolley-head {
-  width: 48px;
-  height: 20px;
-  border-radius: 5px;
-  background: linear-gradient(180deg, #ffffff 0%, #dbe3ee 100%);
-  border: 1.5px solid #94a3b8;
+  height: 54px;
+  padding: 0 22px;
   display: flex;
   align-items: center;
-  justify-content: space-around;
-  padding: 0 6px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
-  z-index: 2;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 6;
 }
 
-.gantry-trolley-head::before,
-.gantry-trolley-head::after {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #334155;
-}
-
-.gantry-spreader-frame {
-  width: 100%;
-  height: 20px;
-  margin-top: 2px;
-  border-top: 5px solid #f1f5f9;
-  border-left: 5px solid #f1f5f9;
-  border-right: 5px solid #f1f5f9;
-  border-radius: 4px 4px 0 0;
-  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.18);
-}
-
-/* Hoisted Open Container Stage (Center) */
-.hoisted-stage-wrap {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  margin-top: -2px;
-  margin-bottom: 34px;
-  perspective: 1200px;
-}
-
-.container-open-assembly {
-  display: grid;
-  grid-template-columns: 92px minmax(0, 640px) 92px;
-  align-items: stretch;
-  width: 100%;
-  justify-content: center;
-  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
-}
-
-.container-open-assembly.switching {
-  transform: translateY(-10px) scale(0.985);
-  opacity: 0.72;
-}
-
-/* Swung-Open Corrugated Container Double Doors */
-.container-door {
-  position: relative;
-  background-color: var(--active-c-main);
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.14) 0px,
-    rgba(255, 255, 255, 0.14) 5px,
-    rgba(0, 0, 0, 0.18) 5px,
-    rgba(0, 0, 0, 0.18) 11px,
-    transparent 11px,
-    transparent 18px
-  );
-  border: 2px solid var(--active-c-dark);
-  box-shadow: 0 18px 34px -12px rgba(0, 0, 0, 0.65);
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
-}
-
-.container-door::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  width: 3px;
-  background: rgba(255, 255, 255, 0.45);
-  border-radius: 2px;
-}
-
-.door-left {
-  border-radius: 6px 0 0 6px;
-  transform-origin: right center;
-  transform: perspective(700px) rotateY(22deg) skewY(-3deg);
-}
-
-.door-left::after {
-  left: 14px;
-}
-
-.door-right {
-  border-radius: 0 6px 6px 0;
-  transform-origin: left center;
-  transform: perspective(700px) rotateY(-22deg) skewY(3deg);
-}
-
-.door-right::after {
-  right: 14px;
-}
-
-.container-open-assembly.switching .door-left {
-  transform: perspective(700px) rotateY(68deg) skewY(-5deg);
-}
-
-.container-open-assembly.switching .door-right {
-  transform: perspective(700px) rotateY(-68deg) skewY(5deg);
-}
-
-/* Dark Corrugated Container Interior */
-.container-interior {
-  background-color: #0d1322;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.025) 0px,
-    rgba(255, 255, 255, 0.025) 1px,
-    transparent 1px,
-    transparent 24px
-  );
-  border-top: 4px solid var(--active-c-main);
-  border-bottom: 4px solid var(--active-c-dark);
-  border-left: 3px solid #1e293b;
-  border-right: 3px solid #1e293b;
-  padding: 30px 34px 32px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 16px;
-  box-shadow:
-    inset 0 12px 28px rgba(0, 0, 0, 0.55),
-    0 24px 48px -18px rgba(0, 0, 0, 0.78);
-}
-
-.container-eyebrow {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #94a3b8;
-}
-
-.container-split-title {
-  font-family: var(--heading-font);
-  font-size: clamp(1.45rem, 2.4vw, 1.95rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.18;
+.port3d-brand {
+  font-family: "Inter", "Space Grotesk", sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   color: #ffffff;
-  margin-bottom: 4px;
-}
-
-.container-split-title .accent-word {
-  color: var(--active-c-accent);
-}
-
-.container-sub {
-  font-size: 0.9rem;
-  color: #94a3b8;
-  margin-top: -6px;
-}
-
-/* Equal-Weight Rounded Capability Pill Badges (NO Progress Bars!) */
-.container-pills-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 4px;
-}
-
-.capability-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #f1f5f9;
-  font-family: var(--sans-font);
-  font-size: 0.86rem;
-  font-weight: 500;
-  letter-spacing: -0.005em;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.capability-pill:hover {
-  transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--active-c-accent);
-}
-
-.capability-pill-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--active-c-accent);
+  text-transform: lowercase;
   flex-shrink: 0;
 }
 
-/* Bottom Yard with Giant Watermark + Tilted 3D Corrugated Shipping Containers */
-.container-yard {
-  position: relative;
-  padding-top: 14px;
+.port3d-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.yard-watermark {
+.port3d-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.port3d-nav-btn {
+  border: none;
+  background: transparent;
+  color: rgba(235, 244, 255, 0.82);
+  font-family: "Inter", "Be Vietnam Pro", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.port3d-nav-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.port3d-nav-btn.active {
+  color: #1340b8;
+  background: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(10, 25, 70, 0.25);
+}
+
+.port3d-talk-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 15px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+  font-family: "Inter", "Be Vietnam Pro", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.port3d-talk-btn:hover {
+  background: #ffffff;
+  color: #1340b8;
+  transform: translateY(-1px);
+}
+
+/* Giant Pale Icy-Blue Background Display Word Behind 3D Containers */
+.port3d-giant-type {
   position: absolute;
   left: 50%;
-  top: -12px;
-  transform: translateX(-50%);
-  font-family: var(--heading-font);
-  font-size: clamp(3.6rem, 9.5vw, 7.2rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
-  color: rgba(255, 255, 255, 0.13);
+  top: 50%;
+  transform: translate(-50%, -44%);
+  width: 94%;
+  text-align: center;
+  font-family: "Inter", "Space Grotesk", sans-serif;
+  font-size: clamp(4.2rem, 13.8vw, 10.6rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  color: rgba(210, 230, 255, 0.72);
   pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
   z-index: 1;
+  white-space: nowrap;
 }
 
-.yard-containers-row {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px;
-  padding-top: 22px;
+/* Three.js Transparent WebGL Canvas (sits in front of giant type) */
+.port3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
 }
 
-.yard-container-btn {
-  position: relative;
-  height: 112px;
-  border-radius: 8px;
-  padding: 14px 16px;
-  text-align: left;
-  cursor: pointer;
-  border: 2px solid rgba(0, 0, 0, 0.35);
-  color: #ffffff;
+/* Synchronized Dark Interior Card Overlay (#0B0F19) Framed Inside Open Container */
+.port3d-interior-card {
+  position: absolute;
+  z-index: 5;
+  background: #0b0f19;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.022) 0px,
+    rgba(255, 255, 255, 0.022) 1px,
+    transparent 1px,
+    transparent 20px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+  padding: 13px 16px 14px;
+  color: #f8fafc;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-image: repeating-linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.12) 0px,
-    rgba(255, 255, 255, 0.12) 5px,
-    rgba(0, 0, 0, 0.14) 5px,
-    rgba(0, 0, 0, 0.14) 11px,
-    transparent 11px,
-    transparent 19px
-  );
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
   box-shadow:
-    8px 10px 0px rgba(8, 12, 24, 0.45),
-    inset 0 2px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, filter 0.2s ease;
+    inset 0 8px 24px rgba(0, 0, 0, 0.65),
+    0 16px 36px -16px rgba(3, 8, 24, 0.85);
+  user-select: text;
 }
 
-.yard-container-btn[data-c="red"] {
-  background-color: #e03e2d;
-  transform: rotate(-2.4deg);
+.port3d-interior-card[hidden] {
+  display: none !important;
 }
 
-.yard-container-btn[data-c="blue"] {
-  background-color: #2563eb;
-  transform: rotate(1.8deg);
-}
-
-.yard-container-btn[data-c="amber"] {
-  background-color: #eab308;
-  color: #141413;
-  transform: rotate(-1.8deg);
-}
-
-.yard-container-btn:hover {
-  transform: translateY(-6px) rotate(0deg) scale(1.02);
-  filter: brightness(1.06);
-}
-
-.yard-container-btn.active {
-  outline: 2.5px solid #ffffff;
-  outline-offset: 3px;
-  transform: translateY(-7px) rotate(0deg);
-}
-
-.yard-c-top {
+.p3d-card-head {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 8px;
+  gap: 10px;
 }
 
-.yard-c-label {
-  font-family: var(--heading-font);
-  font-size: 1.05rem;
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-}
-
-.yard-c-status {
+.p3d-eyebrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 3px 7px;
-  border-radius: 4px;
-  background: rgba(10, 15, 28, 0.75);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+
+.p3d-heading {
+  font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+  font-size: clamp(1.06rem, 1.65vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.p3d-subtitle {
+  font-size: 0.75rem;
+  line-height: 1.42;
+  color: #94a3b8;
+}
+
+.p3d-close-btn {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 0.76rem;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.p3d-close-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: rgba(248, 113, 113, 0.5);
   color: #ffffff;
 }
 
-.yard-c-bottom {
+.p3d-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.p3d-cards-grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.p3d-mini-card {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  padding: 6px 9px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.p3d-mini-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.p3d-mini-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.64rem;
+  gap: 6px;
+  margin-bottom: 2px;
+}
+
+.p3d-mini-title {
+  font-family: "Inter", "Be Vietnam Pro", sans-serif;
+  font-size: 0.74rem;
   font-weight: 600;
-  opacity: 0.92;
+  color: #f8fafc;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Optional "Open All 3" Expanded Grid inside Terminal */
-.cargo-all-grid {
+.p3d-mini-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.56rem;
+  font-weight: 600;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+  padding: 1px 6px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.p3d-mini-desc {
+  font-size: 0.66rem;
+  line-height: 1.3;
+  color: #94a3b8;
+}
+
+.p3d-steps-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  position: relative;
-  z-index: 3;
-  margin-top: 8px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
 }
 
-.cargo-all-grid .container-interior {
-  padding: 24px 22px;
-  border-radius: 12px;
-  justify-content: flex-start;
+.p3d-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 8px 10px;
 }
 
-.cargo-all-grid .container-interior[data-c="red"] {
-  border-top-color: #e03e2d;
-  --active-c-accent: #ff6b57;
+.p3d-step-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #fde047;
+  background: rgba(234, 179, 8, 0.16);
+  padding: 2px 6px;
+  border-radius: 5px;
+  flex-shrink: 0;
 }
 
-.cargo-all-grid .container-interior[data-c="blue"] {
-  border-top-color: #2563eb;
-  --active-c-accent: #60a5fa;
+.p3d-badges-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
 }
 
-.cargo-all-grid .container-interior[data-c="amber"] {
-  border-top-color: #eab308;
-  --active-c-accent: #fde047;
+.p3d-tech-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f1f5f9;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.p3d-tech-pill:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.p3d-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.p3d-cta-row {
+  padding-top: 4px;
+}
+
+.p3d-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(37, 99, 235, 0.55);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.p3d-cta-btn:hover {
+  background: #3b82f6;
+  transform: translateY(-2px);
+}
+
+.port3d-bottom-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: rgba(235, 244, 255, 0.85);
+  background: rgba(8, 22, 68, 0.46);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 4px 12px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .port3d-stage {
+    height: 600px;
+  }
+
+  .port3d-talk-btn {
+    display: none;
+  }
+
+  .p3d-cards-grid.cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .port3d-stage {
+    height: 560px;
+  }
+
+  .port3d-topbar {
+    padding: 0 12px;
+  }
+
+  .port3d-brand {
+    display: none;
+  }
+
+  .p3d-cards-grid,
+  .p3d-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .port3d-bottom-hint {
+    font-size: 0.54rem;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 /* Input With Leading Icon (Contact Form) */

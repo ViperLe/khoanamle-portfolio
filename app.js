@@ -1773,35 +1773,6 @@
   }
 
   /* ==========================================================================
-     PRELOADER (percentage counter) -> then start lanyard drop-in
-     ========================================================================== */
-  function runPreloader(done) {
-    const el = $("preloader");
-    const countEl = $("preloader-count");
-    const bar = $("preloader-bar");
-    const reduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!el || reduced) {
-      if (el) el.classList.add("done");
-      done();
-      return;
-    }
-    let pct = 0;
-    const timer = setInterval(() => {
-      pct = Math.min(100, pct + 11 + Math.floor(Math.random() * 8));
-      if (countEl) countEl.textContent = pct + "%";
-      if (bar) bar.style.width = pct + "%";
-      if (pct >= 100) {
-        clearInterval(timer);
-        el.classList.add("done");
-        setTimeout(() => {
-          done();
-        }, 120);
-      }
-    }, 28);
-  }
-
-  /* ==========================================================================
      SECTION TITLE SCRAMBLE ON SCROLL + NAV SCROLL-SPY
      ========================================================================== */
   function initSectionFx() {
@@ -1863,9 +1834,6 @@
     initNatureWind();
     initGlobeCanvas();
     initSectionFx();
-    runPreloader(() => {
-      initLanyardPhysics();
-      renderModeDynamicLabels();
-    });
+    initLanyardPhysics();
   });
 })();

@@ -58,6 +58,7 @@ window.PORTFOLIO_DATA = {
         uploadAvatar: "📷 Try Your Avatar Photo"
       },
       nav: {
+        home: "Home",
         bento: "Overall",
         experience: "Experience",
         honors: "Achievements",
@@ -68,11 +69,12 @@ window.PORTFOLIO_DATA = {
       },
       hero: {
         availability: "Available for BD, Strategy & Growth Roles · Hanoi, VN",
-        greetingDark: "HELLO! I'M",
+        greetingDark: "Hi, I'm",
         greetingLight: "WELCOME TO MY PORTFOLIO",
         name: "Le Khoa Nam",
         nameUpper: "LE KHOA NAM",
         rolePrefix: "A Data-Driven",
+        findMe: "FIND ME",
         roles: [
           "BD EXECUTIVE",
           "GROWTH STRATEGIST",
@@ -317,35 +319,58 @@ window.PORTFOLIO_DATA = {
           "Accounting Principles"
         ]
       },
+      skillYard: {
+        railCode: "LKN CARGO TERMINAL · CAPABILITY & TOOLKIT YARD",
+        railHint: "CLICK ANY CONTAINER BELOW TO HOIST & OPEN",
+        watermark: "TOOLKIT",
+        hoistedBadge: "OPEN ↑",
+        showAllBtn: "Open All 3",
+        craneBtn: "Crane Mode"
+      },
       skillCategories: [
         {
+          code: "01 / DATA & ANALYTICS",
+          yardLabel: ["DATA &", "ANALYTICS"],
           title: "Data & Statistical Analytics",
+          titleLead: "Data & Statistical",
+          titleAccent: "Analytics.",
+          color: "red",
           subtitle: "Quantitative research & automated dashboards",
           items: [
-            { name: "Excel (Automation & Dashboards)", level: "95%", tag: "Advanced" },
-            { name: "SPSS Statistical Analysis", level: "85%", tag: "Proficient" },
-            { name: "SmartPLS (SEM Modeling)", level: "85%", tag: "Proficient" },
-            { name: "Data Science in Economics", level: "80%", tag: "Academic" }
+            { name: "Excel (Automation & Dashboards)", tag: "Advanced" },
+            { name: "SPSS Statistical Analysis", tag: "Proficient" },
+            { name: "SmartPLS (SEM Modeling)", tag: "Proficient" },
+            { name: "Data Science in Economics", tag: "Academic" }
           ]
         },
         {
+          code: "02 / COMMERCIAL & STRATEGY",
+          yardLabel: ["STRATEGY", "& BD"],
           title: "Commercial & Strategy Execution",
+          titleLead: "Commercial & Strategy",
+          titleAccent: "Execution.",
+          color: "blue",
           subtitle: "Ecosystem growth & case problem-solving",
           items: [
-            { name: "BD Operations & Partner Growth", level: "95%", tag: "Core" },
-            { name: "Contract Drafting & Negotiation", level: "90%", tag: "Core" },
-            { name: "Cross-Border Market Strategy", level: "88%", tag: "Competitive" },
-            { name: "Supply Chain Optimization", level: "85%", tag: "Competitive" }
+            { name: "BD Operations & Partner Growth", tag: "Core" },
+            { name: "Contract Drafting & Negotiation", tag: "Core" },
+            { name: "Cross-Border Market Strategy", tag: "Competitive" },
+            { name: "Supply Chain Optimization", tag: "Competitive" }
           ]
         },
         {
+          code: "03 / TOOL KIT & LANGUAGES",
+          yardLabel: ["TOOL", "KIT"],
           title: "Executive Tools & Languages",
-          subtitle: "Presentation storytelling & communication",
+          titleLead: "Executive Tools &",
+          titleAccent: "Languages.",
+          color: "amber",
+          subtitle: "Presentation storytelling & bilingual communication",
           items: [
-            { name: "PowerPoint, Word & Google Workspace", level: "95%", tag: "Proficient" },
-            { name: "Canva & Viral Social Comms (Threads)", level: "90%", tag: "Proficient" },
-            { name: "Vietnamese", level: "100%", tag: "Native" },
-            { name: "English", level: "82%", tag: "B2 Level" }
+            { name: "PowerPoint, Word & Google Workspace", tag: "Proficient" },
+            { name: "Canva & Viral Social Comms (Threads)", tag: "Proficient" },
+            { name: "Vietnamese · Native", tag: "Native" },
+            { name: "English · B2 Level", tag: "B2 Level" }
           ]
         }
       ],
@@ -399,6 +424,7 @@ window.PORTFOLIO_DATA = {
         uploadAvatar: "📷 Đổi ảnh Avatar"
       },
       nav: {
+        home: "Trang chủ",
         bento: "Tổng quan",
         experience: "Kinh nghiệm",
         honors: "Thành tích",
@@ -409,11 +435,12 @@ window.PORTFOLIO_DATA = {
       },
       hero: {
         availability: "Sẵn sàng cho cơ hội BD, Chiến lược & Tăng trưởng · Hà Nội",
-        greetingDark: "XIN CHÀO! TÔI LÀ",
+        greetingDark: "Xin chào, tôi là",
         greetingLight: "CHÀO MỪNG ĐẾN PORTFOLIO CỦA TÔI",
         name: "Lê Khoa Nam",
         nameUpper: "LÊ KHOA NAM",
         rolePrefix: "Định hướng dữ liệu trong",
+        findMe: "KẾT NỐI",
         roles: [
           "PHÁT TRIỂN KINH DOANH",
           "CHIẾN LƯỢC TĂNG TRƯỞNG",
@@ -658,35 +685,58 @@ window.PORTFOLIO_DATA = {
           "Nguyên lý Kế toán"
         ]
       },
+      skillYard: {
+        railCode: "CẢNG CONTAINER NĂNG LỰC · LKN TOOLKIT YARD",
+        railHint: "BẤM VÀO THÙNG CONTAINER BÊN DƯỚI ĐỂ CẨU & MỞ",
+        watermark: "TOOLKIT",
+        hoistedBadge: "ĐANG MỞ ↑",
+        showAllBtn: "Mở cả 3",
+        craneBtn: "Chế độ Cẩu"
+      },
       skillCategories: [
         {
+          code: "01 / PHÂN TÍCH & THỐNG KÊ",
+          yardLabel: ["DỮ LIỆU &", "THỐNG KÊ"],
           title: "Phân Tích Dữ Liệu & Thống Kê",
+          titleLead: "Phân Tích Dữ Liệu &",
+          titleAccent: "Thống Kê.",
+          color: "red",
           subtitle: "Mô hình định lượng & tự động hóa báo cáo",
           items: [
-            { name: "Excel (Dashboard & Tự động hóa)", level: "95%", tag: "Nâng cao" },
-            { name: "Phân tích thống kê SPSS", level: "85%", tag: "Thành thạo" },
-            { name: "SmartPLS (Mô hình SEM)", level: "85%", tag: "Thành thạo" },
-            { name: "Khoa học Dữ liệu Kinh tế", level: "80%", tag: "Nền tảng" }
+            { name: "Excel (Dashboard & Tự động hóa)", tag: "Nâng cao" },
+            { name: "Phân tích thống kê SPSS", tag: "Thành thạo" },
+            { name: "SmartPLS (Mô hình SEM)", tag: "Thành thạo" },
+            { name: "Khoa học Dữ liệu Kinh tế", tag: "Nền tảng" }
           ]
         },
         {
+          code: "02 / CHIẾN LƯỢC & BD",
+          yardLabel: ["CHIẾN LƯỢC", "& BD"],
           title: "Chiến Lược & Phát Triển Kinh Doanh",
+          titleLead: "Chiến Lược & Phát Triển",
+          titleAccent: "Kinh Doanh.",
+          color: "blue",
           subtitle: "Mở rộng hệ sinh thái & giải quyết Case Study",
           items: [
-            { name: "Vận hành BD & Phát triển Đối tác", level: "95%", tag: "Mũi nhọn" },
-            { name: "Soạn thảo & Đàm phán Hợp đồng", level: "90%", tag: "Mũi nhọn" },
-            { name: "Chiến lược Xuyên biên giới", level: "88%", tag: "Thực chiến" },
-            { name: "Tối ưu Chuỗi cung ứng", level: "85%", tag: "Thực chiến" }
+            { name: "Vận hành BD & Phát triển Đối tác", tag: "Mũi nhọn" },
+            { name: "Soạn thảo & Đàm phán Hợp đồng", tag: "Mũi nhọn" },
+            { name: "Chiến lược Xuyên biên giới", tag: "Thực chiến" },
+            { name: "Tối ưu Chuỗi cung ứng", tag: "Thực chiến" }
           ]
         },
         {
+          code: "03 / BỘ CÔNG CỤ & NGOẠI NGỮ",
+          yardLabel: ["TOOL", "KIT"],
           title: "Công Cụ Quản Trị & Ngoại Ngữ",
+          titleLead: "Công Cụ Quản Trị &",
+          titleAccent: "Ngoại Ngữ.",
+          color: "amber",
           subtitle: "Trình bày thuyết phục & làm việc song ngữ",
           items: [
-            { name: "PowerPoint, Word & Google Workspace", level: "95%", tag: "Thành thạo" },
-            { name: "Canva & Truyền thông Threads", level: "90%", tag: "Thành thạo" },
-            { name: "Tiếng Việt", level: "100%", tag: "Bản ngữ" },
-            { name: "Tiếng Anh", level: "82%", tag: "Trình độ B2" }
+            { name: "PowerPoint, Word & Google Workspace", tag: "Thành thạo" },
+            { name: "Canva & Truyền thông Threads", tag: "Thành thạo" },
+            { name: "Tiếng Việt · Bản ngữ", tag: "Bản ngữ" },
+            { name: "Tiếng Anh · Trình độ B2", tag: "Trình độ B2" }
           ]
         }
       ],

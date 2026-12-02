@@ -5,7 +5,7 @@
   let currentLang = localStorage.getItem("lkn_lang") || "en";
   if (!DATA.i18n[currentLang]) currentLang = "en";
 
-  let currentTheme = localStorage.getItem("lkn_theme2") || "light";
+  let currentTheme = localStorage.getItem("lkn_theme3") || "dark";
   document.documentElement.setAttribute("data-theme", currentTheme);
 
   let expSlideIdx = 0;
@@ -68,6 +68,8 @@
   let roleFlipTimeout = null;
   let scrambleTimer = null;
   let activeHonorTab = "all";
+  let activeSkillIdx = 0;
+  let showAllSkillContainers = false;
   let flipCardAction = null;
   let globalPointerX = 0;
   let globalPointerY = 0;
@@ -76,31 +78,36 @@
 
   function scrambleText(el, finalText) {
     if (!el) return;
+    const clean = String(finalText || "");
+    el.dataset.cleanText = clean;
     const reduced =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      el.textContent = finalText;
+    if (reduced || !clean) {
+      clearInterval(el.__scrambleTimer);
+      el.textContent = clean;
       return;
     }
-    clearInterval(scrambleTimer);
+    clearInterval(el.__scrambleTimer);
     const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789✦◈";
     let iter = 0;
-    const total = finalText.length;
-    scrambleTimer = setInterval(() => {
-      el.textContent = finalText
+    const total = clean.length;
+    const timer = setInterval(() => {
+      const target = el.dataset.cleanText || clean;
+      el.textContent = target
         .split("")
         .map((ch, idx) => {
           if (ch === " ") return " ";
-          if (idx < iter) return finalText[idx];
+          if (idx < iter) return target[idx];
           return glyphs[(idx + Math.floor(iter * 3)) % glyphs.length];
         })
         .join("");
-      iter += Math.max(0.85, total / 14);
-      if (iter >= total) {
-        clearInterval(scrambleTimer);
-        el.textContent = finalText;
+      iter += Math.max(1.4, total / 9);
+      if (iter >= target.length) {
+        clearInterval(timer);
+        el.textContent = target;
       }
-    }, 26);
+    }, 22);
+    el.__scrambleTimer = timer;
   }
 
   function escapeHtml(str) {
@@ -153,7 +160,7 @@
     if (mode !== "dark" && mode !== "light") return;
     currentTheme = mode;
     document.documentElement.setAttribute("data-theme", currentTheme);
-    localStorage.setItem("lkn_theme2", currentTheme);
+    localStorage.setItem("lkn_theme3", currentTheme);
     renderModeDynamicLabels();
   }
 
@@ -166,7 +173,7 @@
 
     $("style-persona-tag").textContent = isDark ? t.modes.darkTag : t.modes.lightTag;
     scrambleText($("hero-greeting"), isDark ? t.hero.greetingDark : t.hero.greetingLight);
-    $("hero-name").textContent = isDark ? t.hero.nameUpper : t.hero.name;
+    $("hero-name").textContent = t.hero.name;
     $("badge-name").textContent = t.hero.nameUpper;
     if ($("poster-back-name")) $("poster-back-name").textContent = t.hero.nameUpper;
     $("badge-status").textContent = "● " + (isDark ? t.hero.badgeStatusDark : t.hero.badgeStatusLight);
@@ -177,6 +184,10 @@
   function setLanguage(lang) {
     if (!DATA.i18n[lang]) return;
     clearTimeout(roleFlipTimeout);
+    document.querySelectorAll(".section-title").forEach((el) => {
+      clearInterval(el.__scrambleTimer);
+      if (el.dataset.cleanText) el.textContent = el.dataset.cleanText;
+    });
     currentLang = lang;
     localStorage.setItem("lkn_lang", currentLang);
     roleIdx = 0;
@@ -484,7 +495,9 @@
 
       const stageW = stage.clientWidth || 400;
       const ax = stageW / 2;
-      const ay = 12;
+      const isDesktopDark = currentTheme === "dark" && window.innerWidth > 900;
+      const stageDocTop = stage.getBoundingClientRect().top + window.scrollY;
+      const ay = isDesktopDark ? -Math.min(260, Math.max(120, stageDocTop + 6)) : 12;
       const bx = ax + dx * 0.96;
       const by = 74 + dy;
       const ribbonBillow = isDragging ? 0 : breeze * 4.4 * flutterScale;
@@ -923,6 +936,7 @@
     $("brand-domain").innerHTML =
       escapeHtml(dParts[0]) + "<span>." + escapeHtml(dParts.slice(1).join(".")) + "</span>";
 
+    if ($("nav-home") && t.nav.home) $("nav-home").textContent = t.nav.home;
     $("nav-bento").textContent = t.nav.bento;
     $("nav-experience").textContent = t.nav.experience;
     $("nav-honors").textContent = t.nav.honors;
@@ -932,6 +946,13 @@
     $("header-cv-btn").setAttribute("href", p.cvPdfUrl);
     $("rail-cv").setAttribute("href", p.cvPdfUrl);
     $("rail-phone").setAttribute("href", "tel:" + p.phoneRaw);
+
+    if ($("hero-find-me-label") && t.hero.findMe) {
+      $("hero-find-me-label").textContent = t.hero.findMe;
+    }
+    if ($("hero-fm-linkedin")) $("hero-fm-linkedin").setAttribute("href", p.linkedinUrl);
+    if ($("hero-fm-phone")) $("hero-fm-phone").setAttribute("href", "tel:" + p.phoneRaw);
+    if ($("hero-fm-cv")) $("hero-fm-cv").setAttribute("href", p.cvPdfUrl);
 
     // Hero & Dual-Mode Dynamic Labels
     $("hero-availability").textContent = t.hero.availability;
@@ -949,7 +970,7 @@
     $("badge-domain").textContent = p.domain;
 
     if (p.strapText && $("lanyard-strap-textpath")) {
-      $("lanyard-strap-textpath").textContent = p.strapText;
+      $("lanyard-strap-textpath").textContent = p.strapText + " " + p.strapText;
     }
     if (p.qrUrl && $("card-qr-img")) {
       $("card-qr-img").setAttribute("src", p.qrUrl);
@@ -988,6 +1009,7 @@
     const b = t.bento;
     $("bento-tag").textContent = b.tag;
     $("bento-title").textContent = b.title;
+    $("bento-title").dataset.cleanText = b.title;
     $("bento-desc").textContent = b.desc;
 
     $("bento-grid").innerHTML = `
@@ -1082,6 +1104,7 @@
     // 02 / Experience
     $("exp-tag").textContent = t.sections.experienceTag;
     $("exp-title").textContent = t.sections.experienceTitle;
+    $("exp-title").dataset.cleanText = t.sections.experienceTitle;
     $("exp-desc").textContent = t.sections.experienceDesc;
     if ($("exp-fig-caption")) {
       $("exp-fig-caption").textContent = t.sections.experienceFigCaption;
@@ -1160,6 +1183,7 @@
     // 03 / Certificates & Achievements + Category Filter Tabs
     $("honors-tag").textContent = t.sections.honorsTag;
     $("honors-title").textContent = t.sections.honorsTitle;
+    $("honors-title").dataset.cleanText = t.sections.honorsTitle;
     $("honors-desc").textContent = t.sections.honorsDesc;
 
     function renderHonorsCards() {
@@ -1259,9 +1283,10 @@
 
     renderHonorsCards();
 
-    // 04 / Education & Skills
+    // 04 / Education & Interactive Shipping-Container Toolkit Showcase
     $("edu-tag").textContent = t.sections.educationTag;
     $("edu-title").textContent = t.sections.educationTitle;
+    $("edu-title").dataset.cleanText = t.sections.educationTitle;
     $("edu-desc").textContent = t.sections.educationDesc;
 
     const edu = t.education;
@@ -1295,38 +1320,166 @@
       }
     `;
 
-    $("skills-grid").innerHTML = t.skillCategories
-      .map(
-        (cat) => `
-      <article class="skill-card spotlight-card corner-frame reveal in-view">
-        ${cornersHtml()}
-        <h3>${escapeHtml(cat.title)}</h3>
-        <p>${escapeHtml(cat.subtitle)}</p>
-        <ul class="skill-list">
-          ${cat.items
-            .map(
-              (s) => `
-            <li>
-              <div class="skill-row-top">
-                <span>${escapeHtml(s.name)}</span>
-                <span class="skill-tag">${escapeHtml(s.tag)}</span>
-              </div>
-              <div class="skill-bar-track">
-                <div class="skill-bar-fill" style="width: ${escapeHtml(s.level)}"></div>
-              </div>
-            </li>
-          `
-            )
-            .join("")}
-        </ul>
-      </article>
-    `
-      )
-      .join("");
+    function renderSkillsTerminal() {
+      const cats = t.skillCategories || [];
+      if (!cats.length) return;
+      if (activeSkillIdx >= cats.length) activeSkillIdx = 0;
+      const activeCat = cats[activeSkillIdx];
+      const sy = t.skillYard || {
+        railCode: "LKN CARGO TERMINAL · TOOLKIT YARD",
+        railHint: "CLICK ANY CONTAINER BELOW TO HOIST & OPEN",
+        watermark: "TOOLKIT",
+        hoistedBadge: "OPEN ↑",
+        showAllBtn: "Open All 3",
+        craneBtn: "Crane Mode"
+      };
+      const trolleyShift = (activeSkillIdx - 1) * 26;
+
+      $("skills-grid").innerHTML = `
+        <div class="cargo-terminal reveal in-view" data-color="${escapeHtml(activeCat.color || "red")}">
+          <div class="gantry-top-meta">
+            <span class="gantry-code">${escapeHtml(sy.railCode)}</span>
+            <div class="gantry-right-controls">
+              <span class="gantry-hint">${escapeHtml(sy.railHint)}</span>
+              <button type="button" class="cargo-mode-btn" id="cargo-mode-btn">
+                ${escapeHtml(showAllSkillContainers ? sy.craneBtn : sy.showAllBtn)}
+              </button>
+            </div>
+          </div>
+
+          ${
+            showAllSkillContainers
+              ? `<div class="cargo-all-grid">
+                  ${cats
+                    .map(
+                      (cat) => `
+                    <article class="container-interior" data-c="${escapeHtml(cat.color || "red")}">
+                      <div class="container-eyebrow">${escapeHtml(cat.code || cat.title)}</div>
+                      <div>
+                        <h3 class="container-split-title">
+                          ${escapeHtml(cat.titleLead || cat.title)}
+                          <span class="accent-word">${escapeHtml(cat.titleAccent || "")}</span>
+                        </h3>
+                        <p class="container-sub">${escapeHtml(cat.subtitle)}</p>
+                      </div>
+                      <div class="container-pills-row">
+                        ${cat.items
+                          .map(
+                            (s) => `
+                          <span class="capability-pill">
+                            <span class="capability-pill-dot" aria-hidden="true"></span>
+                            <span>${escapeHtml(s.name)}</span>
+                          </span>
+                        `
+                          )
+                          .join("")}
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join("")}
+                </div>`
+              : `<div class="gantry-rail-track" aria-hidden="true">
+                  <div class="gantry-beam-line"></div>
+                  <div class="gantry-spreader-assembly" style="transform: translateX(${trolleyShift}px)">
+                    <div class="gantry-trolley-head"></div>
+                    <div class="gantry-spreader-frame"></div>
+                  </div>
+                </div>
+
+                <div class="hoisted-stage-wrap">
+                  <div class="container-open-assembly" id="container-open-assembly">
+                    <div class="container-door door-left" aria-hidden="true"></div>
+                    <article class="container-interior">
+                      <div class="container-eyebrow">${escapeHtml(activeCat.code || "")}</div>
+                      <div>
+                        <h3 class="container-split-title">
+                          ${escapeHtml(activeCat.titleLead || activeCat.title)}
+                          <span class="accent-word">${escapeHtml(activeCat.titleAccent || "")}</span>
+                        </h3>
+                        <p class="container-sub">${escapeHtml(activeCat.subtitle)}</p>
+                      </div>
+                      <div class="container-pills-row">
+                        ${activeCat.items
+                          .map(
+                            (s) => `
+                          <span class="capability-pill">
+                            <span class="capability-pill-dot" aria-hidden="true"></span>
+                            <span>${escapeHtml(s.name)}</span>
+                          </span>
+                        `
+                          )
+                          .join("")}
+                      </div>
+                    </article>
+                    <div class="container-door door-right" aria-hidden="true"></div>
+                  </div>
+                </div>
+
+                <div class="container-yard">
+                  <div class="yard-watermark" aria-hidden="true">${escapeHtml(sy.watermark)}</div>
+                  <div class="yard-containers-row" role="tablist" aria-label="Skill Containers">
+                    ${cats
+                      .map((cat, idx) => {
+                        const yl = cat.yardLabel || [cat.title, ""];
+                        const isActive = idx === activeSkillIdx;
+                        return `
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected="${isActive ? "true" : "false"}"
+                          class="yard-container-btn ${isActive ? "active" : ""}"
+                          data-c="${escapeHtml(cat.color || "red")}"
+                          data-skill-idx="${idx}"
+                        >
+                          <div class="yard-c-top">
+                            <div class="yard-c-label">
+                              ${escapeHtml(yl[0] || "")}<br />${escapeHtml(yl[1] || "")}
+                            </div>
+                            ${isActive ? `<span class="yard-c-status">${escapeHtml(sy.hoistedBadge)}</span>` : ""}
+                          </div>
+                          <div class="yard-c-bottom">
+                            <span>0${idx + 1}</span>
+                            <span>${cat.items.length} ITEMS</span>
+                          </div>
+                        </button>
+                      `;
+                      })
+                      .join("")}
+                  </div>
+                </div>`
+          }
+        </div>
+      `;
+
+      const modeBtn = $("cargo-mode-btn");
+      if (modeBtn) {
+        modeBtn.addEventListener("click", () => {
+          showAllSkillContainers = !showAllSkillContainers;
+          renderSkillsTerminal();
+        });
+      }
+
+      document.querySelectorAll(".yard-container-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const nextIdx = Number(btn.dataset.skillIdx || 0);
+          if (nextIdx === activeSkillIdx) return;
+          const assembly = $("container-open-assembly");
+          if (assembly) assembly.classList.add("switching");
+          setTimeout(() => {
+            activeSkillIdx = nextIdx;
+            renderSkillsTerminal();
+          }, 150);
+        });
+      });
+    }
+
+    renderSkillsTerminal();
 
     // 05 / Contact Me & Footer
     $("contact-tag").textContent = t.sections.contactTag;
     $("contact-title").textContent = t.sections.contactTitle;
+    $("contact-title").dataset.cleanText = t.sections.contactTitle;
     $("contact-desc").textContent = t.sections.contactDesc;
 
     if ($("contact-form-title")) $("contact-form-title").textContent = t.contact.formTitle;
@@ -1378,6 +1531,9 @@
     }
 
     $("rail-email").addEventListener("click", copyEmail);
+    if ($("hero-fm-email")) {
+      $("hero-fm-email").addEventListener("click", copyEmail);
+    }
     $("contact-email-card").addEventListener("click", (e) => {
       e.preventDefault();
       copyEmail();
@@ -1450,9 +1606,16 @@
     // Mobile Menu
     const menuBtn = $("mobile-menu-btn");
     const navLinks = $("nav-links");
-    menuBtn.addEventListener("click", () => navLinks.classList.toggle("open"));
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
     navLinks.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => navLinks.classList.remove("open"));
+      a.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuBtn.setAttribute("aria-expanded", "false");
+        a.blur();
+      });
     });
 
     // Cursor Glow
@@ -1467,8 +1630,9 @@
       }
     });
 
-    // Scroll Progress & Timeline Beam
+    // Scroll Progress, Scrolled Header Frost & Timeline Beam
     const scrollProgress = $("scroll-progress");
+    const siteHeader = document.querySelector(".site-header");
     const timelineWrap = $("timeline-wrap");
     const timelineBeam = $("timeline-beam");
 
@@ -1476,6 +1640,7 @@
       const docH = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
       if (scrollProgress) scrollProgress.style.width = pct.toFixed(1) + "%";
+      if (siteHeader) siteHeader.classList.toggle("scrolled", window.scrollY > 20);
 
       if (timelineWrap && timelineBeam) {
         const rect = timelineWrap.getBoundingClientRect();
@@ -1504,14 +1669,203 @@
     setInterval(updateClock, 1000);
   }
 
+
+  /* ==========================================================================
+     STARFIELD + METEORS (dark space theme)
+     ========================================================================== */
+  function initSpaceCanvas() {
+    const canvas = $("space-canvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    const reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let w = 0;
+    let h = 0;
+    let stars = [];
+    let meteors = [];
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const count = Math.round((w * h) / 4200);
+      stars = Array.from({ length: count }, (_, idx) => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.45 + 0.45,
+        a: Math.random() * 0.55 + 0.4,
+        tw: Math.random() * Math.PI * 2,
+        sp: 0.014 + Math.random() * 0.028,
+        drift: 0.03 + Math.random() * 0.08,
+        tint: idx % 5 === 0
+      }));
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    function spawnMeteor() {
+      meteors.push({
+        x: Math.random() * w * 0.85 + w * 0.2,
+        y: -20,
+        len: 115 + Math.random() * 110,
+        speed: 8 + Math.random() * 5,
+        life: 1
+      });
+    }
+
+    let last = 0;
+    function frame(ts) {
+      if (document.documentElement.getAttribute("data-theme") !== "dark") {
+        requestAnimationFrame(frame);
+        return;
+      }
+      ctx.clearRect(0, 0, w, h);
+      const scrollShift = window.scrollY * 0.04;
+      stars.forEach((s) => {
+        s.tw += s.sp;
+        if (!reduced) s.x -= s.drift;
+        if (s.x < 0) s.x = w;
+        const alpha = s.a * (0.65 + 0.35 * Math.sin(s.tw));
+        const y = (s.y - scrollShift + h) % h;
+        ctx.beginPath();
+        ctx.fillStyle = s.tint
+          ? `rgba(147, 197, 253, ${alpha.toFixed(3)})`
+          : `rgba(241, 245, 249, ${alpha.toFixed(3)})`;
+        ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      if (!reduced && ts - last > 2100 + Math.random() * 1800) {
+        spawnMeteor();
+        last = ts;
+      }
+      meteors = meteors.filter((m) => m.life > 0 && m.y < h + 60);
+      meteors.forEach((m) => {
+        m.x -= m.speed * 0.82;
+        m.y += m.speed * 0.56;
+        m.life -= 0.011;
+        const tx = m.x + m.len * 0.82;
+        const ty = m.y - m.len * 0.56;
+        const g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        g.addColorStop(0, `rgba(224, 242, 254, ${(0.95 * m.life).toFixed(3)})`);
+        g.addColorStop(0.35, `rgba(96, 165, 250, ${(0.55 * m.life).toFixed(3)})`);
+        g.addColorStop(1, "rgba(96, 165, 250, 0)");
+        ctx.strokeStyle = g;
+        ctx.lineWidth = 1.85;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(m.x, m.y);
+        ctx.lineTo(tx, ty);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255, 255, 255, ${(0.9 * m.life).toFixed(3)})`;
+        ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ==========================================================================
+     PRELOADER (percentage counter) -> then start lanyard drop-in
+     ========================================================================== */
+  function runPreloader(done) {
+    const el = $("preloader");
+    const countEl = $("preloader-count");
+    const bar = $("preloader-bar");
+    const reduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!el || reduced) {
+      if (el) el.classList.add("done");
+      done();
+      return;
+    }
+    let pct = 0;
+    const timer = setInterval(() => {
+      pct = Math.min(100, pct + 11 + Math.floor(Math.random() * 8));
+      if (countEl) countEl.textContent = pct + "%";
+      if (bar) bar.style.width = pct + "%";
+      if (pct >= 100) {
+        clearInterval(timer);
+        el.classList.add("done");
+        setTimeout(() => {
+          done();
+        }, 120);
+      }
+    }, 28);
+  }
+
+  /* ==========================================================================
+     SECTION TITLE SCRAMBLE ON SCROLL + NAV SCROLL-SPY
+     ========================================================================== */
+  function initSectionFx() {
+    if ("IntersectionObserver" in window) {
+      const titleObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !entry.target.__scrambled) {
+              entry.target.__scrambled = true;
+              const clean = entry.target.dataset.cleanText || entry.target.textContent;
+              scrambleText(entry.target, clean);
+            }
+          });
+        },
+        { threshold: 0.45 }
+      );
+      document.querySelectorAll(".section-title").forEach((el) => titleObs.observe(el));
+    }
+
+    const navItems = Array.from(document.querySelectorAll("#nav-links a"))
+      .map((a) => ({
+        link: a,
+        href: a.getAttribute("href"),
+        sec: document.querySelector(a.getAttribute("href"))
+      }))
+      .filter((x) => x.sec);
+
+    function spy() {
+      const scrollY = window.scrollY;
+      const bentoEl = $("bento");
+      if (bentoEl && scrollY < bentoEl.offsetTop - 220) {
+        navItems.forEach((it) => it.link.classList.toggle("active", it.href === "#top"));
+        return;
+      }
+      if (window.innerHeight + scrollY >= document.documentElement.scrollHeight - 48) {
+        navItems.forEach((it) => it.link.classList.toggle("active", it.href === "#contact"));
+        return;
+      }
+      const probeY = scrollY + window.innerHeight * 0.36;
+      let activeHref = "#top";
+      navItems.forEach((it) => {
+        if (it.href !== "#top" && it.sec.offsetTop <= probeY) {
+          activeHref = it.href;
+        }
+      });
+      navItems.forEach((it) => it.link.classList.toggle("active", it.href === activeHref));
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initAvatar();
     render();
     initViewCounter();
     setupGlobalInteractions();
     initRoleRotator();
-    initLanyardPhysics();
+    initSpaceCanvas();
     initNatureWind();
     initGlobeCanvas();
+    initSectionFx();
+    runPreloader(() => {
+      initLanyardPhysics();
+      renderModeDynamicLabels();
+    });
   });
 })();

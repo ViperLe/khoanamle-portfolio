@@ -26,6 +26,8 @@ window.PORTFOLIO_DATA = {
     strapText: "✦ LE KHOA NAM ✦ NEU · BD ✦ KHOANAMLE.ID.VN ✦ LE KHOA NAM ✦ NEU · BD",
     cvPdfUrl: "assets/Le_Khoa_Nam_CV.pdf",
     email: "nampsp2304@gmail.com",
+    // Web3Forms access key (free, from https://web3forms.com) - messages go straight to the email above
+    web3formsKey: "5416ccf9-7a0c-42e1-b231-969eb81d775f",
     phone: "+84 368 190 769",
     phoneRaw: "+84368190769",
     linkedinUrl: "https://www.linkedin.com/in/khoanamle08/",

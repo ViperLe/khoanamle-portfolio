@@ -1393,7 +1393,7 @@
         const senderName = ($("cf-name") && $("cf-name").value.trim()) || "";
         const senderEmail = ($("cf-email") && $("cf-email").value.trim()) || "";
         const msgBody = ($("cf-message") && $("cf-message").value.trim()) || "";
-        const honey = contactForm.querySelector('input[name="_honey"]');
+        const honey = contactForm.querySelector('input[name="botcheck"]');
         if (honey && honey.value) return; // bot trap
         const subjectText =
           (currentLang === "vi" ? "Liên hệ từ Portfolio — " : "Portfolio Inquiry — ") +
@@ -1404,17 +1404,19 @@
           btn.textContent = t.contact.sendingBtn;
         }
         try {
-          const res = await fetch("https://formsubmit.co/ajax/" + DATA.profile.email, {
+          const key = DATA.profile.web3formsKey;
+          if (!key || key.indexOf("PASTE") === 0) throw new Error("missing_key");
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: { "Content-Type": "application/json", Accept: "application/json" },
             body: JSON.stringify({
+              access_key: key,
+              subject: subjectText,
+              from_name: "khoanamle.id.vn Portfolio",
               name: senderName,
               email: senderEmail,
-              message: msgBody,
-              _subject: subjectText,
-              _replyto: senderEmail,
-              _template: "table",
-              _captcha: "false"
+              replyto: senderEmail,
+              message: msgBody
             })
           });
           const data = await res.json().catch(() => ({}));

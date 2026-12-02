@@ -1386,29 +1386,60 @@
 
     const contactForm = $("contact-form");
     if (contactForm) {
-      contactForm.addEventListener("submit", (e) => {
+      contactForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const t = DATA.i18n[currentLang];
+        const btn = $("cf-submit-btn");
         const senderName = ($("cf-name") && $("cf-name").value.trim()) || "";
         const senderEmail = ($("cf-email") && $("cf-email").value.trim()) || "";
         const msgBody = ($("cf-message") && $("cf-message").value.trim()) || "";
-        const subject = encodeURIComponent(
+        const honey = contactForm.querySelector('input[name="_honey"]');
+        if (honey && honey.value) return; // bot trap
+        const subjectText =
           (currentLang === "vi" ? "Liên hệ từ Portfolio — " : "Portfolio Inquiry — ") +
-            (senderName || senderEmail)
-        );
-        const body = encodeURIComponent(
-          msgBody +
-            "\n\n---\n" +
-            (currentLang === "vi" ? "Người gửi: " : "From: ") +
-            senderName +
-            (senderEmail ? " (" + senderEmail + ")" : "")
-        );
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(DATA.profile.email).catch(() => {});
+          (senderName || senderEmail);
+
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = t.contact.sendingBtn;
         }
-        showToast(t.contact.sentToast + " (" + DATA.profile.email + ")");
-        window.location.href = "mailto:" + DATA.profile.email + "?subject=" + subject + "&body=" + body;
-        contactForm.reset();
+        try {
+          const res = await fetch("https://formsubmit.co/ajax/" + DATA.profile.email, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              name: senderName,
+              email: senderEmail,
+              message: msgBody,
+              _subject: subjectText,
+              _replyto: senderEmail,
+              _template: "table",
+              _captcha: "false"
+            })
+          });
+          const data = await res.json().catch(() => ({}));
+          const ok = res.ok && (data.success === true || data.success === "true");
+          if (!ok) throw new Error((data && data.message) || "send_failed");
+          showToast(t.contact.sentToast);
+          contactForm.reset();
+        } catch (err) {
+          // Fallback: open the visitor's email app, keep their typed message intact
+          const body = encodeURIComponent(
+            msgBody +
+              "\n\n---\n" +
+              (currentLang === "vi" ? "Người gửi: " : "From: ") +
+              senderName +
+              (senderEmail ? " (" + senderEmail + ")" : "")
+          );
+          showToast(t.contact.failToast);
+          window.location.href =
+            "mailto:" + DATA.profile.email + "?subject=" + encodeURIComponent(subjectText) + "&body=" + body;
+        } finally {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = t.contact.sendBtn;
+          }
+        }
       });
     }
 

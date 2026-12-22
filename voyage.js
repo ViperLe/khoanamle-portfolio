@@ -498,11 +498,12 @@
     function resize() {
       W = canvas.clientWidth || window.innerWidth; H = canvas.clientHeight || window.innerHeight;
       const wasTall = tall;
-      tall = W / H < 0.85; list = shots(tall);
+      tall = W / H < 1; list = shots(tall);
       renderer.setPixelRatio(ratio); renderer.setSize(W, H, false);
       const rs = tall ? 0.6 : 0.5;
       mirrorRT.setSize(Math.max(256, Math.round(W * ratio * rs)), Math.max(256, Math.round(H * ratio * rs)));
-      camera.aspect = W / H; camera.fov = tall ? 48 : 35; camera.updateProjectionMatrix();
+      camera.aspect = W / H; /* Cửa sổ gần vuông: nới góc nhìn để tên và container không bị cắt hai bên */
+      camera.fov = tall ? 48 : 2 * Math.atan(Math.tan(17.5 * Math.PI / 180) * Math.max(1, 1.56 / camera.aspect)) * 180 / Math.PI; camera.updateProjectionMatrix();
       if (content && wasTall !== tall) buildSign(content.name, tall);
       dirty = true;
     }

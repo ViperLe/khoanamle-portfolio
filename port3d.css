@@ -1,0 +1,475 @@
+/* Bãi container kỹ năng: phần khung và thẻ kiện hàng */
+.port3d-stage {
+  position: relative;
+  width: 100%;
+  height: 668px;
+  overflow: hidden;
+  user-select: none;
+}
+
+
+/* Fixed Minimal Port Header Inside Stage */
+.port3d-topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 54px;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 8;
+}
+
+.port3d-brand {
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  text-transform: none;
+  flex-shrink: 0;
+}
+
+.port3d-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.port3d-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.port3d-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(10, 24, 68, 0.28);
+  color: rgba(240, 246, 255, 0.92);
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 500;
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  transition: all 0.2s ease;
+}
+
+.port3d-nav-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  flex-shrink: 0;
+}
+
+.port3d-nav-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.port3d-nav-btn.active {
+  color: #0f172a;
+  background: #ffffff;
+  border-color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(10, 25, 70, 0.28);
+}
+
+.port3d-talk-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+.port3d-talk-btn:hover,
+.port3d-talk-btn.active {
+  background: #ffffff;
+  color: #11389f;
+}
+
+/* Giant Pale Icy-Blue Background Display Word Behind 3D Containers */
+.port3d-giant-type {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -44%);
+  width: 94%;
+  text-align: center;
+  font-family: inherit;
+  font-size: clamp(4.2rem, 13.8vw, 10.6rem);
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+  color: rgba(210, 230, 255, 0.72);
+  pointer-events: none;
+  z-index: 1;
+  white-space: nowrap;
+}
+
+/* Three.js Transparent WebGL Canvas */
+.port3d-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 3;
+}
+
+/* Synchronized Dark Steel Container Interior (#0B0F19) Holding Tactile Cargo Crates */
+.port3d-interior-card {
+  position: absolute;
+  z-index: 5;
+  background: #0b0f19;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 18px
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 5px;
+  padding: 12px 15px 13px;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  box-shadow:
+    inset 0 10px 26px rgba(0, 0, 0, 0.7),
+    0 16px 36px -16px rgba(3, 8, 24, 0.85);
+  user-select: text;
+}
+
+.port3d-interior-card[hidden] {
+  display: none !important;
+}
+
+.p3d-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.p3d-eyebrow {
+  font-family: inherit;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  margin-bottom: 2px;
+}
+
+.p3d-heading {
+  font-family: inherit;
+  font-size: clamp(1.02rem, 1.55vw, 1.24rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+  color: #ffffff;
+  margin-bottom: 2px;
+}
+
+.p3d-subtitle {
+  font-size: 0.73rem;
+  line-height: 1.35;
+  color: #94a3b8;
+}
+
+.p3d-head-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.p3d-counter-pill {
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 0 5px;
+}
+
+.p3d-step-nav-btn,
+.p3d-close-btn {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+  color: #e2e8f0;
+  font-size: 0.88rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.p3d-close-btn {
+  font-size: 0.72rem;
+  margin-left: 2px;
+}
+
+.p3d-step-nav-btn:hover {
+  background: rgba(59, 130, 246, 0.3);
+  border-color: rgba(147, 197, 253, 0.55);
+  color: #ffffff;
+}
+
+.p3d-close-btn:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(248, 113, 113, 0.55);
+  color: #ffffff;
+}
+
+/* ---------- 4 TACTILE CARGO PACKAGES ("KIỆN HÀNG") GRID ---------- */
+.cargo-pkgs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.cargo-pkg-card {
+  position: relative;
+  background: linear-gradient(180deg, #faf4e8 0%, #efe3cc 100%);
+  border: 1.5px solid #d5bc93;
+  border-bottom: 4px solid #b38b53;
+  border-right: 3px solid #c59f69;
+  border-radius: 6px;
+  padding: 9px 11px 8px;
+  color: #141413;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.cargo-pkg-card:hover {
+  transform: translateY(-2.5px);
+  border-color: var(--pkg-accent, #dc2626);
+  border-bottom-color: #9c753e;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.42);
+}
+
+/* Kraft Packing Tape Strip on Top Center of Each Parcel */
+.pkg-tape-strip {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 5px;
+  border-radius: 0 0 2px 2px;
+  background: rgba(186, 138, 72, 0.62);
+  border-left: 1px dashed rgba(120, 82, 30, 0.35);
+  border-right: 1px dashed rgba(120, 82, 30, 0.35);
+}
+
+.pkg-manifest-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.pkg-serial {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #5c4b32;
+  letter-spacing: 0;
+}
+
+.pkg-cube-icon {
+  color: var(--pkg-accent, #dc2626);
+  flex-shrink: 0;
+}
+
+.pkg-mini-barcode {
+  display: inline-block;
+  width: 20px;
+  height: 8px;
+  margin-left: 2px;
+  opacity: 0.55;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #1e293b 0px,
+    #1e293b 1.5px,
+    transparent 1.5px,
+    transparent 3px,
+    #1e293b 3px,
+    #1e293b 4px,
+    transparent 4px,
+    transparent 6px
+  );
+}
+
+.pkg-tier-stamp {
+  font-family: inherit;
+  font-size: 0.56rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--pkg-accent, #b91c1c);
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid currentColor;
+  padding: 1px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pkg-skill-name {
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.28;
+  color: #141413;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- "VIEW ALL 3 CONTAINERS" SIDE-BY-SIDE CARGO MANIFEST ---------- */
+.port3d-all-drawer {
+  position: absolute;
+  inset: 58px 18px 18px 18px;
+  z-index: 7;
+  background: rgba(9, 15, 32, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 14px;
+  padding: 20px;
+  backdrop-filter: blur(16px);
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  user-select: text;
+}
+
+.port3d-all-drawer[hidden] {
+  display: none !important;
+}
+
+.port3d-all-inner {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.port3d-all-col {
+  background: #0d1324;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 4px solid var(--col-accent, #2563eb);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.port3d-all-col .cargo-pkgs-grid {
+  grid-template-columns: 1fr;
+}
+
+.port3d-bottom-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: rgba(235, 244, 255, 0.9);
+  background: rgba(8, 22, 68, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  white-space: nowrap;
+}
+
+.port3d-bottom-hint[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 960px) {
+  .port3d-stage {
+    height: 610px;
+  }
+
+  .port3d-brand {
+    display: none;
+  }
+
+  .port3d-all-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .port3d-all-drawer {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .port3d-stage {
+    height: 580px;
+  }
+
+  .port3d-topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .port3d-talk-btn {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+
+  .cargo-pkgs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .port3d-bottom-hint {
+    font-size: 0.54rem;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

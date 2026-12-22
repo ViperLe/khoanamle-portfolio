@@ -1,742 +1,179 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Le Khoa Nam — Dual-Style Portfolio (Cyber 3D &amp; Editorial) | khoanamle.id.vn</title>
-    <meta
-      name="description"
-      content="Dual-Style Interactive Portfolio of Le Khoa Nam (Lê Khoa Nam) — Cyber 3D Dark Mode & Editorial Print Light Mode. Business Development & International Economics (AEP) at NEU."
-    />
-    <meta property="og:title" content="Le Khoa Nam — Dual-Style Portfolio | khoanamle.id.vn" />
-    <meta
-      property="og:description"
-      content="Experience two distinct design worlds: Cyber 3D Studio (Dark) & Editorial Print Magazine (Light) · khoanamle.id.vn"
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://khoanamle.id.vn" />
-    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Khoa Nam, business development and international economics</title>
+  <meta name="description" content="Le Khoa Nam (Lê Khoa Nam), International Economics student at National Economics University, Hanoi. Business development, partner growth and national strategy case competitions." />
+  <meta property="og:title" content="Le Khoa Nam" />
+  <meta property="og:description" content="International Economics student at NEU, doing business development with data. Top 12 SCHALLENGE 2025, Top 40 LOGICHAIN 2025." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://khoanamle.id.vn/" />
+  <meta property="og:image" content="https://khoanamle.id.vn/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#04142a" />
+  <link rel="canonical" href="https://khoanamle.id.vn/" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=20261223" />
+  <link rel="stylesheet" href="port3d.css?v=20261223" />
+</head>
+<body>
+  <a class="skip" href="#work" data-t="nav.work">Experience</a>
 
-    <!-- Fonts: Space Grotesk + Inter (Space Glass Dark) + Newsreader + Be Vietnam Pro + JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500;1,6..72,600&family=Space+Grotesk:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
+  <!-- Cảnh 3D hoặc video Higgsfield nằm cố định phía sau -->
+  <div class="sea" id="sea" aria-hidden="true">
+    <canvas id="voyage"></canvas>
+  </div>
 
-    <link rel="stylesheet" href="styles.css?v=20261202h" />
-    <link rel="stylesheet" href="space.css?v=20261202h" />
-  </head>
-  <body>
-    <!-- Starfield + Meteors (dark theme) -->
-    <canvas class="space-canvas" id="space-canvas" aria-hidden="true"></canvas>
-    <!-- Top Scroll Progress Bar -->
-    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-    <!-- Ambient Cursor Glow (Dark Cyber Mode) -->
-    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-
-    <!-- Dual-Mode Backdrop (Cyber Grid in Dark / Archival Paper Grain in Light) -->
-    <div class="bg-backdrop" aria-hidden="true"></div>
-
-    <!-- Hidden File Input for Instant Avatar Preview -->
-    <input type="file" id="avatar-file-input" accept="image/*" hidden />
-
-    <!-- Persistent Bottom-Left Monochrome Social Rail -->
-    <aside class="side-rail" aria-label="Quick Social & Contact Links">
-      <a
-        href="https://www.linkedin.com/in/khoanamle08/"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rail-btn"
-        title="LinkedIn"
-        aria-label="LinkedIn Profile"
-      >
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect x="2" y="9" width="4" height="12"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
-        </svg>
-      </a>
-      <button type="button" class="rail-btn" id="rail-email" title="Copy Email" aria-label="Copy Email">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-        </svg>
-      </button>
-      <a href="tel:+84368190769" class="rail-btn" id="rail-phone" title="Call Phone" aria-label="Call Phone">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
-        </svg>
-      </a>
-      <a href="assets/Le_Khoa_Nam_CV.pdf" download class="rail-btn" id="rail-cv" title="Download CV PDF" aria-label="Download CV PDF">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-      </a>
-      <div class="rail-line" aria-hidden="true"></div>
-    </aside>
-
-    <!-- Sticky Header -->
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="#top" class="brand">
-          <span class="brand-mark" id="brand-initials">LKN</span>
-          <span class="brand-domain" id="brand-domain">khoanamle<span>.id.vn</span></span>
-        </a>
-
-        <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
-          <a href="#top" id="nav-home" class="active">Home</a>
-          <a href="#bento" id="nav-bento">Overall</a>
-          <a href="#experience" id="nav-experience">Experience</a>
-          <a href="#honors" id="nav-honors">Achievements</a>
-          <a href="#education" id="nav-education">Education</a>
-          <a href="#contact" id="nav-contact">Contact Me</a>
-        </nav>
-
-        <div class="header-actions">
-          <div class="view-counter" id="view-counter" title="Portfolio views">
-            <span class="view-dot" aria-hidden="true"></span>
-            <span class="view-count" id="view-count">&mdash;</span>
-            <span class="view-label" id="view-label">views</span>
-          </div>
-
-          <!-- PROMINENT DUAL-STYLE MODE SWITCHER (DARK CYBER 3D vs LIGHT EDITORIAL) -->
-          <div class="mode-switcher" role="group" aria-label="Design Style Mode Switcher">
-            <button type="button" class="mode-btn" id="mode-dark-btn" data-mode="dark">
-              <span class="mode-icon">🌙</span>
-              <span id="mode-dark-label">Cyber 3D</span>
-            </button>
-            <button type="button" class="mode-btn active" id="mode-light-btn" data-mode="light">
-              <span class="mode-icon">☀️</span>
-              <span id="mode-light-label">Editorial</span>
-            </button>
-          </div>
-
-          <div class="control-pill" role="group" aria-label="Language switcher">
-            <button type="button" class="lang-btn active" data-lang="en">EN</button>
-            <button type="button" class="lang-btn" data-lang="vi">VI</button>
-          </div>
-
-          <button type="button" class="cmd-trigger" id="cmd-open-btn" aria-label="Open Command Menu">
-            <span>⌘K</span>
-          </button>
-
-          <a
-            href="assets/Le_Khoa_Nam_CV.pdf"
-            download
-            class="btn btn-primary btn-sm header-cv-btn"
-            id="header-cv-btn"
-          >
-            Download CV
-          </a>
-
-          <button
-            type="button"
-            class="icon-btn mobile-menu-btn"
-            id="mobile-menu-btn"
-            aria-label="Open menu"
-            aria-expanded="false"
-            aria-controls="nav-links"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <line x1="4" y1="7" x2="20" y2="7"></line>
-              <line x1="4" y1="12" x2="20" y2="12"></line>
-              <line x1="4" y1="17" x2="20" y2="17"></line>
-            </svg>
-          </button>
-        </div>
+  <header class="bar" id="bar">
+    <a class="bar-name" href="#top" data-t="name">Le Khoa Nam</a>
+    <nav class="bar-nav" id="nav" aria-label="Main">
+      <a href="#work" data-t="nav.work">Experience</a>
+      <a href="#awards" data-t="nav.awards">Achievements</a>
+      <a href="#skills" data-t="nav.skills">Skills</a>
+      <a href="#education" data-t="nav.education">Education</a>
+      <a href="#contact" data-t="nav.contact">Contact</a>
+    </nav>
+    <div class="bar-side">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="vi">VI</button>
       </div>
-    </header>
+      <a class="btn btn-small" data-cv data-t="nav.cv" href="assets/Le_Khoa_Nam_CV.pdf" download>Download CV</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" data-t="nav.menu">Menu</button>
+    </div>
+  </header>
 
-    <main id="top">
-      <!-- HERO SECTION -->
-      <section class="hero">
-        <!-- Serene Nature Backdrop + Gentle Passing Breeze Canvas -->
-        <div class="hero-nature-scene" aria-hidden="true">
-          <div class="hero-sunbeams"></div>
-
-          <!-- Distant Soft Misty Hills & Swaying Botanical Foliage -->
-          <svg class="hero-nature-svg" viewBox="0 0 1440 640" preserveAspectRatio="xMidYMax slice" fill="none">
-            <!-- Distant Soft Horizon Hills -->
-            <path
-              class="nature-hill-far"
-              d="M0 510C220 455 430 475 670 505C920 535 1170 450 1440 485V640H0V510Z"
-            />
-            <path
-              class="nature-hill-mid"
-              d="M0 548C260 515 510 565 810 530C1060 500 1270 525 1440 552V640H0V548Z"
-            />
-            <!-- Gentle Swaying Botanical Eucalyptus Branch (Upper Right Corner) -->
-            <g class="botanical-branch branch-top-right">
-              <path
-                class="branch-stem"
-                d="M1455 -10C1380 48 1312 110 1235 156"
-                stroke-width="1.6"
-                stroke-linecap="round"
-              />
-              <ellipse cx="1385" cy="48" rx="26" ry="11" transform="rotate(-24 1385 48)" />
-              <ellipse cx="1342" cy="88" rx="28" ry="11" transform="rotate(18 1342 88)" />
-              <ellipse cx="1335" cy="58" rx="24" ry="10" transform="rotate(-38 1335 58)" />
-              <ellipse cx="1290" cy="122" rx="26" ry="10" transform="rotate(14 1290 122)" />
-              <ellipse cx="1278" cy="95" rx="22" ry="9" transform="rotate(-32 1278 95)" />
-              <ellipse cx="1240" cy="152" rx="22" ry="9" transform="rotate(-12 1240 152)" />
-            </g>
-            <!-- Soft Meadow Grass Silhouettes (Bottom Right Edge) -->
-            <g class="botanical-branch branch-bottom-right">
-              <path d="M1340 640Q1352 575 1378 530" stroke-width="1.5" stroke-linecap="round" />
-              <path d="M1362 640Q1380 585 1412 548" stroke-width="1.4" stroke-linecap="round" />
-              <path d="M1318 640Q1324 590 1342 552" stroke-width="1.3" stroke-linecap="round" />
-            </g>
-          </svg>
-
-          <!-- Live Gentle Wind Ribbons & Drifting Leaves Canvas -->
-          <canvas id="wind-canvas" class="hero-wind-canvas"></canvas>
-
-          <!-- Readability Cushion Behind Foreground Text -->
-          <div class="hero-readability-veil"></div>
-        </div>
-
-        <div class="container hero-grid">
-          <!-- Left Narrative & Typography -->
+  <main id="top">
+    <!-- PHIM MỞ ĐẦU -->
+    <section class="film" id="film">
+      <div class="stage">
+        <div class="cap cap-hero" data-from="-1" data-to="0.1">
+          <h1 data-t="name">Le Khoa Nam</h1>
           <div class="hero-copy">
-            <div class="hero-top-badges">
-              <div class="status-pill">
-                <span class="status-dot"></span>
-                <span id="hero-availability">Available for BD, Strategy &amp; Growth Roles · Hanoi, VN</span>
-              </div>
-              <span class="style-persona-tag" id="style-persona-tag">DARK MODE · CYBER 3D STUDIO</span>
-            </div>
-
-            <div class="hero-greeting" id="hero-greeting">HELLO! I'M</div>
-            <h1 class="hero-name" id="hero-name">LE KHOA NAM</h1>
-
-            <!-- Kinetic Slot-Flip Role Switcher -->
-            <div class="kinetic-role-row">
-              <span class="role-prefix" id="hero-role-prefix">A Data-Driven</span>
-              <span class="role-slot-window" aria-live="polite">
-                <span class="role-slot-item" id="role-slot-item">BD EXECUTIVE</span>
-              </span>
-            </div>
-
-            <p class="hero-summary" id="hero-summary"></p>
-
-            <div class="hero-cta-row">
-              <a href="#bento" class="btn btn-primary" id="hero-primary-cta">Explore Overall</a>
-              <a
-                href="assets/Le_Khoa_Nam_CV.pdf"
-                download
-                class="btn btn-outline"
-                id="hero-cv-cta"
-              >
-                Download CV
-              </a>
-              <a
-                href="https://www.linkedin.com/in/khoanamle08/"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-ghost hero-linkedin-cta"
-                id="hero-linkedin-btn"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
-
-            <!-- Inline Social Row (matches alfari.my.id FIND ME tiles) -->
-            <div class="hero-find-me">
-              <span class="find-me-label" id="hero-find-me-label">FIND ME</span>
-              <div class="find-me-icons">
-                <a
-                  href="https://www.linkedin.com/in/khoanamle08/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="find-me-btn"
-                  id="hero-fm-linkedin"
-                  title="LinkedIn"
-                  aria-label="LinkedIn Profile"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                    <rect x="2" y="9" width="4" height="12"></rect>
-                    <circle cx="4" cy="4" r="2"></circle>
-                  </svg>
-                </a>
-                <button type="button" class="find-me-btn" id="hero-fm-email" title="Copy Email" aria-label="Copy Email">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                  </svg>
-                </button>
-                <a href="tel:+84368190769" class="find-me-btn" id="hero-fm-phone" title="Phone / Zalo" aria-label="Phone / Zalo">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                </a>
-                <a href="assets/Le_Khoa_Nam_CV.pdf" download class="find-me-btn" id="hero-fm-cv" title="Download CV PDF" aria-label="Download CV PDF">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                  </svg>
-                </a>
-              </div>
-            </div>
+            <p class="hero-line" data-t="hero.line">International Economics student at NEU, doing business development with data.</p>
+            <p class="hero-status" data-t="hero.status">Open to business development, strategy and growth roles in Hanoi.</p>
           </div>
+          <div class="hero-act">
+            <a class="btn" href="#work" data-t="hero.cta">See my experience</a>
+            <p class="hero-scroll" data-t="hero.scroll">Scroll to set sail</p>
+          </div>
+        </div>
 
-          <!-- Right Interactive Stage: 2-Sided 3D Graphic-Poster Lanyard Card (Front Portrait + Back Scannable QR) -->
-          <div class="hero-stage" id="lanyard-stage">
-            <div class="ambient-rim-glow" aria-hidden="true"></div>
-            <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
-
-            <!-- Anchor Bracket & Printed Matte-Black Woven Lanyard Strap SVG -->
-            <div class="lanyard-anchor-pin" aria-hidden="true">
-              <span></span>
-            </div>
-            <svg class="lanyard-svg" id="lanyard-svg" aria-hidden="true">
-              <defs>
-                <path id="lanyard-strap-path" d="M 200 14 Q 200 50 200 84"></path>
-              </defs>
-              <path id="lanyard-strap-outer" class="strap-outer" d="M 200 14 Q 200 50 200 84"></path>
-              <path id="lanyard-strap-inner" class="strap-inner" d="M 200 14 Q 200 50 200 84"></path>
-              <text class="strap-printed-text" dy="3.5">
-                <textPath id="lanyard-strap-textpath" href="#lanyard-strap-path" startOffset="6%">
-                  ✦ LE KHOA NAM ✦ NEU · BD ✦ KHOANAMLE.ID.VN
-                </textPath>
-              </text>
-            </svg>
-
-            <!-- Draggable & 360°-Spinnable 2-Sided Graphic Poster Lanyard Badge -->
-            <div class="lanyard-card-wrapper" id="lanyard-wrapper">
-              <!-- Metallic Chrome Lobster Clasp & Swivel Hardware -->
-              <div class="lanyard-chrome-clip" aria-hidden="true">
-                <div class="clip-d-ring"></div>
-                <div class="clip-swivel"></div>
-                <div class="clip-jaw"></div>
-              </div>
-
-              <article
-                class="lanyard-card"
-                id="lanyard-card"
-                tabindex="0"
-                aria-label="Interactive 2-Sided 3D ID Card — Drag to swing, flick or double-click to flip for QR code"
-              >
-                <!-- ================= FRONT FACE: GRAPHIC POSTER PORTRAIT BADGE ================= -->
-                <div class="card-face card-front">
-                  <div class="card-glare" id="card-glare"></div>
-
-                  <!-- Top Slot Cutout -->
-                  <div class="poster-slot-cutout" aria-hidden="true"></div>
-
-                  <!-- Poster Top Cream Header -->
-                  <div class="poster-top-band">
-                    <div class="poster-top-left">
-                      <span class="poster-pill" id="poster-pill-top">BD</span>
-                      <span class="poster-headline-tag" id="poster-headline-top">ENTHUSIAST</span>
-                    </div>
-                    <div class="poster-top-right">
-                      <span class="poster-school-main" id="poster-school-top">NEU · HANOI</span>
-                      <span class="poster-school-sub" id="poster-school-sub">AEP · 2028</span>
-                    </div>
-                  </div>
-
-                  <!-- Poster Middle Stage: Original-Color Portrait + Right Vertical Strip -->
-                  <div class="poster-mid-stage">
-                    <div class="pass-avatar-wrap" id="avatar-shell">
-                      <img id="avatar-img" alt="Le Khoa Nam Portrait" draggable="false" />
-
-                      <!-- Fallback Executive Vector Portrait + Monogram -->
-                      <div class="pass-fallback-art">
-                        <svg class="exec-silhouette" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-                          <circle cx="60" cy="42" r="20" stroke="currentColor" stroke-width="2.2" />
-                          <path
-                            d="M24 106C27 83 41 72 60 72C79 72 93 83 96 106"
-                            stroke="currentColor"
-                            stroke-width="2.2"
-                            stroke-linecap="round"
-                          />
-                          <path
-                            d="M47 75L60 95L73 75"
-                            stroke="currentColor"
-                            stroke-width="1.8"
-                            stroke-linejoin="round"
-                          />
-                          <path d="M60 82L57 98L60 104L63 98L60 82Z" fill="currentColor" fill-opacity="0.35" />
-                        </svg>
-                        <span class="pass-monogram" id="avatar-monogram">LKN</span>
-                      </div>
-
-                      <!-- Subtle Verified Corner Tag -->
-                      <span class="poster-verified-chip" id="badge-status">● VERIFIED PROFILE</span>
-                    </div>
-
-                    <!-- Vertical Rotated Side Strip -->
-                    <div class="poster-side-strip">
-                      <span class="poster-side-major" id="poster-side-vertical">INT'L ECONOMICS</span>
-                      <span class="poster-side-dot" aria-hidden="true">◆</span>
-                      <span class="poster-side-id" id="badge-pass-id">NEU-AEP-2028</span>
-                    </div>
-                  </div>
-
-                  <!-- Editorial Stamp (Light Mode Accent) -->
-                  <div class="editorial-stamp" id="editorial-stamp">NEU AEP · VERIFIED</div>
-
-                  <!-- Poster Lower Nameplate (Angled Warm Cream Block) -->
-                  <div class="poster-nameplate">
-                    <h2 class="pass-name" id="badge-name">LE KHOA NAM</h2>
-                    <div class="pass-role" id="badge-role">BUSINESS DEVELOPMENT ENTHUSIAST</div>
-                    <div class="pass-org" id="badge-org">NEU | INTERNATIONAL ECONOMICS</div>
-                  </div>
-
-                  <!-- Poster Bottom Dark Bar -->
-                  <div class="poster-bottom-bar">
-                    <div class="poster-bottom-left-wrap">
-                      <span class="poster-bottom-label" id="poster-bottom-left">PORTFOLIO</span>
-                      <span class="pass-domain" id="badge-domain">khoanamle.id.vn</span>
-                    </div>
-                    <div class="poster-chevrons" aria-hidden="true">///</div>
-                  </div>
+        <div class="cap cap-intro" data-from="0.12" data-to="0.285">
+          <p class="intro-text" data-t="intro.text"></p>
+          <div class="hang" id="hang">
+            <div class="hang-rope"></div>
+            <div class="card" id="card">
+              <div class="card-face">
+                <img id="avatar" src="assets/avatar.jpg" width="828" height="1098" alt="Le Khoa Nam" draggable="false" />
+                <div class="card-info">
+                  <strong data-t="name">Le Khoa Nam</strong>
+                  <span data-t="intro.role">Business development</span>
+                  <span data-t="intro.org">NEU, International Economics</span>
+                  <span data-t="intro.year">Class of 2028</span>
                 </div>
-
-                <!-- ================= BACK FACE: SCANNABLE QR CODE POSTER ================= -->
-                <div class="card-face card-back">
-                  <div class="card-glare card-glare-back" aria-hidden="true"></div>
-
-                  <!-- Top Slot Cutout -->
-                  <div class="poster-slot-cutout" aria-hidden="true"></div>
-
-                  <!-- Angled Top-Left "SCAN HERE" Ribbon + Chevrons -->
-                  <div class="back-top-row">
-                    <span class="back-scan-badge" id="poster-back-corner">SCAN HERE</span>
-                    <span class="poster-chevrons" aria-hidden="true">///</span>
-                  </div>
-
-                  <!-- Center Framed Scannable QR Stage -->
-                  <div class="back-qr-stage">
-                    <div class="qr-frame-box">
-                      <span class="qr-tick qt-tl"></span>
-                      <span class="qr-tick qt-tr"></span>
-                      <span class="qr-tick qt-bl"></span>
-                      <span class="qr-tick qt-br"></span>
-                      <img
-                        id="card-qr-img"
-                        src="assets/qr-khoanamle.svg"
-                        alt="QR Code to https://khoanamle.id.vn"
-                        draggable="false"
-                      />
-                    </div>
-                    <div class="back-connect-caption" id="poster-back-connect">SCAN TO VISIT PORTFOLIO</div>
-
-                    <!-- Vertical Domain Strip on Right Edge -->
-                    <div class="back-vertical-domain" id="poster-back-domain-vert">KHOANAMLE.ID.VN</div>
-                  </div>
-
-                  <!-- Bottom Angled Cream Banner -->
-                  <div class="back-bottom-banner">
-                    <div class="back-owner-name" id="poster-back-name">LE KHOA NAM</div>
-                    <div class="back-owner-sub" id="poster-back-role">
-                      BUSINESS DEVELOPMENT ENTHUSIAST · NEU
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </div>
-
-            <!-- Interactive Flip Button + Physics Hint -->
-            <div class="lanyard-controls">
-              <button type="button" class="flip-card-btn" id="flip-card-btn">↻ Flip Card (QR)</button>
-              <div class="lanyard-hint" id="lanyard-hint">Drag to swing · Flick to spin 360°</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- INFINITE KINETIC MARQUEE -->
-      <div class="marquee-band" aria-hidden="true">
-        <div class="marquee-track" id="marquee-track"></div>
-      </div>
-
-      <!-- 01 / OVERALL -->
-      <section class="section section-bento" id="bento">
-        <div class="container">
-          <div class="section-header reveal">
-            <div class="section-tag" id="bento-tag">01 / Overview</div>
-            <h2 class="section-title" id="bento-title">Overall</h2>
-            <p class="section-desc" id="bento-desc"></p>
-          </div>
-
-          <div class="bento-grid" id="bento-grid"></div>
-        </div>
-      </section>
-
-      <!-- 02 / PROFESSIONAL EXPERIENCE -->
-      <section class="section section-experience" id="experience">
-        <div class="container">
-          <div class="exp-header-split reveal">
-            <div class="section-header exp-header-copy">
-              <div class="section-tag" id="exp-tag">02 / Career Track</div>
-              <h2 class="section-title" id="exp-title">Professional Experience</h2>
-              <p class="section-desc" id="exp-desc"></p>
-            </div>
-
-            <figure class="section-visual-plate spotlight-card corner-frame">
-              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-              <div class="visual-img-wrap exp-slider" id="exp-slider">
-                <div class="exp-slider-track" id="exp-slider-track">
-                  <img
-                    class="active"
-                    src="assets/illustrations/bd-analytics.jpg"
-                    alt="Business Development Workflow Digitalization & Executive Analytics"
-                  />
-                </div>
-                <button type="button" class="exp-slider-btn prev" id="exp-slider-prev" aria-label="Previous image">&#8249;</button>
-                <button type="button" class="exp-slider-btn next" id="exp-slider-next" aria-label="Next image">&#8250;</button>
-                <div class="exp-slider-dots" id="exp-slider-dots"></div>
               </div>
-              <figcaption class="visual-caption" id="exp-fig-caption">
-                IN THE FIELD: CLIENT &amp; PARTNER ENGAGEMENT
-              </figcaption>
-            </figure>
-          </div>
-
-          <div class="timeline-wrap" id="timeline-wrap">
-            <div class="timeline-rail" aria-hidden="true">
-              <div class="timeline-beam" id="timeline-beam"></div>
-            </div>
-            <div class="timeline-items" id="experience-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 03 / CERTIFICATES & ACHIEVEMENTS -->
-      <section class="section section-honors" id="honors">
-        <div class="container">
-          <div class="honors-header-row reveal">
-            <div class="section-header honors-header-copy">
-              <div class="section-tag" id="honors-tag">03 / Validated Credentials</div>
-              <h2 class="section-title" id="honors-title">Certificates &amp; Achievements</h2>
-              <p class="section-desc" id="honors-desc"></p>
-            </div>
-            <div class="honors-tabs" id="honors-tabs" role="tablist" aria-label="Filter certificates and achievements"></div>
-          </div>
-
-          <div class="honors-grid" id="honors-grid"></div>
-        </div>
-      </section>
-
-      <!-- 04 / EDUCATIONAL BACKGROUND -->
-      <section class="section section-education" id="education">
-        <div class="container">
-          <div class="section-header reveal">
-            <div class="section-tag" id="edu-tag">04 / Academic &amp; Analytical Stack</div>
-            <h2 class="section-title" id="edu-title">Educational Background</h2>
-            <p class="section-desc" id="edu-desc"></p>
-          </div>
-
-          <div class="edu-card spotlight-card corner-frame reveal" id="edu-card"></div>
-          <div class="skills-grid" id="skills-grid"></div>
-        </div>
-      </section>
-
-      <!-- 05 / CONTACT ME SECTION -->
-      <section class="section section-contact" id="contact">
-        <div class="container">
-          <div class="section-header reveal">
-            <div class="section-tag" id="contact-tag">05 / Get In Touch</div>
-            <h2 class="section-title" id="contact-title">Contact Me</h2>
-            <p class="section-desc" id="contact-desc"></p>
-          </div>
-
-          <div class="contact-split">
-            <!-- Left Column: Quick Direct Message Form -->
-            <div class="contact-form-card spotlight-card corner-frame reveal">
-              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-              <div class="contact-panel-head">
-                <h3 class="contact-panel-title" id="contact-form-title">Send a Quick Message</h3>
-                <p class="contact-panel-sub" id="contact-form-subtitle">
-                  Compose a direct message right to my personal inbox.
-                </p>
-              </div>
-              <form class="contact-form" id="contact-form">
-                <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
-                <div class="form-row-two">
-                  <div class="form-field">
-                    <label for="cf-name" id="cf-name-label">Your Name</label>
-                    <div class="input-with-icon">
-                      <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                        <circle cx="12" cy="7" r="4"></circle>
-                      </svg>
-                      <input type="text" id="cf-name" name="name" required placeholder="e.g. Nguyen Minh Anh / HR Team" />
-                    </div>
-                  </div>
-                  <div class="form-field">
-                    <label for="cf-email" id="cf-email-label">Your Email</label>
-                    <div class="input-with-icon">
-                      <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                        <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                      </svg>
-                      <input type="email" id="cf-email" name="email" required placeholder="name@company.com" />
-                    </div>
-                  </div>
+              <div class="card-face card-back">
+                <img src="assets/qr-khoanamle.svg" width="300" height="300" alt="QR code: khoanamle.id.vn" draggable="false" />
+                <div class="card-info">
+                  <strong>khoanamle.id.vn</strong>
+                  <span data-t="intro.qr">Scan to open this site</span>
                 </div>
-                <div class="form-field">
-                  <label for="cf-message" id="cf-msg-label">Message</label>
-                  <div class="input-with-icon textarea-with-icon">
-                    <svg class="field-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                    </svg>
-                    <textarea
-                      id="cf-message"
-                      name="message"
-                      rows="4"
-                      required
-                      placeholder="Hello Khoa Nam, I'd like to connect regarding..."
-                    ></textarea>
-                  </div>
-                </div>
-                <button type="submit" class="btn btn-primary contact-submit-btn" id="cf-submit-btn">
-                  Send Message ↗
-                </button>
-              </form>
-            </div>
-
-            <!-- Right Column: All Direct Contact Channels -->
-            <div class="contact-channels-panel spotlight-card corner-frame reveal">
-              <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-              <div class="contact-panel-head">
-                <h3 class="contact-panel-title" id="contact-channels-title">Direct Contact Channels</h3>
-                <p class="contact-panel-sub" id="contact-channels-subtitle">
-                  Prefer instant outreach? Connect via any platform below:
-                </p>
-              </div>
-
-              <div class="contact-channels-list">
-                <a href="mailto:nampsp2304@gmail.com" class="contact-channel-row" id="contact-email-card">
-                  <div class="contact-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <rect x="2" y="4" width="20" height="16" rx="2"></rect>
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                    </svg>
-                  </div>
-                  <div class="contact-channel-meta">
-                    <div class="contact-label" id="contact-email-label">Direct Email (Click to Copy)</div>
-                    <div class="contact-value" id="contact-email-val">nampsp2304@gmail.com</div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">⎘</span>
-                </a>
-
-                <a href="tel:+84368190769" class="contact-channel-row" id="contact-phone-card">
-                  <div class="contact-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                    </svg>
-                  </div>
-                  <div class="contact-channel-meta">
-                    <div class="contact-label" id="contact-phone-label">Phone / Zalo</div>
-                    <div class="contact-value" id="contact-phone-val">+84 368 190 769</div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">↗</span>
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/khoanamle08/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="contact-channel-row"
-                  id="contact-linkedin-card"
-                >
-                  <div class="contact-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                      <rect x="2" y="9" width="4" height="12"></rect>
-                      <circle cx="4" cy="4" r="2"></circle>
-                    </svg>
-                  </div>
-                  <div class="contact-channel-meta">
-                    <div class="contact-label" id="contact-linkedin-label">LinkedIn Profile</div>
-                    <div class="contact-value" id="contact-linkedin-val">linkedin.com/in/khoanamle08</div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">↗</span>
-                </a>
-
-                <a
-                  href="assets/Le_Khoa_Nam_CV.pdf"
-                  download
-                  class="contact-channel-row"
-                  id="contact-cv-card"
-                >
-                  <div class="contact-icon">
-                    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="7 10 12 15 17 10"></polyline>
-                      <line x1="12" y1="15" x2="12" y2="3"></line>
-                    </svg>
-                  </div>
-                  <div class="contact-channel-meta">
-                    <div class="contact-label" id="contact-cv-label">Official Curriculum Vitae</div>
-                    <div class="contact-value" id="contact-cv-val">Download PDF Resume</div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">↓</span>
-                </a>
               </div>
             </div>
+            <button type="button" class="flip" id="flip" data-t="intro.flip">Flip the card</button>
           </div>
         </div>
-      </section>
-    </main>
 
-    <footer class="site-footer">
-      <div class="container footer-inner">
-        <span id="footer-copy">© 2026 Le Khoa Nam. All rights reserved.</span>
-        <div class="footer-right">
-          <span id="footer-note">Dual-Design Edition (Cyber 3D &amp; Editorial Print) · khoanamle.id.vn</span>
-          <button type="button" class="back-to-top-btn" id="back-to-top-btn">Back to Top ↑</button>
+        <div id="proofs"></div>
+
+        <div class="cap cap-dawn" data-from="0.9" data-to="9">
+          <p class="dawn-line" data-t="dawn.line"></p>
+          <a class="btn" href="#contact" data-t="dawn.cta">Get in touch</a>
         </div>
       </div>
-    </footer>
+    </section>
 
-    <!-- ⌘K COMMAND PALETTE MODAL -->
-    <div class="cmd-backdrop" id="cmd-backdrop" hidden>
-      <div class="cmd-modal corner-frame" role="dialog" aria-modal="true" aria-label="Quick Command Menu">
-        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-        <div class="cmd-search-bar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input type="text" id="cmd-input" placeholder="Type a command or switch design style..." autocomplete="off" />
-          <kbd class="esc-kbd" id="cmd-close-btn">ESC</kbd>
-        </div>
-        <ul class="cmd-list" id="cmd-list"></ul>
+    <section class="work" id="work" data-light>
+      <div class="wrap">
+        <h2 data-t="work.title">Experience</h2>
       </div>
-    </div>
-
-    <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-    <!-- FULL-RESOLUTION IMAGE LIGHTBOX MODAL -->
-    <div class="lightbox-backdrop" id="lightbox-backdrop" hidden>
-      <div class="lightbox-dialog corner-frame" role="dialog" aria-modal="true" aria-label="Image Preview">
-        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
-        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕ ESC</button>
-        <div class="lightbox-img-stage">
-          <img id="lightbox-img" alt="Proof of work preview" />
-        </div>
-        <div class="lightbox-meta">
-          <div class="lightbox-title" id="lightbox-title"></div>
-          <div class="lightbox-desc" id="lightbox-desc"></div>
+      <div class="reel-wrap">
+        <div class="reel" id="reel" tabindex="0" role="group"></div>
+        <div class="wrap reel-nav">
+          <button type="button" id="reel-prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <button type="button" id="reel-next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
         </div>
       </div>
-    </div>
+      <div class="wrap" id="roles"></div>
+    </section>
 
-    <!-- Three.js & GSAP for 3D Shipping Container Port -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="data.js?v=20261202h"></script>
-    <script src="port3d.js?v=20261202h"></script>
-    <script src="app.js?v=20261202h"></script>
-  </body>
+    <section class="awards" id="awards" data-light>
+      <div class="wrap">
+        <h2 data-t="awards.title">Achievements</h2>
+        <div id="award-list"></div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap skills-head">
+        <h2 data-t="skills.title">Skills</h2>
+        <p data-t="skills.desc"></p>
+      </div>
+      <div class="skills-grid" id="skills-grid"></div>
+    </section>
+
+    <section class="education" id="education" data-light>
+      <div class="wrap edu" id="edu"></div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div class="contact-head">
+          <h2 data-t="contact.title">Contact</h2>
+          <p data-t="contact.desc"></p>
+          <ul class="ways">
+            <li><span>Email</span><a id="c-email" href="#"></a><button type="button" id="copy" data-t="contact.copy">Copy email</button></li>
+            <li><span data-t="contact.phone">Phone and Zalo</span><a id="c-phone" href="#"></a></li>
+            <li><span data-t="contact.linkedin">LinkedIn</span><a id="c-in" href="#" target="_blank" rel="noopener noreferrer"></a></li>
+          </ul>
+        </div>
+        <form class="form" id="form" novalidate>
+          <input type="text" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" class="trap" />
+          <label for="cf-name" data-t="contact.name">Your name</label>
+          <input id="cf-name" name="name" autocomplete="name" required />
+          <label for="cf-email" data-t="contact.email">Your email</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required />
+          <label for="cf-message" data-t="contact.message">Message</label>
+          <textarea id="cf-message" name="message" rows="5" required></textarea>
+          <button type="submit" class="btn" id="cf-send" data-t="contact.send">Send message</button>
+          <p class="form-note" id="form-note" role="status"></p>
+        </form>
+      </div>
+      <footer class="wrap foot">
+        <span>© 2026 <span data-t="name">Le Khoa Nam</span></span>
+        <span><span data-t="contact.clock">In Hanoi it is now</span> <time id="clock">--:--</time></span>
+        <span id="views" hidden><b id="view-count"></b> <span data-t="contact.views">views</span></span>
+        <a href="#top" data-t="contact.top">Back to the harbour</a>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="zoom" id="zoom">
+    <form method="dialog"><button data-t="nav.close">Close</button></form>
+    <img id="zoom-img" alt="" />
+    <p id="zoom-cap"></p>
+  </dialog>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="data.js?v=20261223" defer></script>
+  <script src="port3d.js?v=20261223" defer></script>
+  <script src="voyage.js?v=20261223" defer></script>
+  <script src="app.js?v=20261223" defer></script>
+</body>
 </html>

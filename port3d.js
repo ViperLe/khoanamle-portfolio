@@ -86,7 +86,7 @@
 
     // Top-right ISO & Cargo package count
     ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
-    ctx.font = "700 22px 'JetBrains Mono', monospace";
+    ctx.font = "700 22px Archivo, sans-serif";
     ctx.textAlign = "right";
     ctx.fillText(
       "LKNU 0" + (indexNum + 1) + " · " + pkgCount + " " + (pkgUnit || "PKGS"),
@@ -97,7 +97,7 @@
     // Bold uppercase container title across front doors
     ctx.fillStyle = "#FFFFFF";
     ctx.textAlign = "left";
-    ctx.font = "800 84px 'Inter', 'Be Vietnam Pro', sans-serif";
+    ctx.font = "800 expanded 74px Archivo, sans-serif";
     const l1 = (lines && lines[0]) || "";
     const l2 = (lines && lines[1]) || "";
     ctx.fillText(l1, 52, 178);
@@ -106,7 +106,7 @@
     }
 
     // Bottom corner index badge + hazard ticks
-    ctx.font = "700 28px 'JetBrains Mono', monospace";
+    ctx.font = "700 28px Archivo, sans-serif";
     ctx.fillStyle = "rgba(255, 255, 255, 0.92)";
     ctx.fillText("0" + (indexNum + 1) + " / 03", 52, full.height - 44);
     ctx.fillText("///", full.width - 104, full.height - 44);

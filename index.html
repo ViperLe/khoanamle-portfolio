@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Le Khoa Nam, business development and international economics</title>
   <meta name="description" content="Le Khoa Nam (Lê Khoa Nam), International Economics student at National Economics University, Hanoi. Business development, partner growth and national strategy case competitions." />
   <meta property="og:title" content="Le Khoa Nam" />
@@ -17,7 +17,7 @@
   <link rel="canonical" href="https://khoanamle.id.vn/" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <link rel="preload" href="assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261223" />
+  <link rel="stylesheet" href="styles.css?v=20261224" />
   <link rel="stylesheet" href="port3d.css?v=20261223" />
 </head>
 <body>
@@ -60,6 +60,7 @@
           <div class="hero-act">
             <a class="btn" href="#work" data-t="hero.cta">See my experience</a>
             <p class="hero-scroll" data-t="hero.scroll">Scroll to set sail</p>
+            <p class="hero-tap" data-t="hero.tap">Tap or scroll to set sail</p>
           </div>
         </div>
 
@@ -90,6 +91,9 @@
         </div>
 
         <div id="proofs"></div>
+
+        <!-- Vạch tiến độ kiểu story, chỉ hiện trên điện thoại -->
+        <div class="beats" id="beats" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
         <div class="cap cap-dawn" data-from="0.9" data-to="9">
           <p class="dawn-line" data-t="dawn.line"></p>
@@ -139,6 +143,7 @@
           <ul class="ways">
             <li><span>Email</span><a id="c-email" href="#"></a><button type="button" id="copy" data-t="contact.copy">Copy email</button></li>
             <li><span data-t="contact.phone">Phone and Zalo</span><a id="c-phone" href="#"></a></li>
+            <li class="only-phone"><span>Zalo</span><a id="c-zalo" href="#" target="_blank" rel="noopener noreferrer" data-t="contact.chat">Open a chat</a></li>
             <li><span data-t="contact.linkedin">LinkedIn</span><a id="c-in" href="#" target="_blank" rel="noopener noreferrer"></a></li>
           </ul>
         </div>
@@ -163,17 +168,26 @@
     </section>
   </main>
 
+  <!-- Thanh liên hệ nhanh dưới đáy, chỉ hiện trên điện thoại -->
+  <nav class="dock" id="dock" aria-label="Quick contact">
+    <a id="d-call" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg><span data-t="contact.call">Call</span></a>
+    <a id="d-zalo" href="#" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.9-.9L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5z" /></svg><span>Zalo</span></a>
+    <a id="d-mail" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="M22 7l-9 5.7a2 2 0 0 1-2 0L2 7" /></svg><span>Email</span></a>
+    <a id="d-cv" data-cv href="assets/Le_Khoa_Nam_CV.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5l5 5 5-5M4 20h16" /></svg><span>CV</span></a>
+  </nav>
+
   <dialog class="zoom" id="zoom">
     <form method="dialog"><button data-t="nav.close">Close</button></form>
     <img id="zoom-img" alt="" />
     <p id="zoom-cap"></p>
+    <small class="only-phone" data-t="work.hint">Tap the image to zoom in, then drag</small>
   </dialog>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="data.js?v=20261223" defer></script>
-  <script src="port3d.js?v=20261223" defer></script>
+  <script src="data.js?v=20261224" defer></script>
+  <script src="port3d.js?v=20261224" defer></script>
   <script src="voyage.js?v=20261223b" defer></script>
-  <script src="app.js?v=20261223" defer></script>
+  <script src="app.js?v=20261224" defer></script>
 </body>
 </html>

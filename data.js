@@ -55,7 +55,8 @@ window.PORTFOLIO_DATA = {
         line: "International Economics student at NEU, doing business development with data.",
         status: "Open to business development, strategy and growth roles in Hanoi.",
         cta: "See my experience",
-        scroll: "Scroll to set sail"
+        scroll: "Scroll to set sail",
+        tap: "Tap or scroll to set sail"
       },
       intro: {
         text: "I study in the Advanced Education Program at National Economics University. I digitalize BD work so teams spend far less time on manual reports, grow partner networks nationwide, and compete in national strategy cases.",
@@ -72,7 +73,7 @@ window.PORTFOLIO_DATA = {
         { metric: "4,100+", plate: "VIEWS ON THREADS", title: "Views and 200+ reactions for a debate contest", desc: "Ran Threads communications and contestant operations across three seasons of Dau Khau Vo Lam." }
       ],
       dawn: { line: "On the next voyage, I'd like to sail with your team.", cta: "Get in touch" },
-      work: { title: "Experience", proof: "Proof of work", dashboard: "Open the live dashboard", photos: "Photos from the field", prev: "Previous photo", next: "Next photo", zoom: "Enlarge" },
+      work: { title: "Experience", proof: "Proof of work", dashboard: "Open the live dashboard", photos: "Photos from the field", prev: "Previous photo", next: "Next photo", zoom: "Enlarge", more: "Show the rest", less: "Show less", hint: "Tap the image to zoom in, then drag" },
       experience: [
         {
           organization: "Marwuy Youth Foundation",
@@ -164,7 +165,7 @@ window.PORTFOLIO_DATA = {
           {
             id: "data",
             navLabel: "Data & Statistical Analytics",
-            shortNav: "Data & Analytics",
+            shortNav: "Data",
             doorLines: ["DATA &", "ANALYTICS"],
             code: "Container 1, 4 packages",
             color: "#DC2626",
@@ -181,7 +182,7 @@ window.PORTFOLIO_DATA = {
           {
             id: "strategy",
             navLabel: "Commercial & Strategy Execution",
-            shortNav: "Commercial & Strategy",
+            shortNav: "Strategy",
             doorLines: ["COMMERCIAL", "& STRATEGY"],
             code: "Container 2, 4 packages",
             color: "#1D4ED8",
@@ -198,7 +199,7 @@ window.PORTFOLIO_DATA = {
           {
             id: "tools",
             navLabel: "Executive Tools & Languages",
-            shortNav: "Tools & Languages",
+            shortNav: "Tools",
             doorLines: ["TOOLS &", "LANGUAGES"],
             code: "Container 3, 4 packages",
             color: "#D97706",
@@ -237,7 +238,7 @@ window.PORTFOLIO_DATA = {
         send: "Send message", sending: "Sending", sent: "Message sent. I'll reply to your email soon.",
         fail: "The message could not be sent. Please email me at",
         copy: "Copy email", copied: "Email copied",
-        phone: "Phone and Zalo", linkedin: "LinkedIn", cv: "CV (PDF)",
+        phone: "Phone and Zalo", call: "Call", chat: "Open a chat", linkedin: "LinkedIn", cv: "CV (PDF)",
         clock: "In Hanoi it is now", views: "views", top: "Back to the harbour"
       }
     },
@@ -250,7 +251,8 @@ window.PORTFOLIO_DATA = {
         line: "Sinh viên Kinh tế Quốc tế tại NEU, làm phát triển kinh doanh bằng dữ liệu.",
         status: "Sẵn sàng cho cơ hội BD, chiến lược và tăng trưởng tại Hà Nội.",
         cta: "Xem kinh nghiệm",
-        scroll: "Cuộn để ra khơi"
+        scroll: "Cuộn để ra khơi",
+        tap: "Chạm hoặc cuộn để ra khơi"
       },
       intro: {
         text: "Tôi học Chương trình Tiên tiến ngành Kinh tế Quốc tế, Đại học Kinh tế Quốc dân. Tôi số hóa vận hành BD để giảm đáng kể thời gian báo cáo thủ công, mở rộng mạng lưới đối tác toàn quốc và giải các bài toán chiến lược ở cuộc thi case quốc gia.",
@@ -267,7 +269,7 @@ window.PORTFOLIO_DATA = {
         { metric: "4.100+", plate: "LƯỢT XEM THREADS", title: "Lượt xem và hơn 200 tương tác cho Đấu Khẩu Võ Lâm", desc: "Phụ trách truyền thông Threads và điều phối thí sinh xuyên suốt ba mùa giải." }
       ],
       dawn: { line: "Chuyến tới, tôi muốn đi cùng đội của bạn.", cta: "Liên hệ với tôi" },
-      work: { title: "Kinh nghiệm", proof: "Minh chứng công việc", dashboard: "Mở dashboard đang chạy", photos: "Ảnh tại sự kiện", prev: "Ảnh trước", next: "Ảnh sau", zoom: "Phóng to" },
+      work: { title: "Kinh nghiệm", proof: "Minh chứng công việc", dashboard: "Mở dashboard đang chạy", photos: "Ảnh tại sự kiện", prev: "Ảnh trước", next: "Ảnh sau", zoom: "Phóng to", more: "Xem thêm", less: "Thu gọn", hint: "Chạm vào ảnh để phóng lớn, rồi kéo để xem" },
       experience: [
         {
           organization: "Marwuy Youth Foundation",
@@ -359,7 +361,7 @@ window.PORTFOLIO_DATA = {
           {
             id: "data",
             navLabel: "Phân Tích Dữ Liệu & Thống Kê",
-            shortNav: "Dữ liệu & Thống kê",
+            shortNav: "Dữ liệu",
             doorLines: ["DỮ LIỆU &", "THỐNG KÊ"],
             code: "Thùng 1, 4 kiện hàng",
             color: "#DC2626",
@@ -376,7 +378,7 @@ window.PORTFOLIO_DATA = {
           {
             id: "strategy",
             navLabel: "Chiến Lược & Phát Triển KD",
-            shortNav: "Chiến lược & BD",
+            shortNav: "Chiến lược",
             doorLines: ["CHIẾN LƯỢC", "& BD"],
             code: "Thùng 2, 4 kiện hàng",
             color: "#1D4ED8",
@@ -393,7 +395,7 @@ window.PORTFOLIO_DATA = {
           {
             id: "tools",
             navLabel: "Công Cụ Quản Trị & Ngoại Ngữ",
-            shortNav: "Công cụ & Ngoại ngữ",
+            shortNav: "Công cụ",
             doorLines: ["CÔNG CỤ &", "NGOẠI NGỮ"],
             code: "Thùng 3, 4 kiện hàng",
             color: "#D97706",
@@ -432,7 +434,7 @@ window.PORTFOLIO_DATA = {
         send: "Gửi lời nhắn", sending: "Đang gửi", sent: "Đã gửi. Tôi sẽ trả lời qua email của bạn sớm.",
         fail: "Chưa gửi được lời nhắn. Bạn vui lòng viết cho tôi qua",
         copy: "Sao chép email", copied: "Đã sao chép email",
-        phone: "Điện thoại và Zalo", linkedin: "LinkedIn", cv: "CV (PDF)",
+        phone: "Điện thoại và Zalo", call: "Gọi", chat: "Mở cuộc trò chuyện", linkedin: "LinkedIn", cv: "CV (PDF)",
         clock: "Ở Hà Nội đang là", views: "lượt xem", top: "Quay lại bến cảng"
       }
     }

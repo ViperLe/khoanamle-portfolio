@@ -15,6 +15,11 @@
       .replace(/"/g, "&quot;");
   }
 
+  /* Điện thoại dùng nhãn ngắn để ba nút vừa một hàng */
+  function navText(c) {
+    return window.matchMedia("(max-width: 700px)").matches ? c.shortNav || c.navLabel : c.navLabel;
+  }
+
   function getLang() {
     return document.documentElement.lang === "vi" ? "vi" : "en";
   }
@@ -285,7 +290,7 @@
                 (c, i) => `
               <button type="button" class="port3d-nav-btn" data-cidx="${i}">
                 <span class="port3d-nav-dot" style="background:${escapeHtml(c.color)}"></span>
-                <span class="port3d-nav-text">${escapeHtml(c.navLabel)}</span>
+                <span class="port3d-nav-text">${escapeHtml(navText(c))}</span>
               </button>
             `
               )
@@ -811,7 +816,9 @@
         interiorCard.style.height = "auto";
         interiorCard.style.minHeight = cardH.toFixed(1) + "px";
         interiorCard.style.left = ((stageW - cardW) * 0.5).toFixed(1) + "px";
-        interiorCard.style.top = Math.max(60, y1).toFixed(1) + "px";
+        /* Giữ trọn thẻ trong khung, không để đáy thẻ bị cắt trên điện thoại */
+        const fitTop = stageH - interiorCard.offsetHeight - 22;
+        interiorCard.style.top = Math.max(76, Math.min(y1, fitTop)).toFixed(1) + "px";
         return;
       }
 
@@ -1383,7 +1390,7 @@
           const idx = Number(btn.dataset.cidx);
           const txt = btn.querySelector(".port3d-nav-text");
           if (txt && y.containers[idx]) {
-            txt.textContent = y.containers[idx].navLabel;
+            txt.textContent = navText(y.containers[idx]);
           }
         });
 

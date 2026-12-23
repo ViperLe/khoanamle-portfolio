@@ -52,13 +52,16 @@
           <p class="when">${esc(r.period)}</p>
           ${i === 0 && P.dashboardUrl ? `<a class="btn" href="${esc(P.dashboardUrl)}" target="_blank" rel="noopener noreferrer">${esc(T.work.dashboard)}</a>` : ""}
         </div>
-        <ul>${r.bullets.map((b) => `<li>${rich(b)}</li>`).join("")}</ul>
+        <div class="points">
+          <ul>${r.bullets.map((b, k) => `<li${k > 2 ? ' class="rest"' : ""}>${rich(b)}</li>`).join("")}</ul>
+          ${r.bullets.length > 3 ? `<button type="button" class="more" aria-expanded="false">${esc(T.work.more)}</button>` : ""}
         </div>
-        ${r.gallery ? `<div class="shots"><h4>${esc(T.work.proof)}</h4>${r.gallery.map((g) => `
+        </div>
+        ${r.gallery ? `<div class="shots"><h4>${esc(T.work.proof)}</h4><div class="shots-row">${r.gallery.map((g) => `
           <button type="button" class="shot" data-zoom="${esc(g.img)}" data-cap="${esc(g.title)}">
             <img src="${esc(g.img)}" width="1920" height="1080" alt="" loading="lazy" />
             <b>${esc(g.title)}</b><span>${esc(g.desc)}</span>
-          </button>`).join("")}</div>` : ""}
+          </button>`).join("")}</div></div>` : ""}
       </article>`).join("");
 
     $("award-list").innerHTML = T.honors.map((h, i) => `
@@ -89,6 +92,8 @@
     $("c-email").textContent = P.email; $("c-email").href = "mailto:" + P.email;
     $("c-phone").textContent = P.phone; $("c-phone").href = "tel:" + P.phoneRaw;
     $("c-in").textContent = P.linkedinHandle; $("c-in").href = P.linkedinUrl;
+    $("d-call").href = "tel:" + P.phoneRaw; $("d-mail").href = "mailto:" + P.email;
+    $("d-zalo").href = $("c-zalo").href = "https://zalo.me/" + P.phoneRaw.replace(/\D/g, "");
 
     caps = [...document.querySelectorAll(".cap")];
     skills();
@@ -179,6 +184,10 @@
       if (arrival) { arrival.classList.toggle("on", now === "contact"); if (now === "contact" && !calm) arrival.play().catch(() => {}); else arrival.pause(); }
     }
     seen = now;
+    beat(p);
+
+    /* Thanh liên hệ nhanh: hiện sau đoạn phim, ẩn khi đã tới phần Liên hệ */
+    $("dock").classList.toggle("on", $("work").getBoundingClientRect().top < innerHeight * 0.5 && box.top > innerHeight * 0.7);
 
     /* Màu thanh trên cùng theo phần đang nằm dưới nó */
     let under = null, current = "";
@@ -193,6 +202,41 @@
     document.querySelectorAll("#nav a").forEach((a) => {
       if (a.hash === "#" + current) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
+  }
+
+  /* ================= Điện thoại: xem phim kiểu story ================= */
+  const phone = matchMedia("(max-width: 700px)");
+  const STOPS = [0, 0.2, 0.36, 0.46, 0.56, 0.66, 1];
+  let beatNow = 0;
+
+  function beat(p) {
+    beatNow = STOPS.reduce((best, s, i) => (Math.abs(s - p) < Math.abs(STOPS[best] - p) ? i : best), 0);
+    const bars = $("beats");
+    bars.classList.toggle("dark", p > 0.86);
+    [...bars.children].forEach((b, i) => b.classList.toggle("on", i <= beatNow));
+  }
+
+  function story() {
+    $("film").addEventListener("click", (e) => {
+      if (!phone.matches || e.target.closest("a, button, .card")) return;
+      const next = beatNow + (e.clientX > innerWidth * 0.33 ? 1 : -1);
+      const f = $("film"), run = f.offsetHeight - innerHeight;
+      const y = next >= STOPS.length ? $("work").offsetTop - $("bar").offsetHeight + 2 : f.offsetTop + Math.max(0, STOPS[Math.max(0, next)]) * run;
+      scrollTo({ top: y, behavior: calm ? "auto" : "smooth" });
+    });
+  }
+
+  /* Vuốt ngang trên thẻ kiện hàng để đổi container */
+  function swipeSkills() {
+    const box = $("skills-grid");
+    let x = 0, y = 0;
+    box.addEventListener("touchstart", (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
+    box.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y;
+      if (!e.target.closest(".port3d-interior-card") || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      const b = $(dx < 0 ? "p3d-next-btn" : "p3d-prev-btn");
+      if (b) b.click();
+    }, { passive: true });
   }
 
   /* ================= Thẻ treo trên cáp ================= */
@@ -285,6 +329,7 @@
     document.querySelectorAll("[data-lang]").forEach((b) => b.addEventListener("click", () => {
       lang = b.dataset.lang; store.set("lkn_lang", lang); render();
     }));
+    phone.addEventListener("change", render);
     const bar = $("bar"), menu = $("menu-btn");
     const setMenu = (open) => {
       bar.classList.toggle("open", open); document.body.classList.toggle("locked", open);
@@ -301,16 +346,32 @@
     reel.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); slide(e.key === "ArrowRight" ? 1 : -1); } });
 
     document.addEventListener("click", (e) => {
+      const more = e.target.closest(".more");
+      if (more) {
+        const open = more.parentElement.classList.toggle("open");
+        more.setAttribute("aria-expanded", String(open)); more.textContent = open ? T.work.less : T.work.more;
+        return;
+      }
       const b = e.target.closest("[data-zoom]");
       if (!b) return;
+      $("zoom-img").classList.remove("big");
       $("zoom-img").src = b.dataset.zoom; $("zoom-img").alt = b.dataset.cap; $("zoom-cap").textContent = b.dataset.cap;
       $("zoom").showModal();
+    });
+    /* Trên điện thoại, chạm vào ảnh để phóng lớn rồi kéo xem từng góc */
+    $("zoom-img").addEventListener("click", (e) => {
+      if (!phone.matches) return;
+      const r = e.target.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
+      if (e.target.classList.toggle("big")) {
+        const n = e.target.getBoundingClientRect();
+        $("zoom").scrollTo(fx * n.width - innerWidth / 2, fy * n.height - innerHeight / 2);
+      }
     });
     $("zoom").addEventListener("click", (e) => { if (e.target === $("zoom")) $("zoom").close(); });
 
     render();
     if (!useVideo()) use3d();
-    hangingCard(); contact(); clock(); views();
+    hangingCard(); story(); swipeSkills(); contact(); clock(); views();
     addEventListener("scroll", onScroll, { passive: true });
     addEventListener("resize", onScroll);
     document.addEventListener("visibilitychange", onScroll);
